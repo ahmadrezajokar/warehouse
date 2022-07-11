@@ -6,10 +6,9 @@ import android.widget.RadioGroup
 import androidx.databinding.DataBindingUtil
 import androidx.recyclerview.widget.RecyclerView
 import com.example.warehouse.databinding.RecycleviewLayoutBinding
-import com.example.warehouse.network.NetworkResult
 
 
-class Adapter(val list: List<Products>) : RecyclerView.Adapter<viewHolder>() {
+class Adapter( val list: List<Products>) : RecyclerView.Adapter<viewHolder>() {
 
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): viewHolder {
@@ -30,18 +29,28 @@ class Adapter(val list: List<Products>) : RecyclerView.Adapter<viewHolder>() {
 }
 
 
-class viewHolder(val binding: RecycleviewLayoutBinding) : RecyclerView.ViewHolder(binding.root) {
+class viewHolder(val binding: RecycleviewLayoutBinding) : RecyclerView.ViewHolder(binding.root),
+    DataPro {
 
     fun bind(products: Products) {
         with(binding) {
             text.text = products.name
             ct.setOnClickListener {
-                ProductsModel(name = text.text.toString().trim(), aboolean = true)
+                getData(name = text.text.toString().trim(), aboolean = true)
             }
             cf.setOnClickListener {
-                ProductsModel(name = text.text.toString().trim(), aboolean = false)
+                getData(name = text.text.toString().trim(), aboolean = false)
             }
         }
 
         }
+
+
+
+
+}
+interface DataPro{
+    fun getData(name:String = "",aboolean:Boolean = false):Products{
+        return Products(name = name, aboolean = aboolean)
+    }
 }

@@ -15,8 +15,9 @@ import dagger.hilt.android.AndroidEntryPoint
 
 
 @AndroidEntryPoint
-class MainActivity : AppCompatActivity(),GetData {
+class MainActivity : AppCompatActivity()  {
 
+    private lateinit var get:DataPro
     private val viewModel by viewModels<viewModel>()
     lateinit var dataBinder: ActivityMainBinding
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -37,7 +38,7 @@ class MainActivity : AppCompatActivity(),GetData {
 //            finish()
 //        }
         dataBinder.btn.setOnClickListener {
-           viewModel.create()
+           viewModel.create(get.getData())
         }
     }
 

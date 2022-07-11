@@ -1,7 +1,7 @@
-package com.example.warehouse.body.repository
+package com.example.warehouse.repository
 
 import com.example.warehouse.network.RemoteData
-import com.example.warehouse.body.Body
+import com.example.warehouse.Products
 import com.example.warehouse.network.BaseApiResponse
 import com.example.warehouse.network.NetworkResult
 
@@ -12,12 +12,15 @@ import kotlinx.coroutines.flow.flowOn
 import javax.inject.Inject
 
 
-class RepositoryBody @Inject  constructor(
+class Repository @Inject  constructor(
     private val remoteData: RemoteData
 ) : BaseApiResponse() {
-     fun getData(): Flow<NetworkResult<Body>> {
-        return flow<NetworkResult<Body>> {
+     fun getData(): Flow<NetworkResult<List<Products>>> {
+        return flow<NetworkResult<List<Products>>> {
             emit(safeApiCall { remoteData.getBody() })
         }.flowOn(Dispatchers.IO)
     }
+
+    suspend fun create(products: Products) = remoteData.create(products)
+
 }

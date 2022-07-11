@@ -5,7 +5,6 @@ import android.os.Bundle
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.databinding.DataBindingUtil
-import com.example.warehouse.databinding.ActivityMainBinding
 import com.example.warehouse.databinding.ActivityScanBinding
 import com.journeyapps.barcodescanner.ScanContract
 import com.journeyapps.barcodescanner.ScanIntentResult
@@ -36,10 +35,10 @@ class ScanActivity : AppCompatActivity() {
 //                "Scanned: " + result.contents,
 //                Toast.LENGTH_LONG
 //            ).show()
-            //val intent:Intent = Intent(this@ScanActivity,MainActivity::class.java)
-          //  intent.putExtra("result",result.contents)
-          //  startActivity(intent)
-         //   finish()
+            val intent:Intent = Intent(this@ScanActivity,MainActivity::class.java)
+            intent.putExtra("result",result.contents)
+            startActivity(intent)
+            finish()
         }
     }
 

@@ -2,13 +2,12 @@ package com.example.warehouse
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import android.widget.RadioGroup
 import androidx.databinding.DataBindingUtil
 import androidx.recyclerview.widget.RecyclerView
 import com.example.warehouse.databinding.RecycleviewLayoutBinding
 
 
-class Adapter( val list: List<Products>) : RecyclerView.Adapter<viewHolder>() {
+class Adapter( val list: List<Body>) : RecyclerView.Adapter<viewHolder>() {
 
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): viewHolder {
@@ -26,31 +25,33 @@ class Adapter( val list: List<Products>) : RecyclerView.Adapter<viewHolder>() {
     override fun onBindViewHolder(holder: viewHolder, position: Int) {
         holder.bind(list[position])
     }
+
+
 }
 
 
-class viewHolder(val binding: RecycleviewLayoutBinding) : RecyclerView.ViewHolder(binding.root),
-    DataPro {
+class viewHolder(val binding: RecycleviewLayoutBinding, val fet:FetchData) : RecyclerView.ViewHolder(binding.root){
 
-    fun bind(products: Products) {
+
+    fun bind(body: Body) {
+        val sharedPref:SharedPref
         with(binding) {
-            text.text = products.name
+            text.text = body.name
             ct.setOnClickListener {
-                getData(name = text.text.toString().trim(), aboolean = true)
+                fet.get(Body(name = binding.text.text.toString(), aboolean = true))
             }
             cf.setOnClickListener {
-                getData(name = text.text.toString().trim(), aboolean = false)
+               // get(Body(name = body.name, aboolean = false))
             }
-        }
 
         }
 
+        }
 
-
-
-}
-interface DataPro{
-    fun getData(name:String = "",aboolean:Boolean = false):Products{
-        return Products(name = name, aboolean = aboolean)
+    interface FetchData {
+        fun get(body: Body) = body
     }
+
 }
+
+

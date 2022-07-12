@@ -1,5 +1,6 @@
 package com.example.warehouse
 
+import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.util.Log
@@ -15,30 +16,32 @@ import dagger.hilt.android.AndroidEntryPoint
 
 
 @AndroidEntryPoint
-class MainActivity : AppCompatActivity()  {
+class MainActivity : AppCompatActivity(),FetchData  {
 
-    private lateinit var get:DataPro
+
+
     private val viewModel by viewModels<viewModel>()
     lateinit var dataBinder: ActivityMainBinding
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         dataBinder = DataBindingUtil.setContentView(this, R.layout.activity_main)
-
         //    onClick()
         isCheck()
         onClick()
+        actionList()
+
 
     }
 
 
     private fun onClick() {
-//        dataBinder.scanner.setOnClickListener {
-//            val intent = Intent(this@MainActivity, ScanActivity::class.java)
-//            startActivity(intent)
-//            finish()
-//        }
+        dataBinder.scanner.setOnClickListener {
+            val intent = Intent(this@MainActivity, ScanActivity::class.java)
+            startActivity(intent)
+            finish()
+        }
         dataBinder.btn.setOnClickListener {
-           viewModel.create(get.getData())
+          //  viewModel.createBody(get(Body(bikes = (viewModel.response.value?.data!!.lastIndex + 1))))
         }
     }
 
@@ -49,22 +52,29 @@ class MainActivity : AppCompatActivity()  {
         viewModel.response.observe(this) { response ->
             when (response) {
                 is NetworkResult.Success -> {
-                    actionList(response)
+
               //      Log.e("ahmadreza", "fetchData: " + response.data.toString() )
-                 //   Toast.makeText(this, response.data.toString().trim(), Toast.LENGTH_SHORT).show()
+                  // Toast.makeText(this, response.data.toString().trim(), Toast.LENGTH_SHORT).show()
+//                    val data = ArrayList<Bikes>()
+//                    response.data?.let {
+//                        data.addAll(it)
+//                    }
+//                    val b = data[response.data!!.lastIndex].id
+//                    Toast.makeText(this,"ahmad  $b"
+//                        , Toast.LENGTH_SHORT).show()
                 }
                 is NetworkResult.Error -> {
                //     Log.e("ahmadreza", "fetchData: " + response.message.toString() )
-                // Toast.makeText(this, response.message, Toast.LENGTH_SHORT).show()
+                 Toast.makeText(this, response.message, Toast.LENGTH_SHORT).show()
                 }
                 is NetworkResult.Loading -> {
-                   // Toast.makeText(this, "Please Wait", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, "Please Wait", Toast.LENGTH_SHORT).show()
                 }
             }
         }
     }
 
-    fun actionList(response: NetworkResult<List<Products>>) {
+    fun actionList() {
         // getting the recyclerview by its id
         val recyclerview = dataBinder.recycleviewBody
 
@@ -72,8 +82,18 @@ class MainActivity : AppCompatActivity()  {
         recyclerview.layoutManager = LinearLayoutManager(this)
 
         // ArrayList of class ItemsViewModel
-        val data = ArrayList<Products>()
-        response.data?.let { data.addAll(it) }
+        val data = ArrayList<Body>()
+        data.add(Body(name = "پایه نگهدارنده قاب زنجیر"))
+        data.add(Body(name = "تنه"))
+        data.add(Body(name = "زنجیر"))
+        data.add(Body(name = "قاب زنجیر"))
+        data.add(Body(name = "قاب روی تنه راست"))
+        data.add(Body(name = "قاب روی تنه چپ"))
+        data.add(Body(name = "پیچ قاب تنه کوتاه"))
+        data.add(Body(name = "پیچ قاب تنه بلند"))
+        data.add(Body(name = "پیچ خودکار قاب تنه"))
+      //  Log.e("ahmadreza", "fetchData: " + (viewModel.response.value?.data!!.lastIndex + 1))
+
 
         // This loop will create 20 Views containing
         // the image with the count of view
@@ -100,7 +120,7 @@ class MainActivity : AppCompatActivity()  {
         dataBinder.body.setOnCheckedChangeListener { _, isChecked ->
             if (isChecked) {
                 dataBinder.bodyList.visibility = View.VISIBLE
-                fetchData()
+
             } else {
                 dataBinder.bodyList.visibility = View.GONE
             }

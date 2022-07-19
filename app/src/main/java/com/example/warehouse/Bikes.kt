@@ -3,10 +3,13 @@ package com.example.warehouse
 
 import com.squareup.moshi.Json
 
-
 data class Bikes(
-    @Json(name = "id")
-    val id:Long = 0,
+    @Json(name = "id" )
+    var id: Int? = null,
     @Json(name = "numberBikes")
-    val numberBikes: Long
+    val numberBikes: Long? = 0
 )
+
+
+
+

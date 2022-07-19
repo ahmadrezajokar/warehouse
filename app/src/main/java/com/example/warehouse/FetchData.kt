@@ -1,5 +1,5 @@
 package com.example.warehouse
 
-interface FetchData {
-    fun get(body: Body) = body
+interface OnImageClickListener {
+    fun onImageClick(imageData: String?)
 }

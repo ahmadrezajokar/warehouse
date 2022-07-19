@@ -2,14 +2,11 @@ package com.example.warehouse
 
 import android.content.Intent
 import android.os.Bundle
-import android.util.Log
 import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.databinding.DataBindingUtil
-import androidx.lifecycle.ViewModel
 import com.example.warehouse.databinding.ActivityScanBinding
-import com.example.warehouse.network.NetworkResult
 import com.example.warehouse.viewmodel.viewModel
 import com.journeyapps.barcodescanner.ScanContract
 import com.journeyapps.barcodescanner.ScanIntentResult
@@ -25,7 +22,6 @@ class ScanActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         databinding = DataBindingUtil.setContentView(this, R.layout.activity_scan)
-
         onButtonClick()
     }
 
@@ -52,7 +48,7 @@ class ScanActivity : AppCompatActivity() {
 
 
     // Launch
-    fun onButtonClick() {
+    private fun onButtonClick() {
         barcodeLauncher.launch(ScanOptions())
     }
 }

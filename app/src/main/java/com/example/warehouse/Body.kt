@@ -6,11 +6,13 @@ import com.squareup.moshi.Json
 
 data class Body(
     @Json(name = "id")
-    val id:Long = 0,
+    val id:Long? = 0,
     @Json(name = "name")
-    val name: String = "",
+    val name: String? = null,
     @Json(name = "aboolean")
-    val aboolean: Boolean = false,
+    val aboolean: Boolean? = null,
+    @Json(name= "bikesId"  )
+    var bikesId:Int?= null,
     @Json(name = "users")
-    val bikes: Int = 0
+    var users: Bikes? = Bikes()
 )

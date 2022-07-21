@@ -40,16 +40,30 @@
                 android:orientation="horizontal">
 
                 <RadioButton
-                    android:id="@+id/ct"
-                    android:layout_width="@dimen/_30sdp"
-                    android:layout_height="@dimen/_30sdp"
+                    android:id="@+id/have"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="دارد"
+                    android:textSize="@dimen/_10sdp"
+                    android:textColor="@color/Green"
                     android:buttonTint="@color/Green" />
 
                 <RadioButton
-                    android:id="@+id/cf"
-                    android:layout_width="@dimen/_30sdp"
-                    android:layout_height="@dimen/_30sdp"
-                    android:buttonTint="#FF0000" />
+                    android:id="@+id/not_have"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="ندارد"
+                    android:textSize="@dimen/_10sdp"
+                    android:textColor="@color/Red"
+                    android:buttonTint="@color/Red" />
+                <RadioButton
+                    android:id="@+id/broken"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="خراب"
+                    android:textSize="@dimen/_10sdp"
+                    android:textColor="@color/blue"
+                    android:buttonTint="@color/blue" />
             </RadioGroup>
 
         </LinearLayout>

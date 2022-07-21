@@ -1,5 +1,6 @@
 package com.example.warehouse
 
+import android.content.Context
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
@@ -7,15 +8,25 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.warehouse.databinding.RecycleviewLayoutBinding
 
 
- class Adapter(val list: List<Body>, val fet:Int?,val callbackInterface:CallbackInterface) : RecyclerView.Adapter<Adapter.ViewHolder>() {
+ class Adapter(val context: Context,val list: List<Model>) : RecyclerView.Adapter<Adapter.ViewHolder>() {
 
 
     inner class ViewHolder(var binding: RecycleviewLayoutBinding) : RecyclerView.ViewHolder(binding.root) {
-        fun bind(body: Body){
+        fun bind(model: Model){
             with(binding){
-                binding.text.text = body.name
-                callbackInterface.passResultCallback(binding.text.text.toString().trim(),true,Bikes(
-                    id = fet))
+                binding.text.text = model.name
+
+                if(model.anInt == 0){
+                    binding.btn.check(binding.have.id)
+                }
+
+                if(model.anInt == 1){
+                    binding.btn.check(binding.notHave.id)
+                }
+
+                if(model.anInt == 2){
+                    binding.btn.check(binding.broken.id)
+                }
             }
         }
 
@@ -41,6 +52,6 @@ import com.example.warehouse.databinding.RecycleviewLayoutBinding
 
 
      interface CallbackInterface {
-         fun passResultCallback(body: Body,bo: String,b: Boolean,bikes: Bikes)
+         fun passResultCallback(model: List<Model>? = null) = model
      }
  }

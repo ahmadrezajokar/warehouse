@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textDirection="rtl"
+            android:layoutDirection="rtl"
+            android:layout_margin="@dimen/_5sdp"
+            android:gravity="center"
+            android:orientation="vertical"
+            tools:ignore="MissingConstraints">
+            <LinearLayout
+                android:id="@+id/Rbwh"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/_5sdp"
+                android:orientation="vertical">
+                <androidx.appcompat.widget.AppCompatSpinner
+                    android:id="@+id/spinner"
+                    android:layout_width="match_parent"
+                    android:layout_margin="@dimen/_8sdp"
+                    android:textSize="@dimen/_50sdp"
+                    android:layout_height="wrap_content"
+                    />
+                <TextView
+                    android:id="@+id/textdata"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/_10sdp"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:gravity="center"
+                    android:text="نگهدارنده سیم ترمز عقب"
+                    android:textAllCaps="true"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_15sdp" />
+            </LinearLayout>
+            <RadioGroup
+                android:id="@+id/btnD"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <RadioButton
+                    android:id="@+id/haveD"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="دارد"
+                    android:textSize="@dimen/_10sdp"
+                    android:layout_marginEnd="@dimen/_10sdp"
+                    android:textColor="@color/Green"
+                    android:buttonTint="@color/Green" />
+
+                <RadioButton
+                    android:id="@+id/notHaveD"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="ندارد"
+                    android:textSize="@dimen/_10sdp"
+                    android:layout_marginEnd="@dimen/_10sdp"
+                    android:textColor="@color/Red"
+                    android:buttonTint="@color/Red" />
+                <RadioButton
+                    android:id="@+id/brokenD"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="خراب"
+                    android:textSize="@dimen/_10sdp"
+                    android:textColor="@color/blue"
+                    android:buttonTint="@color/blue" />
+            </RadioGroup>
+
+            <androidx.constraintlayout.utils.widget.MotionButton
+                android:id="@+id/btnsave"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/OrangBdood"
+                android:layout_margin="@dimen/_10sdp"
+                android:text="ثبت"
+                android:textColor="@color/white"
+                android:textSize="@dimen/_15sdp"
+                tools:ignore="MissingConstraints" />
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

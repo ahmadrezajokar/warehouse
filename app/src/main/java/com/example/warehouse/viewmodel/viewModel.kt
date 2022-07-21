@@ -4,7 +4,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.warehouse.Bikes
-import com.example.warehouse.Body
+import com.example.warehouse.Model
 import com.example.warehouse.repository.Repository
 import com.example.warehouse.network.NetworkResult
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -17,6 +17,8 @@ class viewModel @Inject constructor
     (
     private val repository: Repository
 ) : ViewModel(){
+
+
     private val _response: MutableLiveData<NetworkResult<List<Bikes>>> = MutableLiveData()
     val response: MutableLiveData<NetworkResult<List<Bikes>>> = _response
     fun fetchResponse() = viewModelScope.launch {
@@ -27,14 +29,20 @@ class viewModel @Inject constructor
         repository.create(bikes)
     }
 
-    private val _responseb: MutableLiveData<NetworkResult<List<Body>>> = MutableLiveData()
-    val responseb: MutableLiveData<NetworkResult<List<Body>>> = _responseb
+    private val _responseb: MutableLiveData<NetworkResult<List<Model>>> = MutableLiveData()
+    val responseb: MutableLiveData<NetworkResult<List<Model>>> = _responseb
     fun fetchBody() = viewModelScope.launch {
         repository.getBody().collect{ values -> _responseb.value = values }
     }
 
-    fun createBody(body: Body) = viewModelScope.launch {
-        repository.createBody(body)
+    fun createBody(model: Model) = viewModelScope.launch {
+        repository.createBody(model)
     }
 
+    fun createCommand(model: Model) = viewModelScope.launch {
+        repository.createCommand(model)
+    }
+    fun createBackWheel(model: Model) = viewModelScope.launch {
+        repository.createBackWheel(model)
+    }
 }

@@ -30,13 +30,8 @@ class ScanActivity : AppCompatActivity() {
         ScanContract()
     ) { result: ScanIntentResult ->
         if (result.contents == null) {
-            Toast.makeText(this@ScanActivity, "Cancelled", Toast.LENGTH_LONG).show()
+            finish()
         } else {
-//            Toast.makeText(
-//                this@ScanActivity,
-//                "Scanned: " + result.contents,
-//                Toast.LENGTH_LONG
-//            ).show()
             val intent:Intent = Intent(this@ScanActivity,MainActivity::class.java)
             val strs = result.contents.split("bid=").last()
                     .toString().trim()
@@ -50,5 +45,9 @@ class ScanActivity : AppCompatActivity() {
     // Launch
     private fun onButtonClick() {
         barcodeLauncher.launch(ScanOptions())
+    }
+
+    override fun onBackPressed() {
+
     }
 }

@@ -6,9 +6,16 @@
         <entry key="..\:/Users/a.jokar/AndroidStudioProjects/warehouse/app/src/main/res/drawable/cover.xml" value="0.1785" />
         <entry key="..\:/Users/a.jokar/AndroidStudioProjects/warehouse/app/src/main/res/drawable/ic_baseline_add_24.xml" value="0.1785" />
         <entry key="..\:/Users/a.jokar/AndroidStudioProjects/warehouse/app/src/main/res/drawable/ic_baseline_close_24.xml" value="0.2585" />
+        <entry key="..\:/Users/a.jokar/AndroidStudioProjects/warehouse/app/src/main/res/drawable/line.xml" value="0.1845" />
+        <entry key="..\:/Users/a.jokar/AndroidStudioProjects/warehouse/app/src/main/res/layout/activity_edit.xml" value="0.278125" />
         <entry key="..\:/Users/a.jokar/AndroidStudioProjects/warehouse/app/src/main/res/layout/activity_main.xml" value="0.25" />
+        <entry key="..\:/Users/a.jokar/AndroidStudioProjects/warehouse/app/src/main/res/layout/activity_main2.xml" value="0.278125" />
+        <entry key="..\:/Users/a.jokar/AndroidStudioProjects/warehouse/app/src/main/res/layout/activity_page_official.xml" value="0.278125" />
         <entry key="..\:/Users/a.jokar/AndroidStudioProjects/warehouse/app/src/main/res/layout/activity_scan.xml" value="0.278125" />
         <entry key="..\:/Users/a.jokar/AndroidStudioProjects/warehouse/app/src/main/res/layout/activity_view.xml" value="0.33" />
+        <entry key="..\:/Users/a.jokar/AndroidStudioProjects/warehouse/app/src/main/res/layout/dialog_sheet.xml" value="0.27205882352941174" />
+        <entry key="..\:/Users/a.jokar/AndroidStudioProjects/warehouse/app/src/main/res/layout/dialogshowqustion.xml" value="0.27708333333333335" />
+        <entry key="..\:/Users/a.jokar/AndroidStudioProjects/warehouse/app/src/main/res/layout/recycelviewbikes.xml" value="0.20859375" />
         <entry key="..\:/Users/a.jokar/AndroidStudioProjects/warehouse/app/src/main/res/layout/recycleview_layout.xml" value="0.278125" />
         <entry key="..\:/Users/a.jokar/AndroidStudioProjects/warehouse/app/src/main/res/layout/recycleviewbody.xml" value="0.278125" />
       </map>

@@ -7,7 +7,11 @@ data class Bikes(
     @Json(name = "id" )
     var id: Int? = null,
     @Json(name = "numberBikes")
-    val numberBikes: Long? = 0
+    val numberBikes: Long? = 0,
+    @Json(name = "create")
+    val create:String? =null,
+    @Json(name = "update")
+    val update:String? =null
 )
 
 

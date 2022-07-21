@@ -2,7 +2,7 @@ package com.example.warehouse.repository
 
 import com.example.warehouse.network.RemoteData
 import com.example.warehouse.Bikes
-import com.example.warehouse.Body
+import com.example.warehouse.Model
 import com.example.warehouse.network.BaseApiResponse
 import com.example.warehouse.network.NetworkResult
 
@@ -25,11 +25,13 @@ class Repository @Inject  constructor(
     suspend fun create(bikes: Bikes) = remoteData.create(bikes)
 
 
-    fun getBody(): Flow<NetworkResult<List<Body>>> {
-        return flow<NetworkResult<List<Body>>> {
+    fun getBody(): Flow<NetworkResult<List<Model>>> {
+        return flow<NetworkResult<List<Model>>> {
             emit(safeApiCall { remoteData.getBody() })
         }.flowOn(Dispatchers.IO)
     }
 
-    suspend fun createBody(body: Body) = remoteData.createBody(body)
+    suspend fun createBody(model: Model) = remoteData.createBody(model)
+    suspend fun createCommand(model: Model) = remoteData.createCommand(model)
+    suspend fun createBackWheel(model: Model) = remoteData.createBackWheel(model)
 }

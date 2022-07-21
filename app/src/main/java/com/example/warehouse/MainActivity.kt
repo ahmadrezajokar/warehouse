@@ -170,6 +170,7 @@ class MainActivity : AppCompatActivity(), CallbackInterface {
                     dataBinder.body.isChecked = false
                 }
             }
+
             if (int == 1){
                 if (have?.isChecked == true) {
                     btnD?.check(have.id)

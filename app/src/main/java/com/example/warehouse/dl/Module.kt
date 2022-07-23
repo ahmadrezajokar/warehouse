@@ -21,43 +21,6 @@ import javax.inject.Singleton
 @InstallIn(SingletonComponent::class)
 object Module {
 
-//    @Singleton
-//    @Provides
-//    fun provideHttpClient(): OkHttpClient {
-//        return OkHttpClient
-//            .Builder()
-//            .readTimeout(15, TimeUnit.SECONDS)
-//            .connectTimeout(15, TimeUnit.SECONDS)
-//            .build()
-//    }
-//
-//    @Singleton
-//    @Provides
-//    fun provideConverterFactory(): GsonConverterFactory =
-//        GsonConverterFactory.create()
-//
-//    @Singleton
-//    @Provides
-//    fun provideRetrofit(
-//        okHttpClient: OkHttpClient,
-//        gsonConverterFactory: GsonConverterFactory
-//    ): Retrofit {
-//        val moshi = Moshi.Builder()
-//            .add()
-//            .build()
-//        return Retrofit.Builder()
-//            .baseUrl(BASE_URL)
-//            .client(okHttpClient)
-//            .addConverterFactory(gsonConverterFactory)
-//            .build()
-//    }
-//
-//    @Singleton
-//    @Provides
-//    fun provideCurrencyService(retrofit: Retrofit): Api =
-//        retrofit.create(Api::class.java)
-
-
     @Singleton
     @Provides
     fun provideApiService(): Api {

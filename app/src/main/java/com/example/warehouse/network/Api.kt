@@ -1,9 +1,9 @@
 package com.example.warehouse.network
 
-import com.example.warehouse.Bikes
+import com.example.warehouse.model.Bikes
 import retrofit2.Response
 import retrofit2.http.*
-import com.example.warehouse.Model
+import com.example.warehouse.model.Model
 
 
 interface Api {

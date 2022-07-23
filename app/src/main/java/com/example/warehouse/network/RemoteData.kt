@@ -1,7 +1,7 @@
 package com.example.warehouse.network
 
-import com.example.warehouse.Bikes
-import com.example.warehouse.Model
+import com.example.warehouse.model.Bikes
+import com.example.warehouse.model.Model
 import javax.inject.Inject
 
 class RemoteData @Inject constructor(private val api: Api) {

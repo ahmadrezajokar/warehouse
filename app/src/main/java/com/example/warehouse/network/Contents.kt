@@ -1,8 +1,5 @@
 package com.example.warehouse.network
 
-import com.example.warehouse.SharedPref
-import kotlin.coroutines.coroutineContext
-
 class Contents {
     companion object {
             const val BASE_URL = "http://192.168.1.99:8095/"

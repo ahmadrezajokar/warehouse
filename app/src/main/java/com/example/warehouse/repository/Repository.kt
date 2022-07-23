@@ -1,8 +1,8 @@
 package com.example.warehouse.repository
 
 import com.example.warehouse.network.RemoteData
-import com.example.warehouse.Bikes
-import com.example.warehouse.Model
+import com.example.warehouse.model.Bikes
+import com.example.warehouse.model.Model
 import com.example.warehouse.network.BaseApiResponse
 import com.example.warehouse.network.NetworkResult
 
@@ -34,4 +34,5 @@ class Repository @Inject  constructor(
     suspend fun createBody(model: Model) = remoteData.createBody(model)
     suspend fun createCommand(model: Model) = remoteData.createCommand(model)
     suspend fun createBackWheel(model: Model) = remoteData.createBackWheel(model)
+
 }

@@ -1,4 +1,4 @@
-package com.example.warehouse
+package com.example.warehouse.model
 
 
 import com.squareup.moshi.Json

@@ -1,8 +1,8 @@
-package com.example.warehouse
+package com.example.warehouse.utils
 
 import android.content.Context
 import android.content.SharedPreferences
-import com.example.warehouse.network.Contents
+import com.example.warehouse.Application
 import javax.inject.Inject
 
 

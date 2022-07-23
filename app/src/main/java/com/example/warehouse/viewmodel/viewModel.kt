@@ -3,8 +3,8 @@ package com.example.warehouse.viewmodel
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.warehouse.Bikes
-import com.example.warehouse.Model
+import com.example.warehouse.model.Bikes
+import com.example.warehouse.model.Model
 import com.example.warehouse.repository.Repository
 import com.example.warehouse.network.NetworkResult
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -45,4 +45,6 @@ class viewModel @Inject constructor
     fun createBackWheel(model: Model) = viewModelScope.launch {
         repository.createBackWheel(model)
     }
+
+
 }

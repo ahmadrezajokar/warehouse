@@ -1,5 +1,9 @@
 package com.example.warehouse.viewmodel
 
+import android.content.Context
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
+import androidx.core.content.ContextCompat.getSystemService
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -45,6 +49,17 @@ class viewModel @Inject constructor
     fun createBackWheel(model: Model) = viewModelScope.launch {
         repository.createBackWheel(model)
     }
-
+    fun createFrontWheel(model: Model) = viewModelScope.launch {
+        repository.createFrontWheel(model)
+    }
+    fun createLock(model: Model) = viewModelScope.launch {
+        repository.createLock(model)
+    }
+    fun createStirrup(model: Model) = viewModelScope.launch {
+        repository.createStirrup(model)
+    }
+    fun createTheSaddle(model: Model) = viewModelScope.launch {
+        repository.createTheSaddle(model)
+    }
 
 }

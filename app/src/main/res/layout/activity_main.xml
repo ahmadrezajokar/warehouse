@@ -17,13 +17,16 @@
         android:textDirection="rtl">
         <androidx.cardview.widget.CardView
             android:id="@+id/crd_toolbar"
+            android:layout_margin="@dimen/_10sdp"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_50sdp"
+            app:cardCornerRadius="@dimen/_10sdp"
             app:cardElevation="@dimen/_15sdp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
+                android:padding="@dimen/_4sdp"
                 android:orientation="horizontal">
 
                 <ImageView
@@ -40,9 +43,9 @@
                     android:layout_gravity="center"
                     android:layout_weight="1"
                     android:gravity="center"
-                    tools:text="انبارداری بیدود"
+                    tools:text="970100323"
                     android:textAllCaps="true"
-                    android:textColor="@color/black"
+                    android:textColor="@color/OrangBdood"
                     android:textSize="@dimen/_20sdp" />
 
                 <ImageView
@@ -51,6 +54,9 @@
                     android:layout_height="@dimen/_40sdp"
                     android:layout_gravity="center_vertical"
                     android:layout_marginEnd="@dimen/_5sdp"
+                    android:paddingStart="@dimen/_5sdp"
+                    android:paddingTop="@dimen/_5sdp"
+                    android:paddingBottom="@dimen/_5sdp"
                     android:src="@drawable/barcodescanner"
                     tools:ignore="ContentDescription" />
             </LinearLayout>

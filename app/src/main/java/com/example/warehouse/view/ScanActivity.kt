@@ -5,6 +5,7 @@ import android.content.Intent
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
@@ -28,10 +29,24 @@ class ScanActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         databinding = DataBindingUtil.setContentView(this, R.layout.activity_scan)
         if (!isNetworkConnected()) {
-            AlertDialog.Builder(this).setTitle("No Internet Connection")
-                .setMessage("Please check your internet connection and try again")
-                .setPositiveButton(android.R.string.ok) { _, _ ->
+            AlertDialog.Builder(this).setTitle("اتصال اینترنت قطع است")
+                .setMessage("اتصال اینترنت خود را بررسی کنید")
+                .setPositiveButton("متوجه شدم") { _, _ ->
                     finish()
+                }
+                 .setPositiveButton("بررسی اتصال") { _, _ ->
+                     if (!isNetworkConnected()) {
+                         AlertDialog.Builder(this).setTitle("اتصال اینترنت قطع است")
+                             .setMessage("اتصال اینترنت خود را بررسی کنید")
+                             .setPositiveButton("متوجه شدم") { _, _ ->
+                                 finish()
+                             }
+                             .setIcon(android.R.drawable.ic_dialog_alert)
+                             .show()
+                     }else{
+                         Toast.makeText(this,"تبریک متصل هستید",Toast.LENGTH_SHORT).show()
+                         onButtonClick()
+                     }
                 }
                 .setIcon(android.R.drawable.ic_dialog_alert)
                 .show()
@@ -47,14 +62,41 @@ class ScanActivity : AppCompatActivity() {
         if (result.contents == null) {
             finish()
         } else {
-            val intent:Intent = Intent(this@ScanActivity, MainActivity::class.java)
-
-            val strs = result.contents.split("bid=").last()
-                    .toString().trim()
-            viewModel.create(Bikes(numberBikes = strs.toString().toLong()))
-            intent.putExtra("numberBikes",strs)
-            startActivity(intent)
-            finish()
+            if (!isNetworkConnected()) {
+                AlertDialog.Builder(this).setTitle("اتصال اینترنت قطع است")
+                    .setMessage("اتصال اینترنت خود را بررسی کنید")
+                    .setPositiveButton("متوجه شدم") { _, _ ->
+                        finish()
+                    }
+                    .setPositiveButton("بررسی اتصال") { _, _ ->
+                        if (!isNetworkConnected()) {
+                            AlertDialog.Builder(this).setTitle("اتصال اینترنت قطع است")
+                                .setMessage("اتصال اینترنت خود را بررسی کنید")
+                                .setPositiveButton("متوجه شدم") { _, _ ->
+                                    finish()
+                                }
+                                .setIcon(android.R.drawable.ic_dialog_alert)
+                                .show()
+                        }else{
+                            Toast.makeText(this,"تبریک متصل هستید",Toast.LENGTH_SHORT).show()
+                            val intent = Intent(this@ScanActivity, MainActivity::class.java)
+                            val strs = result.contents.split("bid=").last().toString().trim()
+                            viewModel.create(Bikes(numberBikes = strs.toLong()))
+                            intent.putExtra("numberBikes",strs)
+                            startActivity(intent)
+                            finish()
+                        }
+                    }
+                    .setIcon(android.R.drawable.ic_dialog_alert)
+                    .show()
+            }else{
+                val intent = Intent(this@ScanActivity, MainActivity::class.java)
+                val strs = result.contents.split("bid=").last().toString().trim()
+                viewModel.create(Bikes(numberBikes = strs.toLong()))
+                intent.putExtra("numberBikes",strs)
+                startActivity(intent)
+                finish()
+            }
         }
     }
 

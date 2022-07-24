@@ -6,31 +6,53 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import android.widget.BaseAdapter
+import android.widget.ImageView
+import android.widget.TextView
 import com.example.warehouse.model.ModelS
 
-class SpinnerAdapter(ctx: Context,moods: List<ModelS>) :
-    ArrayAdapter<ModelS>(ctx, 0, moods) {
+class SpinnerAdapter(val context: Context, var dataSource: ArrayList<ModelS>) : BaseAdapter() {
 
-    override fun getView(position: Int, recycledView: View?, parent: ViewGroup): View {
-        return this.createView(position, recycledView, parent)
-    }
+    private val inflater: LayoutInflater = context.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
 
-    override fun getDropDownView(position: Int, recycledView: View?, parent: ViewGroup): View {
-        return this.createView(position, recycledView, parent)
-    }
+    override fun getView(position: Int, convertView: View?, parent: ViewGroup?): View {
 
-    private fun createView(position: Int, recycledView: View?, parent: ViewGroup): View {
+        val view: View
+        val vh: ItemHolder
+        if (convertView == null) {
+            view = inflater.inflate(R.layout.item_spinner, parent, false)
+            vh = ItemHolder(view)
+            view?.tag = vh
+        } else {
+            view = convertView
+            vh = view.tag as ItemHolder
+        }
+        vh.label.text = dataSource.get(position).text
 
-        val mood = getItem(position)
-
-        val view = recycledView ?: LayoutInflater.from(context).inflate(
-            R.layout.item_spinner,
-            parent,
-            false
-        )
-        view.moodImage.setImageResource(mood.image)
-        view.moodText.text = mood.description
+        vh.id.text = dataSource.get(position).id
 
         return view
     }
+
+    override fun getItem(position: Int): Any? {
+        return dataSource[position];
+    }
+
+    override fun getCount(): Int {
+        return dataSource.size;
+    }
+
+    override fun getItemId(position: Int): Long {
+        return position.toLong();
+    }
+
+    private class ItemHolder(row: View?) {
+        val label: TextView
+        val id: TextView
+
+        init {
+            label = row?.findViewById(R.id.text) as TextView
+            id = row.findViewById(R.id.id) as TextView
+        }
+    }
+
 }

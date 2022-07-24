@@ -34,5 +34,9 @@ class Repository @Inject  constructor(
     suspend fun createBody(model: Model) = remoteData.createBody(model)
     suspend fun createCommand(model: Model) = remoteData.createCommand(model)
     suspend fun createBackWheel(model: Model) = remoteData.createBackWheel(model)
+    suspend fun createFrontWheel(model: Model) = remoteData.createFrontWheel(model)
+    suspend fun createLock(model: Model) = remoteData.createLock(model)
+    suspend fun createStirrup(model: Model) = remoteData.createStirrup(model)
+    suspend fun createTheSaddle(model: Model) = remoteData.createTheSaddle(model)
 
 }

@@ -7,9 +7,13 @@ class Contents {
             const val GET_Body = "wareHouse/body/get"
             const val POST_Body = "wareHouse/body/create"
             const val POST_Back_Wheel = "wareHouse/backWheel/create"
+            const val POST_FrontWheel = "wareHouse/frontWheel/create"
+            const val POST_Lock = "wareHouse/lock/create"
+            const val POST_Stirrup = "wareHouse/stirrup/create"
+            const val POST_Saddle = "wareHouse/saddle/create"
             const val POST_Command = "wareHouse/command/create"
             const val POST_bikes = "wareHouse/bikes/create"
-            const val API_KEY = "Authorization: c4a1643d-2b58-4e0c-bbcc-ad07f90eceb3"
+            const val API_KEY = "Authorization: a07cf5ca-4ab4-4c98-9676-5172694929e0"
         }
 
 }

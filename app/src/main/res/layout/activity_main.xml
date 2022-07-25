@@ -15,19 +15,20 @@
         android:layout_height="match_parent"
         android:layoutDirection="rtl"
         android:textDirection="rtl">
+
         <androidx.cardview.widget.CardView
             android:id="@+id/crd_toolbar"
-            android:layout_margin="@dimen/_10sdp"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_50sdp"
+            android:layout_margin="@dimen/_10sdp"
             app:cardCornerRadius="@dimen/_10sdp"
             app:cardElevation="@dimen/_15sdp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:padding="@dimen/_4sdp"
-                android:orientation="horizontal">
+                android:orientation="horizontal"
+                android:padding="@dimen/_4sdp">
 
                 <ImageView
                     android:layout_width="@dimen/_40sdp"
@@ -43,10 +44,10 @@
                     android:layout_gravity="center"
                     android:layout_weight="1"
                     android:gravity="center"
-                    tools:text="970100323"
                     android:textAllCaps="true"
                     android:textColor="@color/OrangBdood"
-                    android:textSize="@dimen/_20sdp" />
+                    android:textSize="@dimen/_20sdp"
+                    tools:text="970100323" />
 
                 <ImageView
                     android:id="@+id/scanner"
@@ -61,15 +62,18 @@
                     tools:ignore="ContentDescription" />
             </LinearLayout>
         </androidx.cardview.widget.CardView>
+
         <androidx.core.widget.NestedScrollView
             android:id="@+id/scroller"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_below="@+id/crd_toolbar">
+
             <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_margin="@dimen/_10sdp">
+
                 <androidx.cardview.widget.CardView
                     android:id="@+id/crd_body"
                     android:layout_width="match_parent"
@@ -104,13 +108,15 @@
                             tools:ignore="UseSwitchCompatOrMaterialXml" />
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
+
                 <androidx.recyclerview.widget.RecyclerView
-                        android:id="@+id/recycleviewBody"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:visibility="gone"
-                        android:layout_below="@+id/crd_body"
-                        android:layout_marginTop="@dimen/_10sdp"/>
+                    android:id="@+id/recycleviewBody"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/crd_body"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:visibility="gone" />
+
                 <androidx.cardview.widget.CardView
                     android:id="@+id/crd_command"
                     android:layout_width="match_parent"
@@ -146,13 +152,15 @@
                             tools:ignore="UseSwitchCompatOrMaterialXml" />
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
+
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/recycleviewCommand"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:visibility="gone"
                     android:layout_below="@+id/crd_command"
-                    android:layout_marginTop="@dimen/_10sdp"/>
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:visibility="gone" />
+
                 <androidx.cardview.widget.CardView
                     android:id="@+id/crd_back_wheel"
                     android:layout_width="match_parent"
@@ -187,13 +195,15 @@
                             android:layout_height="wrap_content" />
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
+
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/recycleviewBackwheel"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:visibility="gone"
                     android:layout_below="@+id/crd_back_wheel"
-                    android:layout_marginTop="@dimen/_10sdp"/>
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:visibility="gone" />
+
                 <androidx.cardview.widget.CardView
                     android:id="@+id/crd_front_wheel"
                     android:layout_width="match_parent"
@@ -228,13 +238,15 @@
                             android:layout_height="wrap_content" />
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
+
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/recycleviewFrontWheel"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:visibility="gone"
                     android:layout_below="@+id/crd_front_wheel"
-                    android:layout_marginTop="@dimen/_10sdp"/>
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:visibility="gone" />
+
                 <androidx.cardview.widget.CardView
                     android:id="@+id/crd_lock"
                     android:layout_width="match_parent"
@@ -269,13 +281,15 @@
                             android:layout_height="wrap_content" />
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
+
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/recycleviewlock"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:visibility="gone"
                     android:layout_below="@+id/crd_lock"
-                    android:layout_marginTop="@dimen/_10sdp"/>
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:visibility="gone" />
+
                 <androidx.cardview.widget.CardView
                     android:id="@+id/crd_the_saddle"
                     android:layout_width="match_parent"
@@ -310,13 +324,15 @@
                             android:layout_height="wrap_content" />
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
+
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/recycleviewcrd_the_saddle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:visibility="gone"
                     android:layout_below="@+id/crd_the_saddle"
-                    android:layout_marginTop="@dimen/_10sdp"/>
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:visibility="gone" />
+
                 <androidx.cardview.widget.CardView
                     android:id="@+id/crd_stirrup"
                     android:layout_width="match_parent"
@@ -351,13 +367,14 @@
                             android:layout_height="wrap_content" />
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
+
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/recycleviewStirrup"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:visibility="gone"
                     android:layout_below="@+id/crd_stirrup"
-                    android:layout_marginTop="@dimen/_10sdp"/>
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:visibility="gone" />
             </RelativeLayout>
         </androidx.core.widget.NestedScrollView>
     </RelativeLayout>

@@ -13,10 +13,10 @@ import kotlinx.coroutines.flow.flowOn
 import javax.inject.Inject
 
 
-class Repository @Inject  constructor(
-    private val remoteData: RemoteData
+class Repository @Inject constructor(
+    private val remoteData: RemoteData,
 ) : BaseApiResponse() {
-     fun getData(): Flow<NetworkResult<List<Bikes>>> {
+    fun getData(): Flow<NetworkResult<List<Bikes>>> {
         return flow<NetworkResult<List<Bikes>>> {
             emit(safeApiCall { remoteData.getBikes() })
         }.flowOn(Dispatchers.IO)

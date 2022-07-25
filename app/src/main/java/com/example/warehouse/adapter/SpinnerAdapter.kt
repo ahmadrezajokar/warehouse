@@ -1,18 +1,18 @@
-package com.example.warehouse
+package com.example.warehouse.adapter
 
 import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ArrayAdapter
 import android.widget.BaseAdapter
-import android.widget.ImageView
 import android.widget.TextView
+import com.example.warehouse.R
 import com.example.warehouse.model.ModelS
 
 class SpinnerAdapter(val context: Context, var dataSource: ArrayList<ModelS>) : BaseAdapter() {
 
-    private val inflater: LayoutInflater = context.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
+    private val inflater: LayoutInflater =
+        context.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
 
     override fun getView(position: Int, convertView: View?, parent: ViewGroup?): View {
 

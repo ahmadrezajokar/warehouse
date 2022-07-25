@@ -15,6 +15,5 @@ class RemoteData @Inject constructor(private val api: Api) {
     suspend fun createLock(model: Model) = api.createLock(model)
     suspend fun createStirrup(model: Model) = api.createStirrup(model)
     suspend fun createTheSaddle(model: Model) = api.createTheSaddle(model)
-
     suspend fun getBody() = api.getBody()
 }

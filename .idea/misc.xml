@@ -3,9 +3,13 @@
   <component name="DesignSurface">
     <option name="filePathToZoomLevelMap">
       <map>
+        <entry key="..\:/Users/a.jokar/AndroidStudioProjects/warehouse/app/src/main/res/drawable-v24/ic_launcher_foreground.xml" value="0.1" />
         <entry key="..\:/Users/a.jokar/AndroidStudioProjects/warehouse/app/src/main/res/drawable/cover.xml" value="0.1785" />
         <entry key="..\:/Users/a.jokar/AndroidStudioProjects/warehouse/app/src/main/res/drawable/ic_baseline_add_24.xml" value="0.1785" />
+        <entry key="..\:/Users/a.jokar/AndroidStudioProjects/warehouse/app/src/main/res/drawable/ic_baseline_check_24.xml" value="0.1" />
         <entry key="..\:/Users/a.jokar/AndroidStudioProjects/warehouse/app/src/main/res/drawable/ic_baseline_close_24.xml" value="0.2585" />
+        <entry key="..\:/Users/a.jokar/AndroidStudioProjects/warehouse/app/src/main/res/drawable/ic_baseline_remove_red_eye_24.xml" value="0.1" />
+        <entry key="..\:/Users/a.jokar/AndroidStudioProjects/warehouse/app/src/main/res/drawable/ic_launcher_background.xml" value="0.1" />
         <entry key="..\:/Users/a.jokar/AndroidStudioProjects/warehouse/app/src/main/res/drawable/line.xml" value="0.1845" />
         <entry key="..\:/Users/a.jokar/AndroidStudioProjects/warehouse/app/src/main/res/layout/activity_edit.xml" value="0.278125" />
         <entry key="..\:/Users/a.jokar/AndroidStudioProjects/warehouse/app/src/main/res/layout/activity_main.xml" value="0.25" />

@@ -1,35 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:orientation="horizontal"
-    android:textDirection="rtl"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
     android:layoutDirection="rtl"
+    android:orientation="horizontal"
     android:padding="@dimen/_10sdp"
-    android:layout_height="wrap_content">
+    android:textDirection="rtl">
 
     <TextView
         android:id="@+id/id"
         style="?android:attr/spinnerDropDownItemStyle"
-        android:layout_marginEnd="@dimen/_5sdp"
-        android:singleLine="true"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:textSize="@dimen/_15sdp"
-        tools:text="1"
         android:layout_gravity="center_vertical"
-        />
+        android:layout_marginEnd="@dimen/_5sdp"
+        android:singleLine="true"
+        android:textSize="@dimen/_15sdp"
+        tools:text="1" />
+
     <TextView
         android:id="@+id/text"
         style="?android:attr/spinnerDropDownItemStyle"
-        android:singleLine="true"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:textSize="@dimen/_15sdp"
         android:layout_gravity="center_vertical"
-        tools:text="پایه نگهدارنده قاب زنجیر"
-        android:layout_weight="1" />
+        android:layout_weight="1"
+        android:singleLine="true"
+        android:textSize="@dimen/_15sdp"
+        tools:text="پایه نگهدارنده قاب زنجیر" />
 
 
 </LinearLayout>

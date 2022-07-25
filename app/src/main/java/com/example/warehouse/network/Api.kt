@@ -14,7 +14,9 @@ interface Api {
 
     @Headers(Contents.API_KEY)
     @POST(Contents.POST_bikes)
-    suspend fun create(@retrofit2.http.Body bikes: Bikes?): Response<Bikes?>
+    suspend fun create(
+        @retrofit2.http.Body bikes: Bikes?,
+    ): Response<Bikes?>
 
     @Headers(Contents.API_KEY)
     @GET(Contents.GET_Body)
@@ -22,30 +24,45 @@ interface Api {
 
     @Headers(Contents.API_KEY)
     @POST(Contents.POST_Body)
-    suspend fun createBody(@retrofit2.http.Body model: Model?): Response<Model?>
+    suspend fun createBody(
+        @retrofit2.http.Body model: Model?,
+    ): Response<Model?>
 
     @Headers(Contents.API_KEY)
     @POST(Contents.POST_Command)
-    suspend fun createCommand(@retrofit2.http.Body model: Model?): Response<Model?>
+    suspend fun createCommand(
+        @retrofit2.http.Body model: Model?,
+    ): Response<Model?>
 
     @Headers(Contents.API_KEY)
     @POST(Contents.POST_Back_Wheel)
-    suspend fun createBackWheel(@retrofit2.http.Body model: Model?): Response<Model?>
+    suspend fun createBackWheel(
+        @retrofit2.http.Body model: Model?,
+    ): Response<Model?>
 
     @Headers(Contents.API_KEY)
     @POST(Contents.POST_FrontWheel)
-    suspend fun createFrontWheel(@retrofit2.http.Body model: Model?): Response<Model?>
+    suspend fun createFrontWheel(
+        @retrofit2.http.Body model: Model?,
+    ): Response<Model?>
 
     @Headers(Contents.API_KEY)
     @POST(Contents.POST_Lock)
-    suspend fun createLock(@retrofit2.http.Body model: Model?): Response<Model?>
+    suspend fun createLock(
+        @retrofit2.http.Body model: Model?,
+    ): Response<Model?>
+
 
     @Headers(Contents.API_KEY)
-    @POST(Contents.POST_Stirrup)
-    suspend fun createStirrup(@retrofit2.http.Body model: Model?): Response<Model?>
+    @POST(Contents.Post_STIRRUP)
+    suspend fun createStirrup(
+        @retrofit2.http.Body model: Model?,
+    ): Response<Model?>
 
     @Headers(Contents.API_KEY)
     @POST(Contents.POST_Saddle)
-    suspend fun createTheSaddle(@retrofit2.http.Body model: Model?): Response<Model?>
+    suspend fun createTheSaddle(
+        @retrofit2.http.Body model: Model?,
+    ): Response<Model?>
 
 }

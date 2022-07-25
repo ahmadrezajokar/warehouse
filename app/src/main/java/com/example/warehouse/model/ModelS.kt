@@ -1,4 +1,9 @@
 package com.example.warehouse.model
 
-data class ModelS(val id: String,
-                  val text: String)
+import androidx.annotation.Keep
+
+@Keep
+data class ModelS(
+    val id: String,
+    val text: String,
+)

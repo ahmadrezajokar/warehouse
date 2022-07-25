@@ -5,7 +5,9 @@ import android.content.Intent
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.os.Bundle
+import android.security.NetworkSecurityPolicy
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
@@ -34,23 +36,23 @@ class ScanActivity : AppCompatActivity() {
                 .setPositiveButton("متوجه شدم") { _, _ ->
                     finish()
                 }
-                 .setPositiveButton("بررسی اتصال") { _, _ ->
-                     if (!isNetworkConnected()) {
-                         AlertDialog.Builder(this).setTitle("اتصال اینترنت قطع است")
-                             .setMessage("اتصال اینترنت خود را بررسی کنید")
-                             .setPositiveButton("متوجه شدم") { _, _ ->
-                                 finish()
-                             }
-                             .setIcon(android.R.drawable.ic_dialog_alert)
-                             .show()
-                     }else{
-                         Toast.makeText(this,"تبریک متصل هستید",Toast.LENGTH_SHORT).show()
-                         onButtonClick()
-                     }
+                .setPositiveButton("بررسی اتصال") { _, _ ->
+                    if (!isNetworkConnected()) {
+                        AlertDialog.Builder(this).setTitle("اتصال اینترنت قطع است")
+                            .setMessage("اتصال اینترنت خود را بررسی کنید")
+                            .setPositiveButton("متوجه شدم") { _, _ ->
+                                finish()
+                            }
+                            .setIcon(android.R.drawable.ic_dialog_alert)
+                            .show()
+                    } else {
+                        Toast.makeText(this, "تبریک متصل هستید", Toast.LENGTH_SHORT).show()
+                        onButtonClick()
+                    }
                 }
                 .setIcon(android.R.drawable.ic_dialog_alert)
                 .show()
-        }else{
+        } else {
             onButtonClick()
         }
     }
@@ -77,23 +79,23 @@ class ScanActivity : AppCompatActivity() {
                                 }
                                 .setIcon(android.R.drawable.ic_dialog_alert)
                                 .show()
-                        }else{
-                            Toast.makeText(this,"تبریک متصل هستید",Toast.LENGTH_SHORT).show()
+                        } else {
+                            Toast.makeText(this, "تبریک متصل هستید", Toast.LENGTH_SHORT).show()
                             val intent = Intent(this@ScanActivity, MainActivity::class.java)
                             val strs = result.contents.split("bid=").last().toString().trim()
                             viewModel.create(Bikes(numberBikes = strs.toLong()))
-                            intent.putExtra("numberBikes",strs)
+                            intent.putExtra("numberBikes", strs)
                             startActivity(intent)
                             finish()
                         }
                     }
                     .setIcon(android.R.drawable.ic_dialog_alert)
                     .show()
-            }else{
+            } else {
                 val intent = Intent(this@ScanActivity, MainActivity::class.java)
                 val strs = result.contents.split("bid=").last().toString().trim()
                 viewModel.create(Bikes(numberBikes = strs.toLong()))
-                intent.putExtra("numberBikes",strs)
+                intent.putExtra("numberBikes", strs)
                 startActivity(intent)
                 finish()
             }
@@ -112,7 +114,8 @@ class ScanActivity : AppCompatActivity() {
 
     private fun isNetworkConnected(): Boolean {
         //1
-        val connectivityManager = getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+        val connectivityManager =
+            getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
         //2
         val activeNetwork = connectivityManager.activeNetwork
         //3
@@ -121,4 +124,5 @@ class ScanActivity : AppCompatActivity() {
         return networkCapabilities != null &&
                 networkCapabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
     }
+
 }

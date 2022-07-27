@@ -23,11 +23,11 @@
             android:screenOrientation="portrait"
             android:exported="false" />
         <activity
-            android:name=".view.ChassisNumberActivity"
+            android:name=".view.MainActivity"
             android:screenOrientation="portrait"
             android:exported="false" />
         <activity
-            android:name=".view.MainActivity"
+            android:name=".view.ChassisNumberActivity"
             android:screenOrientation="portrait"
             android:exported="true">
             <intent-filter>

@@ -12,24 +12,37 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.constraintlayout.utils.widget.MotionButton
 import androidx.databinding.DataBindingUtil
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.example.warehouse.Application
+import com.example.warehouse.Event
 import com.example.warehouse.R
-import com.example.warehouse.adapter.SpinnerAdapter
+import com.example.warehouse.adapter.Adapter
 import com.example.warehouse.databinding.ActivityMainBinding
 import com.example.warehouse.model.Bikes
 import com.example.warehouse.model.Model
-import com.example.warehouse.model.ModelS
 import com.example.warehouse.network.NetworkResult
 import com.example.warehouse.utils.SharedPref
 import com.example.warehouse.viewmodel.viewModel
 import com.google.android.material.bottomsheet.BottomSheetDialog
+import com.pranavpandey.android.dynamic.toasts.DynamicToast
 import dagger.hilt.android.AndroidEntryPoint
 
 
 @AndroidEntryPoint
-class MainActivity : AppCompatActivity() {
+class MainActivity() : AppCompatActivity(), Event {
 
+    private var s = 0
+    private var ischeckB = 0
+    private var ischeckC = 0
+    private var ischeckBW = 0
+    private var ischeckFW = 0
+    private var ischeckL = 0
+    private var ischeckS = 0
+    private var ischeckTS = 0
+    private val event: Event? = null
     private lateinit var sharedPref: SharedPref
+    private var adapter: Adapter? = null
     private val viewModel by viewModels<viewModel>()
     lateinit var dataBinder: ActivityMainBinding
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -37,9 +50,18 @@ class MainActivity : AppCompatActivity() {
         dataBinder = DataBindingUtil.setContentView(this, R.layout.activity_main)
         sharedPref = SharedPref(application as Application)
         dataBinder.textToolbar.text = intent.getStringExtra("numberBikes")
-        isCheck()
         onClick()
+    }
+
+
+    override fun onStart() {
+        super.onStart()
         fetchDataId()
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        finish()
     }
 
     private fun fetchDataId() {
@@ -47,822 +69,696 @@ class MainActivity : AppCompatActivity() {
         viewModel.response.observe(this) { response ->
             when (response) {
                 is NetworkResult.Success -> {
-                    response.data?.lastIndex?.let { sharedPref.saveDataBody("dsn", 0, (it + 1)) }
+                    response.data?.lastIndex?.let { s = (it + 1) }
+                    DynamicToast.makeSuccess(this, "با موفقیت ارسال شد").show()
                 }
                 is NetworkResult.Error -> {
-                    Toast.makeText(this, response.message, Toast.LENGTH_SHORT).show()
+                    DynamicToast.makeError(this,
+                        " لطفا اینترنت خود را چک کنید و از دوباره اسکن کنید").show()
+                    val intent = Intent(this, ChassisNumberActivity::class.java)
+                    startActivity(intent)
+                    finish()
                 }
                 is NetworkResult.Loading -> {
-                    Toast.makeText(this, "Please Wait", Toast.LENGTH_SHORT).show()
+                    DynamicToast.make(this, "Please Wait").show()
                 }
             }
         }
     }
 
+    override fun sendData(anInt: Int, name: String, id: Int) {
+        if (!isNetworkConnected()) {
+            AlertDialog.Builder(this).setTitle("اتصال اینترنت قطع است")
+                .setMessage("اتصال اینترنت خود را بررسی کنید")
+                .setNegativeButton("متوجه شدم") { _, _ ->
+                    finish()
+                }
+                .setPositiveButton("بررسی اتصال") { _, _ ->
+                    if (!isNetworkConnected()) {
+                        AlertDialog.Builder(this).setTitle("اتصال اینترنت قطع است")
+                            .setMessage("اتصال اینترنت خود را بررسی کنید")
+                            .setNegativeButton("متوجه شدم") { _, _ ->
+                                finish()
+                            }
+                            .setIcon(android.R.drawable.ic_dialog_alert)
+                            .show()
+                    } else {
+                        try {
+                            DynamicToast.makeSuccess(this, "تبریک متصل هستید").show()
+                            if (id == 1) {
+                                viewModel.createBody(Model(name = name,
+                                    anInt = anInt,
+                                    users = Bikes(id = s)))
+                            }
+                            if (id == 2) {
+                                viewModel.createCommand(Model(name = name,
+                                    anInt = anInt,
+                                    users = Bikes(id = s)))
+                            }
+                            if (id == 3) {
+                                viewModel.createBackWheel(Model(name = name,
+                                    anInt = anInt,
+                                    users = Bikes(id = s)))
+                            }
+                            if (id == 4) {
+                                viewModel.createFrontWheel(Model(name = name,
+                                    anInt = anInt,
+                                    users = Bikes(id = s)))
+                            }
+                            if (id == 5) {
+                                viewModel.createLock(Model(name = name,
+                                    anInt = anInt,
+                                    users = Bikes(id = s)))
+                            }
+                            if (id == 6) {
+                                viewModel.createStirrup(Model(name = name,
+                                    anInt = anInt,
+                                    users = Bikes(id = s)))
+                            }
+                            if (id == 7) {
+                                viewModel.createTheSaddle(Model(name = name,
+                                    anInt = anInt,
+                                    users = Bikes(id = s)))
+                            }
+                        } catch (exception: Exception) {
+                            DynamicToast.makeSuccess(this, "ارتباط شما قطع میباشد").show()
+                        }
+                    }
+                }
+                .setIcon(android.R.drawable.ic_dialog_alert)
+                .show()
+        } else {
+            try {
+                if (id == 1) {
+                    viewModel.createBody(Model(name = name,
+                        anInt = anInt,
+                        users = Bikes(id = s)))
+                }
+                if (id == 2) {
+                    viewModel.createCommand(Model(name = name,
+                        anInt = anInt,
+                        users = Bikes(id = s)))
+                }
+                if (id == 3) {
+                    viewModel.createBackWheel(Model(name = name,
+                        anInt = anInt,
+                        users = Bikes(id = s)))
+                }
+                if (id == 4) {
+                    viewModel.createFrontWheel(Model(name = name,
+                        anInt = anInt,
+                        users = Bikes(id = s)))
+                }
+                if (id == 5) {
+                    viewModel.createLock(Model(name = name,
+                        anInt = anInt,
+                        users = Bikes(id = s)))
+                }
+                if (id == 6) {
+                    viewModel.createStirrup(Model(name = name,
+                        anInt = anInt,
+                        users = Bikes(id = s)))
+                }
+                if (id == 7) {
+                    viewModel.createTheSaddle(Model(name = name,
+                        anInt = anInt,
+                        users = Bikes(id = s)))
+                }
+            } catch (exception: Exception) {
+                DynamicToast.makeSuccess(this, "ارتباط شما قطع میباشد").show()
+            }
+        }
+
+    }
+
+
     private fun onClick() {
+        dataBinder.succesB.setOnCheckedChangeListener { _, isChecked ->
+            if (isChecked) {
+                showSendData("ایا مطمئن هستید از ارسال دیتا؟",1)
+            }
+        }
+        dataBinder.succesC.setOnCheckedChangeListener { _, isChecked ->
+            if (isChecked) {
+                showSendData("ایا مطمئن هستید از ارسال دیتا؟", 2)
+            }
+        }
+        dataBinder.succesBW.setOnCheckedChangeListener { _, isChecked ->
+            if (isChecked) {
+                showSendData("ایا مطمئن هستید از ارسال دیتا؟", 3)
+            }
+        }
+        dataBinder.succesFW.setOnCheckedChangeListener { _, isChecked ->
+            if (isChecked) {
+                showSendData("ایا مطمئن هستید از ارسال دیتا؟", 4)
+            }
+        }
+        dataBinder.succesL.setOnCheckedChangeListener { _, isChecked ->
+            if (isChecked) {
+                showSendData("ایا مطمئن هستید از ارسال دیتا؟", 5)
+            }
+        }
+        dataBinder.succesS.setOnCheckedChangeListener { _, isChecked ->
+            if (isChecked) {
+                showSendData("ایا مطمئن هستید از ارسال دیتا؟", 6)
+            }
+        }
+        dataBinder.succesTS.setOnCheckedChangeListener { _, isChecked ->
+            if (isChecked) {
+                showSendData("ایا مطمئن هستید از ارسال دیتا؟", 7)
+            }
+        }
+        dataBinder.editB.setOnClickListener {
+            dataBinder.succesB.isChecked = false
+            dataBinder.succesB.isClickable = true
+            dataBinder.recycleviewBody.visibility = View.VISIBLE
+            dataBinder.radioBody.setBackgroundResource(R.drawable.cover)
+        }
+        dataBinder.editC.setOnClickListener {
+            dataBinder.succesC.isChecked = false
+            dataBinder.succesC.isClickable = true
+            dataBinder.recycleviewCommand.visibility = View.VISIBLE
+            dataBinder.radioCommand.setBackgroundResource(R.drawable.cover)
+        }
+        dataBinder.editBW.setOnClickListener {
+            dataBinder.succesBW.isChecked = false
+            dataBinder.succesBW.isClickable = true
+            dataBinder.recycleviewBackwheel.visibility = View.VISIBLE
+            dataBinder.radioBackWheel.setBackgroundResource(R.drawable.cover)
+        }
+        dataBinder.editFW.setOnClickListener {
+            dataBinder.succesFW.isChecked = false
+            dataBinder.succesFW.isClickable = true
+            dataBinder.recycleviewFrontWheel.visibility = View.VISIBLE
+            dataBinder.radioFrontWheel.setBackgroundResource(R.drawable.cover)
+        }
+        dataBinder.editL.setOnClickListener {
+            dataBinder.succesL.isChecked = false
+            dataBinder.succesL.isClickable = true
+            dataBinder.recycleviewlock.visibility = View.VISIBLE
+            dataBinder.radioLock.setBackgroundResource(R.drawable.cover)
+        }
+        dataBinder.editS.setOnClickListener {
+            dataBinder.succesS.isChecked = false
+            dataBinder.succesS.isClickable = true
+            dataBinder.recycleviewStirrup.visibility = View.VISIBLE
+            dataBinder.radioStirrup.setBackgroundResource(R.drawable.cover)
+        }
+        dataBinder.editTS.setOnClickListener {
+            dataBinder.succesTS.isChecked = false
+            dataBinder.succesTS.isClickable = true
+            dataBinder.recycleviewTheSaddle.visibility = View.VISIBLE
+            dataBinder.radioTheSaddle.setBackgroundResource(R.drawable.cover)
+        }
         dataBinder.scanner.setOnClickListener {
             show(texts = "آیا مطمئن هستید؟")
         }
-    }
+        dataBinder.btnsave.setOnClickListener {
 
-    private fun isCheck() {
-        dataBinder.body.setOnCheckedChangeListener { _, isChecked ->
-            if (isChecked) {
-                val data = ArrayList<ModelS>()
-                data.add(ModelS("1", "پایه نگهدارنده قاب زنجیر"))
-                data.add(ModelS("2", "تنه"))
-                data.add(ModelS("3", "زنجیر"))
-                data.add(ModelS("4", "قاب زنجیر"))
-                data.add(ModelS("5", "قاب روی تنه راست"))
-                data.add(ModelS("6", "قاب روی تنه چپ"))
-                data.add(ModelS("7", "پیچ قاب تنه کوتاه"))
-                data.add(ModelS("8", "پیچ قاب تنه بلند"))
-                data.add(ModelS("9", "پیچ خودکار قاب تنه"))
-                data.add(ModelS("10", "پیچ  سبد"))
-                data.add(ModelS("11", "واشر تخت سبد"))
-                data.add(ModelS("12", "واشر فنری سبد"))
-                data.add(ModelS("13", "کنس دوشاخه جلو"))
-                data.add(ModelS("14", "مهره واشردار نصب دوشاخه"))
-                data.add(ModelS("15", "مهره نصب دوشاخه"))
-                data.add(ModelS("16", "واشر دوشاخه"))
-                data.add(ModelS("17", "ساچمه ریلی دوشاخه"))
+        }
+        dataBinder.crdBody.setOnClickListener {
+            if (!dataBinder.succesB.isChecked) {
+                if (ischeckB == 0) {
+                    val data = ArrayList<Model>()
+                    data.add(Model(name = "پایه نگهدارنده قاب زنجیر"))
+                    data.add(Model(name = "تنه"))
+                    data.add(Model(name = "زنجیر"))
+                    data.add(Model(name = "قاب زنجیر"))
+                    data.add(Model(name = "قاب روی تنه راست"))
+                    data.add(Model(name = "قاب روی تنه چپ"))
+                    data.add(Model(name = "پیچ قاب تنه کوتاه"))
+                    data.add(Model(name = "پیچ قاب تنه بلند"))
+                    data.add(Model(name = "پیچ خودکار قاب تنه"))
+                    data.add(Model(name = "پیچ  سبد"))
+                    data.add(Model(name = "واشر تخت سبد"))
+                    data.add(Model(name = "واشر فنری سبد"))
+                    data.add(Model(name = "کنس دوشاخه جلو"))
+                    data.add(Model(name = "مهره واشردار نصب دوشاخه"))
+                    data.add(Model(name = "مهره نصب دوشاخه"))
+                    data.add(Model(name = "واشر دوشاخه"))
+                    data.add(Model(name = "ساچمه ریلی دوشاخه"))
+                    showDialogOne(data, 1)
+                    dataBinder.succesB.visibility = View.VISIBLE
+                    dataBinder.editB.visibility = View.VISIBLE
+                    ischeckB = 1
+                    dataBinder.recycleviewBody.visibility = View.VISIBLE
+                } else {
+                    dataBinder.recycleviewBody.visibility = View.GONE
+                    dataBinder.succesB.visibility = View.GONE
+                    dataBinder.editB.visibility = View.GONE
+                    ischeckB = 0
+                }
+            }
+        }
+        dataBinder.crdCommand.setOnClickListener {
+            if (!dataBinder.succesC.isChecked) {
+            if (ischeckC == 0) {
+                val data = ArrayList<Model>()
+                data.add(Model(name = "لاستیک دستگیره سمت چپ"))
+                data.add(Model(name = "زنگ هشدار"))
+                data.add(Model(name = "مکانیزم فرمان"))
+                data.add(Model(name = "بارکد فرمان"))
+                data.add(Model(name = "شیلد بارکد فرمان"))
+                data.add(Model(name = "پرچ بارکد فرمان"))
+                data.add(Model(name = "پین کتی"))
+                data.add(Model(name = "پیچ رگلاژ سیم ترمز"))
+                data.add(Model(name = "پیچ نصب کتی"))
+                data.add(Model(name = "نگهدارنده فرمان"))
+                data.add(Model(name = "پیچ نگهدارنده فرمان"))
+                data.add(Model(name = "اسپیسر فرمان"))
                 showDialogOne(data, 2)
+                ischeckC = 1
+                dataBinder.recycleviewCommand.visibility = View.VISIBLE
+                dataBinder.succesC.visibility = View.VISIBLE
+                dataBinder.editC.visibility = View.VISIBLE
+            } else {
+                ischeckC = 0
+                dataBinder.recycleviewCommand.visibility = View.GONE
+                dataBinder.succesC.visibility = View.GONE
+                dataBinder.editC.visibility = View.GONE
+            }
+         }
+        }
+        dataBinder.crdBackWheel.setOnClickListener {
+            if (!dataBinder.succesBW.isChecked) {
+                if (ischeckBW == 0) {
+                    val data = ArrayList<Model>()
+                    data.add(Model(name = "پین نصب لنت ترمز عقب"))
+                    data.add(Model(name = "فنر لنت ترمز عقب"))
+                    data.add(Model(name = "پین اهرم ترمز عقب"))
+                    data.add(Model(name = "مهره نگهدارنده اهرم ترمز عقب"))
+                    data.add(Model(name = "رینگ چرخ عقب"))
+                    data.add(Model(name = "کاسه ترمز چرخ عقب"))
+                    data.add(Model(name = "میل توپی چرخ عقب "))
+                    data.add(Model(name = "مهره نفس گیر عقب"))
+                    data.add(Model(name = "مهره پشت مهره نفس گیر چپ"))
+                    data.add(Model(name = "مهره پشت مهره نفس گیر راست"))
+                    data.add(Model(name = "خورشیدی عقب"))
+                    data.add(Model(name = "سفت کننده زنجیر"))
+                    data.add(Model(name = "سیم گیر عقب"))
+                    data.add(Model(name = "پیچ رگلاژ زنجیر"))
+                    data.add(Model(name = "مهره رگلاژ زنجیر"))
+                    data.add(Model(name = "پیچ مهره و واشر ترمز عقب"))
+                    data.add(Model(name = "پیچ و مهره اهرم بندی سیم ترمز عقب"))
+                    data.add(Model(name = "فنر برگشت ترمز عقب"))
+                    data.add(Model(name = "مهره چرخ عقب"))
+                    data.add(Model(name = "روکش سیم ترمز عقب فله "))
+                    showDialogOne(data, 3)
+                    ischeckBW = 1
+                    dataBinder.recycleviewBackwheel.visibility = View.VISIBLE
+                    dataBinder.succesBW.visibility = View.VISIBLE
+                    dataBinder.editBW.visibility = View.VISIBLE
+                } else {
+                    ischeckBW = 0
+                    dataBinder.recycleviewBackwheel.visibility = View.GONE
+                    dataBinder.succesBW.visibility = View.GONE
+                    dataBinder.editBW.visibility = View.GONE
+                }
             }
         }
-        dataBinder.command.setOnCheckedChangeListener { _, isChecked ->
-            if (isChecked) {
-                val data = ArrayList<ModelS>()
-                data.add(ModelS("1", "لاستیک دستگیره سمت چپ"))
-                data.add(ModelS("2", "زنگ هشدار"))
-                data.add(ModelS("3", "مکانیزم فرمان"))
-                data.add(ModelS("4", "بارکد فرمان"))
-                data.add(ModelS("5", "شیلد بارکد فرمان"))
-                data.add(ModelS("6", "پرچ بارکد فرمان"))
-                data.add(ModelS("7", "پین کتی"))
-                data.add(ModelS("8", "پیچ رگلاژ سیم ترمز"))
-                data.add(ModelS("9", "پیچ نصب کتی"))
-                data.add(ModelS("10", "نگهدارنده فرمان"))
-                data.add(ModelS("11", "پیچ نگهدارنده فرمان"))
-                data.add(ModelS("12", "اسپیسر فرمان"))
-                showDialogOne(data, 1)
+        dataBinder.crdFrontWheel.setOnClickListener {
+            if (!dataBinder.succesFW.isChecked) {
+                if (ischeckFW == 0) {
+                    val data = ArrayList<Model>()
+                    data.add(Model(name = "درب رینگ جلو"))
+                    data.add(Model(name = "لنت ترمز جلو"))
+                    data.add(Model(name = "فنر  لنت ترمز جلو"))
+                    data.add(Model(name = "اهرم بندی ترمز جلو"))
+                    data.add(Model(name = "پیچ و مهره رگلاژ اهرم بندی ترمز جلو"))
+                    data.add(Model(name = "هزار خاری ترمز جلو"))
+                    data.add(Model(name = "میل توپی چرخ جلو"))
+                    data.add(Model(name = "بلبرینگ چرخ جلو و عقب"))
+                    data.add(Model(name = "مهره نفس گیر 1"))
+                    data.add(Model(name = "مهره نفس گیر 2"))
+                    data.add(Model(name = "مهره چرخ جلو"))
+                    data.add(Model(name = "واشر خاردار"))
+                    data.add(Model(name = "واشر تخت چرخ جلو"))
+                    data.add(Model(name = "پیچ نصب گلگیر جلو"))
+                    data.add(Model(name = "سیم گیرچاک دار ترمز جلو"))
+                    showDialogOne(data, 4)
+                    ischeckFW = 1
+                    dataBinder.recycleviewFrontWheel.visibility = View.VISIBLE
+                    dataBinder.succesFW.visibility = View.VISIBLE
+                    dataBinder.editFW.visibility = View.VISIBLE
+                } else {
+                    ischeckFW = 0
+                    dataBinder.recycleviewFrontWheel.visibility = View.GONE
+                    dataBinder.succesFW.visibility = View.GONE
+                    dataBinder.editFW.visibility = View.GONE
+                }
             }
         }
-        dataBinder.backWheel.setOnCheckedChangeListener { _, isChecked ->
-            if (isChecked) {
-                val data = ArrayList<ModelS>()
-                data.add(ModelS("1", "پین نصب لنت ترمز عقب"))
-                data.add(ModelS("2", "فنر لنت ترمز عقب"))
-                data.add(ModelS("3", "پین اهرم ترمز عقب"))
-                data.add(ModelS("4", "مهره نگهدارنده اهرم ترمز عقب"))
-                data.add(ModelS("5", "رینگ چرخ عقب"))
-                data.add(ModelS("6", "کاسه ترمز چرخ عقب"))
-                data.add(ModelS("7", "میل توپی چرخ عقب "))
-                data.add(ModelS("8", "مهره نفس گیر عقب"))
-                data.add(ModelS("9", "مهره پشت مهره نفس گیر چپ"))
-                data.add(ModelS("10", "مهره پشت مهره نفس گیر راست"))
-                data.add(ModelS("11", "خورشیدی عقب"))
-                data.add(ModelS("12", "سفت کننده زنجیر"))
-                data.add(ModelS("13", "سیم گیر عقب"))
-                data.add(ModelS("14", "پیچ رگلاژ زنجیر"))
-                data.add(ModelS("15", "مهره رگلاژ زنجیر"))
-                data.add(ModelS("16", "پیچ مهره و واشر ترمز عقب"))
-                data.add(ModelS("17", "پیچ و مهره اهرم بندی سیم ترمز عقب"))
-                data.add(ModelS("18", "فنر برگشت ترمز عقب"))
-                data.add(ModelS("19", "مهره چرخ عقب"))
-                data.add(ModelS("20", "روکش سیم ترمز عقب فله "))
-                showDialogOne(data, 3)
+        dataBinder.crdLock.setOnClickListener {
+            if (!dataBinder.succesL.isChecked) {
+                if (ischeckL == 0) {
+                    val data = ArrayList<Model>()
+                    data.add(Model(name = "درپوش آهنی قفل (کفی)"))
+                    data.add(Model(name = "نگهدارنده زبانه قفل راست سه سوراخ"))
+                    data.add(Model(name = "نگهدارنده زبانه قفل چپ دو سوراخ"))
+                    showDialogOne(data, 5)
+                    ischeckL = 1
+                    dataBinder.recycleviewlock.visibility = View.VISIBLE
+                    dataBinder.succesL.visibility = View.VISIBLE
+                    dataBinder.editL.visibility = View.VISIBLE
+                } else {
+                    ischeckL = 0
+                    dataBinder.recycleviewlock.visibility = View.GONE
+                    dataBinder.succesL.visibility = View.GONE
+                    dataBinder.editL.visibility = View.GONE
+                }
             }
         }
-        dataBinder.frontWheel.setOnCheckedChangeListener { _, isChecked ->
-            if (isChecked) {
-                val data = ArrayList<ModelS>()
-                data.add(ModelS("1", "درب رینگ جلو"))
-                data.add(ModelS("2", "لنت ترمز جلو"))
-                data.add(ModelS("3", "فنر  لنت ترمز جلو"))
-                data.add(ModelS("4", "اهرم بندی ترمز جلو"))
-                data.add(ModelS("5", "پیچ و مهره رگلاژ اهرم بندی ترمز جلو"))
-                data.add(ModelS("6", "هزار خاری ترمز جلو"))
-                data.add(ModelS("7", "میل توپی چرخ جلو"))
-                data.add(ModelS("8", "بلبرینگ چرخ جلو و عقب"))
-                data.add(ModelS("9", "مهره نفس گیر 1"))
-                data.add(ModelS("10", "مهره نفس گیر 2"))
-                data.add(ModelS("11", "مهره چرخ جلو"))
-                data.add(ModelS("12", "واشر خاردار"))
-                data.add(ModelS("13", "واشر تخت چرخ جلو"))
-                data.add(ModelS("14", "پیچ نصب گلگیر جلو"))
-                data.add(ModelS("15", "سیم گیرچاک دار ترمز جلو"))
-                showDialogOne(data, 4)
+        dataBinder.crdStirrup.setOnClickListener {
+            if (!dataBinder.succesS.isChecked) {
+                if (ischeckS == 0) {
+                    val data = ArrayList<Model>()
+                    data.add(Model(name = "مهره کاسه ساچمه دوچاک"))
+                    data.add(Model(name = "واشر خاردار میل رکاب"))
+                    data.add(Model(name = "ساچمه ریلی"))
+                    data.add(Model(name = "مهره اورینگ دار"))
+                    data.add(Model(name = "کاسه ساچمه بزرگ"))
+                    data.add(Model(name = "پنجه رکاب راست"))
+                    data.add(Model(name = "پنجه رکاب چپ"))
+                    showDialogOne(data, 6)
+                    ischeckS = 1
+                    dataBinder.recycleviewStirrup.visibility = View.VISIBLE
+                    dataBinder.succesS.visibility = View.VISIBLE
+                    dataBinder.editS.visibility = View.VISIBLE
+                } else {
+                    ischeckS = 0
+                    dataBinder.recycleviewStirrup.visibility = View.GONE
+                    dataBinder.succesS.visibility = View.GONE
+                    dataBinder.editS.visibility = View.GONE
+                }
             }
         }
-        dataBinder.lock.setOnCheckedChangeListener { _, isChecked ->
-            if (isChecked) {
-                val data = ArrayList<ModelS>()
-                data.add(ModelS("1", "درپوش آهنی قفل (کفی)"))
-                data.add(ModelS("2", "نگهدارنده زبانه قفل راست سه سوراخ"))
-                data.add(ModelS("3", "نگهدارنده زبانه قفل چپ دو سوراخ"))
-                showDialogOne(data, 5)
+        dataBinder.crdTheSaddle.setOnClickListener {
+            if (!dataBinder.succesTS.isChecked) {
+                if (ischeckTS == 0) {
+                    val data = ArrayList<Model>()
+                    data.add(Model(name = "نگهدارنده دستگیره زین"))
+                    data.add(Model(name = "شاسی زین"))
+                    data.add(Model(name = "مهره شاسی زین"))
+                    data.add(Model(name = "مهره بست زین"))
+                    data.add(Model(name = "پیچ بست زین"))
+                    data.add(Model(name = "نگهدارنده بست زین داخلی"))
+                    data.add(Model(name = "نگهدارنده بست زین خارجی"))
+                    data.add(Model(name = "نگهدارنده میله زین"))
+                    data.add(Model(name = "کشویی میله زین"))
+                    data.add(Model(name = "بدنه قفل زین"))
+                    data.add(Model(name = "دستگیره قفل زین"))
+                    data.add(Model(name = "پیچ بدنه قفل زین"))
+                    data.add(Model(name = "مهره بدنه قفل زین"))
+                    data.add(Model(name = "اسپیسر دستگیره قفل زین"))
+                    data.add(Model(name = "پیچ آلن"))
+                    data.add(Model(name = "پین دستگیره قفل زین"))
+                    data.add(Model(name = "بست سفت کننده زین "))
+                    showDialogOne(data, 7)
+                    ischeckTS = 1
+                    dataBinder.recycleviewTheSaddle.visibility = View.VISIBLE
+                    dataBinder.succesTS.visibility = View.VISIBLE
+                    dataBinder.editTS.visibility = View.VISIBLE
+                } else {
+                    ischeckTS = 0
+                    dataBinder.recycleviewTheSaddle.visibility = View.GONE
+                    dataBinder.succesTS.visibility = View.GONE
+                    dataBinder.editTS.visibility = View.GONE
+                }
             }
         }
-        dataBinder.stirrup.setOnCheckedChangeListener { _, isChecked ->
-            if (isChecked) {
-                val data = ArrayList<ModelS>()
-                data.add(ModelS("1", "مهره کاسه ساچمه دوچاک"))
-                data.add(ModelS("2", "واشر خاردار میل رکاب"))
-                data.add(ModelS("3", "ساچمه ریلی"))
-                data.add(ModelS("4", "مهره اورینگ دار"))
-                data.add(ModelS("5", "کاسه ساچمه بزرگ"))
-                data.add(ModelS("6", "پنجه رکاب راست"))
-                data.add(ModelS("7", "پنجه رکاب چپ"))
-                showDialogOne(data, 6)
-            }
-        }
-        dataBinder.theSaddle.setOnCheckedChangeListener { _, isChecked ->
-            if (isChecked) {
-                val data = ArrayList<ModelS>()
-                data.add(ModelS("1", "نگهدارنده دستگیره زین"))
-                data.add(ModelS("2", "شاسی زین"))
-                data.add(ModelS("3", "مهره شاسی زین"))
-                data.add(ModelS("4", "مهره بست زین"))
-                data.add(ModelS("5", "پیچ بست زین"))
-                data.add(ModelS("6", "نگهدارنده بست زین داخلی"))
-                data.add(ModelS("7", "نگهدارنده بست زین خارجی"))
-                data.add(ModelS("8", "نگهدارنده میله زین"))
-                data.add(ModelS("9", "کشویی میله زین"))
-                data.add(ModelS("10", "بدنه قفل زین"))
-                data.add(ModelS("11", "دستگیره قفل زین"))
-                data.add(ModelS("12", "پیچ بدنه قفل زین"))
-                data.add(ModelS("13", "مهره بدنه قفل زین"))
-                data.add(ModelS("14", "اسپیسر دستگیره قفل زین"))
-                data.add(ModelS("15", "پیچ آلن"))
-                data.add(ModelS("16", "پین دستگیره قفل زین"))
-                data.add(ModelS("17", "بست سفت کننده زین "))
-                showDialogOne(data, 7)
-            }
-        }
-
     }
 
-    private fun showDialogOne(dataS: ArrayList<ModelS> = ArrayList<ModelS>(), int: Int) {
-        val dialog = BottomSheetDialog(this)
-        dialog.setContentView(R.layout.dialog_sheet)
-        val btnSave = dialog.findViewById<MotionButton>(R.id.btnsave)
-        val btncancel = dialog.findViewById<MotionButton>(R.id.btncancel)
-        val spinner = dialog.findViewById<Spinner>(R.id.spinner)
-        val text = dialog.findViewById<TextView>(R.id.textdata)
-        val btnD = dialog.findViewById<RadioGroup>(R.id.btnD)
-        val have = dialog.findViewById<RadioButton>(R.id.haveD)
-        val notHave = dialog.findViewById<RadioButton>(R.id.notHaveD)
-        val broken = dialog.findViewById<RadioButton>(R.id.brokenD)
-        btnSave?.setOnClickListener {
-            if (!isNetworkConnected()) {
-                AlertDialog.Builder(this).setTitle("اتصال اینترنت قطع است")
-                    .setMessage("اتصال اینترنت خود را بررسی کنید")
-                    .setPositiveButton("متوجه شدم") { _, _ ->
-                        finish()
-                    }
-                    .setPositiveButton("بررسی اتصال") { _, _ ->
-                        if (!isNetworkConnected()) {
-                            AlertDialog.Builder(this).setTitle("اتصال اینترنت قطع است")
-                                .setMessage("اتصال اینترنت خود را بررسی کنید")
-                                .setPositiveButton("متوجه شدم") { _, _ ->
-                                    finish()
-                                }
-                                .setIcon(android.R.drawable.ic_dialog_alert)
-                                .show()
-                        } else {
-                            Toast.makeText(this, "تبریک متصل هستید", Toast.LENGTH_SHORT).show()
+
+//    private fun isCheck() {
+//        dataBinder.body.setOnCheckedChangeListener { _, isChecked ->
+//            if (isChecked) {
+//                val data = ArrayList<Model>()
+//                data.add(Model(name = "پایه نگهدارنده قاب زنجیر"))
+//                data.add(Model(name = "تنه"))
+//                data.add(Model(name = "زنجیر"))
+//                data.add(Model(name = "قاب زنجیر"))
+//                data.add(Model(name = "قاب روی تنه راست"))
+//                data.add(Model(name = "قاب روی تنه چپ"))
+//                data.add(Model(name = "پیچ قاب تنه کوتاه"))
+//                data.add(Model(name = "پیچ قاب تنه بلند"))
+//                data.add(Model(name = "پیچ خودکار قاب تنه"))
+//                data.add(Model(name = "پیچ  سبد"))
+//                data.add(Model(name = "واشر تخت سبد"))
+//                data.add(Model(name = "واشر فنری سبد"))
+//                data.add(Model(name = "کنس دوشاخه جلو"))
+//                data.add(Model(name = "مهره واشردار نصب دوشاخه"))
+//                data.add(Model(name = "مهره نصب دوشاخه"))
+//                data.add(Model(name = "واشر دوشاخه"))
+//                data.add(Model(name = "ساچمه ریلی دوشاخه"))
+//                showDialogOne(data, 1)
+//            } else {
+//                dataBinder.body.isChecked = false
+//                dataBinder.recycleviewBody.visibility = View.GONE
+//            }
+//        }
+//        dataBinder.command.setOnCheckedChangeListener { _, isChecked ->
+//            if (isChecked) {
+//                val data = ArrayList<Model>()
+//                data.add(Model(name = "لاستیک دستگیره سمت چپ"))
+//                data.add(Model(name = "زنگ هشدار"))
+//                data.add(Model(name = "مکانیزم فرمان"))
+//                data.add(Model(name = "بارکد فرمان"))
+//                data.add(Model(name = "شیلد بارکد فرمان"))
+//                data.add(Model(name = "پرچ بارکد فرمان"))
+//                data.add(Model(name = "پین کتی"))
+//                data.add(Model(name = "پیچ رگلاژ سیم ترمز"))
+//                data.add(Model(name = "پیچ نصب کتی"))
+//                data.add(Model(name = "نگهدارنده فرمان"))
+//                data.add(Model(name = "پیچ نگهدارنده فرمان"))
+//                data.add(Model(name = "اسپیسر فرمان"))
+//                showDialogOne(data, 2)
+//            } else {
+//                dataBinder.command.isChecked = false
+//                dataBinder.recycleviewCommand.visibility = View.GONE
+//            }
+//        }
+//        dataBinder.backWheel.setOnCheckedChangeListener { _, isChecked ->
+//            if (isChecked) {
+//                val data = ArrayList<Model>()
+//                data.add(Model(name = "پین نصب لنت ترمز عقب"))
+//                data.add(Model(name = "فنر لنت ترمز عقب"))
+//                data.add(Model(name = "پین اهرم ترمز عقب"))
+//                data.add(Model(name = "مهره نگهدارنده اهرم ترمز عقب"))
+//                data.add(Model(name = "رینگ چرخ عقب"))
+//                data.add(Model(name = "کاسه ترمز چرخ عقب"))
+//                data.add(Model(name = "میل توپی چرخ عقب "))
+//                data.add(Model(name = "مهره نفس گیر عقب"))
+//                data.add(Model(name = "مهره پشت مهره نفس گیر چپ"))
+//                data.add(Model(name = "مهره پشت مهره نفس گیر راست"))
+//                data.add(Model(name = "خورشیدی عقب"))
+//                data.add(Model(name = "سفت کننده زنجیر"))
+//                data.add(Model(name = "سیم گیر عقب"))
+//                data.add(Model(name = "پیچ رگلاژ زنجیر"))
+//                data.add(Model(name = "مهره رگلاژ زنجیر"))
+//                data.add(Model(name = "پیچ مهره و واشر ترمز عقب"))
+//                data.add(Model(name = "پیچ و مهره اهرم بندی سیم ترمز عقب"))
+//                data.add(Model(name = "فنر برگشت ترمز عقب"))
+//                data.add(Model(name = "مهره چرخ عقب"))
+//                data.add(Model(name = "روکش سیم ترمز عقب فله "))
+//                showDialogOne(data, 3)
+//            } else {
+//                dataBinder.backWheel.isChecked = false
+//                dataBinder.recycleviewBackwheel.visibility = View.GONE
+//            }
+//        }
+//        dataBinder.frontWheel.setOnCheckedChangeListener { _, isChecked ->
+//            if (isChecked) {
+//                val data = ArrayList<Model>()
+//                data.add(Model(name = "درب رینگ جلو"))
+//                data.add(Model(name = "لنت ترمز جلو"))
+//                data.add(Model(name = "فنر  لنت ترمز جلو"))
+//                data.add(Model(name = "اهرم بندی ترمز جلو"))
+//                data.add(Model(name = "پیچ و مهره رگلاژ اهرم بندی ترمز جلو"))
+//                data.add(Model(name = "هزار خاری ترمز جلو"))
+//                data.add(Model(name = "میل توپی چرخ جلو"))
+//                data.add(Model(name = "بلبرینگ چرخ جلو و عقب"))
+//                data.add(Model(name = "مهره نفس گیر 1"))
+//                data.add(Model(name = "مهره نفس گیر 2"))
+//                data.add(Model(name = "مهره چرخ جلو"))
+//                data.add(Model(name = "واشر خاردار"))
+//                data.add(Model(name = "واشر تخت چرخ جلو"))
+//                data.add(Model(name = "پیچ نصب گلگیر جلو"))
+//                data.add(Model(name = "سیم گیرچاک دار ترمز جلو"))
+//                showDialogOne(data, 4)
+//            } else {
+//                dataBinder.frontWheel.isChecked = false
+//                dataBinder.recycleviewFrontWheel.visibility = View.GONE
+//            }
+//        }
+//        dataBinder.lock.setOnCheckedChangeListener { _, isChecked ->
+//            if (isChecked) {
+//                val data = ArrayList<Model>()
+//                data.add(Model(name = "درپوش آهنی قفل (کفی)"))
+//                data.add(Model(name = "نگهدارنده زبانه قفل راست سه سوراخ"))
+//                data.add(Model(name = "نگهدارنده زبانه قفل چپ دو سوراخ"))
+//                showDialogOne(data, 5)
+//            } else {
+//                dataBinder.lock.isChecked = false
+//                dataBinder.recycleviewlock.visibility = View.GONE
+//            }
+//        }
+//        dataBinder.stirrup.setOnCheckedChangeListener { _, isChecked ->
+//            if (isChecked) {
+//                val data = ArrayList<Model>()
+//                data.add(Model(name = "مهره کاسه ساچمه دوچاک"))
+//                data.add(Model(name = "واشر خاردار میل رکاب"))
+//                data.add(Model(name = "ساچمه ریلی"))
+//                data.add(Model(name = "مهره اورینگ دار"))
+//                data.add(Model(name = "کاسه ساچمه بزرگ"))
+//                data.add(Model(name = "پنجه رکاب راست"))
+//                data.add(Model(name = "پنجه رکاب چپ"))
+//                showDialogOne(data, 6)
+//            } else {
+//                dataBinder.stirrup.isChecked = false
+//                dataBinder.recycleviewStirrup.visibility = View.GONE
+//            }
+//        }
+//        dataBinder.theSaddle.setOnCheckedChangeListener { _, isChecked ->
+//            if (isChecked) {
+//                val data = ArrayList<Model>()
+//                data.add(Model(name = "نگهدارنده دستگیره زین"))
+//                data.add(Model(name = "شاسی زین"))
+//                data.add(Model(name = "مهره شاسی زین"))
+//                data.add(Model(name = "مهره بست زین"))
+//                data.add(Model(name = "پیچ بست زین"))
+//                data.add(Model(name = "نگهدارنده بست زین داخلی"))
+//                data.add(Model(name = "نگهدارنده بست زین خارجی"))
+//                data.add(Model(name = "نگهدارنده میله زین"))
+//                data.add(Model(name = "کشویی میله زین"))
+//                data.add(Model(name = "بدنه قفل زین"))
+//                data.add(Model(name = "دستگیره قفل زین"))
+//                data.add(Model(name = "پیچ بدنه قفل زین"))
+//                data.add(Model(name = "مهره بدنه قفل زین"))
+//                data.add(Model(name = "اسپیسر دستگیره قفل زین"))
+//                data.add(Model(name = "پیچ آلن"))
+//                data.add(Model(name = "پین دستگیره قفل زین"))
+//                data.add(Model(name = "بست سفت کننده زین "))
+//                showDialogOne(data, 7)
+//            } else {
+//                dataBinder.theSaddle.isChecked = false
+//                dataBinder.recycleviewcrdTheSaddle.visibility = View.GONE
+//            }
+//        }
+//
+//    }
+
+
+    private fun showDialogOne(dataS: ArrayList<Model> = ArrayList<Model>(), int: Int) {
+
+        if (!isNetworkConnected()) {
+            AlertDialog.Builder(this).setTitle("اتصال اینترنت قطع است")
+                .setMessage("اتصال اینترنت خود را بررسی کنید")
+                .setNegativeButton("متوجه شدم") { _, _ ->
+                    finish()
+                }
+                .setPositiveButton("بررسی اتصال") { _, _ ->
+                    if (!isNetworkConnected()) {
+                        AlertDialog.Builder(this).setTitle("اتصال اینترنت قطع است")
+                            .setMessage("اتصال اینترنت خود را بررسی کنید")
+                            .setNegativeButton("متوجه شدم") { _, _ ->
+                                finish()
+                            }
+                            .setIcon(android.R.drawable.ic_dialog_alert)
+                            .show()
+                    } else {
+                        try {
+                            DynamicToast.makeSuccess(this, "تبریک متصل هستید").show()
                             if (int == 1) {
-                                if (have?.isChecked == true) {
-                                    btnD?.check(have.id)
-                                    viewModel.createCommand(Model(name = text?.text.toString()
-                                        .trim(),
-                                        anInt = 0,
-                                        users = Bikes(id = sharedPref.findUDataBody())))
-                                    sharedPref.saveDataBody(name = text?.text.toString().trim(),
-                                        anInt = 0,
-                                        users = sharedPref.findUDataBody())
-                                    dialog.dismiss()
-                                    Toast.makeText(this, "با موفقیت ثبت شد", Toast.LENGTH_SHORT)
-                                        .show()
-                                    dataBinder.command.isChecked = false
-                                }
-                                if (notHave?.isChecked == true) {
-                                    btnD?.check(notHave.id)
-                                    viewModel.createCommand(Model(name = text?.text.toString()
-                                        .trim(),
-                                        anInt = 1,
-                                        users = Bikes(id = sharedPref.findUDataBody())))
-                                    sharedPref.saveDataBody(name = text?.text.toString().trim(),
-                                        anInt = 1,
-                                        users = sharedPref.findUDataBody())
-                                    dialog.dismiss()
-                                    Toast.makeText(this, "با موفقیت ثبت شد", Toast.LENGTH_SHORT)
-                                        .show()
-                                    dataBinder.command.isChecked = false
-                                }
-                                if (broken?.isChecked == true) {
-                                    btnD?.check(broken.id)
-                                    viewModel.createCommand(Model(name = text?.text.toString()
-                                        .trim(),
-                                        anInt = 2,
-                                        users = Bikes(id = sharedPref.findUDataBody())))
-                                    sharedPref.saveDataBody(name = text?.text.toString().trim(),
-                                        anInt = 2,
-                                        users = sharedPref.findUDataBody())
-                                    dialog.dismiss()
-                                    Toast.makeText(this, "با موفقیت ثبت شد", Toast.LENGTH_SHORT)
-                                        .show()
-                                    dataBinder.command.isChecked = false
-                                }
+                                val recyclerview = findViewById<RecyclerView>(R.id.recycleviewBody)
+                                recyclerview.visibility = View.VISIBLE
+                                idSetRecycleview(recyclerview, dataS, 1)
                             }
                             if (int == 2) {
-                                if (have?.isChecked == true) {
-                                    btnD?.check(have.id)
-                                    viewModel.createBody(Model(name = text?.text.toString().trim(),
-                                        anInt = 0,
-                                        users = Bikes(id = sharedPref.findUDataBody())))
-                                    sharedPref.saveDataBody(name = text?.text.toString().trim(),
-                                        anInt = 0,
-                                        users = sharedPref.findUDataBody())
-                                    dialog.dismiss()
-                                    Toast.makeText(this, "با موفقیت ثبت شد", Toast.LENGTH_SHORT)
-                                        .show()
-                                    dataBinder.body.isChecked = false
-                                }
-                                if (notHave?.isChecked == true) {
-                                    btnD?.check(notHave.id)
-                                    viewModel.createBody(Model(name = text?.text.toString().trim(),
-                                        anInt = 1,
-                                        users = Bikes(id = sharedPref.findUDataBody())))
-                                    sharedPref.saveDataBody(name = text?.text.toString().trim(),
-                                        anInt = 1,
-                                        users = sharedPref.findUDataBody())
-                                    dialog.dismiss()
-                                    Toast.makeText(this, "با موفقیت ثبت شد", Toast.LENGTH_SHORT)
-                                        .show()
-                                    dataBinder.body.isChecked = false
-                                }
-                                if (broken?.isChecked == true) {
-                                    btnD?.check(broken.id)
-                                    viewModel.createBody(Model(name = text?.text.toString().trim(),
-                                        anInt = 2,
-                                        users = Bikes(id = sharedPref.findUDataBody())))
-                                    sharedPref.saveDataBody(name = text?.text.toString().trim(),
-                                        anInt = 2,
-                                        users = sharedPref.findUDataBody())
-                                    dialog.dismiss()
-                                    Toast.makeText(this, "با موفقیت ثبت شد", Toast.LENGTH_SHORT)
-                                        .show()
-                                    dataBinder.body.isChecked = false
-                                }
-
+                                val recyclerview =
+                                    findViewById<RecyclerView>(R.id.recycleviewCommand)
+                                recyclerview.visibility = View.VISIBLE
+                                idSetRecycleview(recyclerview, dataS, 2)
                             }
                             if (int == 3) {
-                                if (have?.isChecked == true) {
-                                    btnD?.check(have.id)
-                                    viewModel.createBackWheel(Model(name = text?.text.toString()
-                                        .trim(),
-                                        anInt = 0,
-                                        users = Bikes(id = sharedPref.findUDataBody())))
-                                    sharedPref.saveDataBody(name = text?.text.toString().trim(),
-                                        anInt = 0,
-                                        users = sharedPref.findUDataBody())
-                                    dialog.dismiss()
-                                    Toast.makeText(this, "با موفقیت ثبت شد", Toast.LENGTH_SHORT)
-                                        .show()
-                                    dataBinder.backWheel.isChecked = false
-                                }
-                                if (notHave?.isChecked == true) {
-                                    btnD?.check(notHave.id)
-                                    viewModel.createBackWheel(Model(name = text?.text.toString()
-                                        .trim(),
-                                        anInt = 1,
-                                        users = Bikes(id = sharedPref.findUDataBody())))
-                                    sharedPref.saveDataBody(name = text?.text.toString().trim(),
-                                        anInt = 1,
-                                        users = sharedPref.findUDataBody())
-                                    dialog.dismiss()
-                                    Toast.makeText(this, "با موفقیت ثبت شد", Toast.LENGTH_SHORT)
-                                        .show()
-                                    dataBinder.backWheel.isChecked = false
-                                }
-                                if (broken?.isChecked == true) {
-                                    btnD?.check(broken.id)
-                                    viewModel.createBackWheel(Model(name = text?.text.toString()
-                                        .trim(),
-                                        anInt = 2,
-                                        users = Bikes(id = sharedPref.findUDataBody())))
-                                    sharedPref.saveDataBody(name = text?.text.toString().trim(),
-                                        anInt = 2,
-                                        users = sharedPref.findUDataBody())
-                                    dialog.dismiss()
-                                    Toast.makeText(this, "با موفقیت ثبت شد", Toast.LENGTH_SHORT)
-                                        .show()
-                                    dataBinder.backWheel.isChecked = false
-                                }
+                                val recyclerview =
+                                    findViewById<RecyclerView>(R.id.recycleviewBackwheel)
+                                recyclerview.visibility = View.VISIBLE
+                                idSetRecycleview(recyclerview, dataS, 3)
                             }
                             if (int == 4) {
-                                if (have?.isChecked == true) {
-                                    btnD?.check(have.id)
-                                    viewModel.createFrontWheel(Model(name = text?.text.toString()
-                                        .trim(),
-                                        anInt = 0,
-                                        users = Bikes(id = sharedPref.findUDataBody())))
-                                    sharedPref.saveDataBody(name = text?.text.toString().trim(),
-                                        anInt = 0,
-                                        users = sharedPref.findUDataBody())
-                                    dialog.dismiss()
-                                    Toast.makeText(this, "با موفقیت ثبت شد", Toast.LENGTH_SHORT)
-                                        .show()
-                                    dataBinder.backWheel.isChecked = false
-                                }
-                                if (notHave?.isChecked == true) {
-                                    btnD?.check(notHave.id)
-                                    viewModel.createFrontWheel(Model(name = text?.text.toString()
-                                        .trim(),
-                                        anInt = 1,
-                                        users = Bikes(id = sharedPref.findUDataBody())))
-                                    sharedPref.saveDataBody(name = text?.text.toString().trim(),
-                                        anInt = 1,
-                                        users = sharedPref.findUDataBody())
-                                    dialog.dismiss()
-                                    Toast.makeText(this, "با موفقیت ثبت شد", Toast.LENGTH_SHORT)
-                                        .show()
-                                    dataBinder.backWheel.isChecked = false
-                                }
-                                if (broken?.isChecked == true) {
-                                    btnD?.check(broken.id)
-                                    viewModel.createFrontWheel(Model(name = text?.text.toString()
-                                        .trim(),
-                                        anInt = 2,
-                                        users = Bikes(id = sharedPref.findUDataBody())))
-                                    sharedPref.saveDataBody(name = text?.text.toString().trim(),
-                                        anInt = 2,
-                                        users = sharedPref.findUDataBody())
-                                    dialog.dismiss()
-                                    Toast.makeText(this, "با موفقیت ثبت شد", Toast.LENGTH_SHORT)
-                                        .show()
-                                    dataBinder.backWheel.isChecked = false
-                                }
+                                val recyclerview =
+                                    findViewById<RecyclerView>(R.id.recycleviewFrontWheel)
+                                recyclerview.visibility = View.VISIBLE
+                                idSetRecycleview(recyclerview, dataS, 4)
                             }
                             if (int == 5) {
-                                if (have?.isChecked == true) {
-                                    btnD?.check(have.id)
-                                    viewModel.createLock(Model(name = text?.text.toString().trim(),
-                                        anInt = 0,
-                                        users = Bikes(id = sharedPref.findUDataBody())))
-                                    sharedPref.saveDataBody(name = text?.text.toString().trim(),
-                                        anInt = 0,
-                                        users = sharedPref.findUDataBody())
-                                    dialog.dismiss()
-                                    Toast.makeText(this, "با موفقیت ثبت شد", Toast.LENGTH_SHORT)
-                                        .show()
-                                    dataBinder.backWheel.isChecked = false
-                                }
-                                if (notHave?.isChecked == true) {
-                                    btnD?.check(notHave.id)
-                                    viewModel.createLock(Model(name = text?.text.toString().trim(),
-                                        anInt = 1,
-                                        users = Bikes(id = sharedPref.findUDataBody())))
-                                    sharedPref.saveDataBody(name = text?.text.toString().trim(),
-                                        anInt = 1,
-                                        users = sharedPref.findUDataBody())
-                                    dialog.dismiss()
-                                    Toast.makeText(this, "با موفقیت ثبت شد", Toast.LENGTH_SHORT)
-                                        .show()
-                                    dataBinder.backWheel.isChecked = false
-                                }
-                                if (broken?.isChecked == true) {
-                                    btnD?.check(broken.id)
-                                    viewModel.createLock(Model(name = text?.text.toString().trim(),
-                                        anInt = 2,
-                                        users = Bikes(id = sharedPref.findUDataBody())))
-                                    sharedPref.saveDataBody(name = text?.text.toString().trim(),
-                                        anInt = 2,
-                                        users = sharedPref.findUDataBody())
-                                    dialog.dismiss()
-                                    Toast.makeText(this, "با موفقیت ثبت شد", Toast.LENGTH_SHORT)
-                                        .show()
-                                    dataBinder.backWheel.isChecked = false
-                                }
+                                val recyclerview = findViewById<RecyclerView>(R.id.recycleviewlock)
+                                recyclerview.visibility = View.VISIBLE
+                                idSetRecycleview(recyclerview, dataS, 5)
                             }
                             if (int == 6) {
-                                if (have?.isChecked == true) {
-                                    btnD?.check(have.id)
-                                    viewModel.createStirrup(Model(name = text?.text.toString()
-                                        .trim(),
-                                        anInt = 0,
-                                        users = Bikes(id = sharedPref.findUDataBody())))
-                                    sharedPref.saveDataBody(name = text?.text.toString().trim(),
-                                        anInt = 0,
-                                        users = sharedPref.findUDataBody())
-                                    dialog.dismiss()
-                                    Toast.makeText(this, "با موفقیت ثبت شد", Toast.LENGTH_SHORT)
-                                        .show()
-                                    dataBinder.backWheel.isChecked = false
-                                }
-                                if (notHave?.isChecked == true) {
-                                    btnD?.check(notHave.id)
-                                    viewModel.createStirrup(Model(name = text?.text.toString()
-                                        .trim(),
-                                        anInt = 1,
-                                        users = Bikes(id = sharedPref.findUDataBody())))
-                                    sharedPref.saveDataBody(name = text?.text.toString().trim(),
-                                        anInt = 1,
-                                        users = sharedPref.findUDataBody())
-                                    dialog.dismiss()
-                                    Toast.makeText(this, "با موفقیت ثبت شد", Toast.LENGTH_SHORT)
-                                        .show()
-                                    dataBinder.backWheel.isChecked = false
-                                }
-                                if (broken?.isChecked == true) {
-                                    btnD?.check(broken.id)
-                                    viewModel.createStirrup(Model(name = text?.text.toString()
-                                        .trim(),
-                                        anInt = 2,
-                                        users = Bikes(id = sharedPref.findUDataBody())))
-                                    sharedPref.saveDataBody(name = text?.text.toString().trim(),
-                                        anInt = 2,
-                                        users = sharedPref.findUDataBody())
-                                    dialog.dismiss()
-                                    Toast.makeText(this, "با موفقیت ثبت شد", Toast.LENGTH_SHORT)
-                                        .show()
-                                    dataBinder.backWheel.isChecked = false
-                                }
+                                val recyclerview =
+                                    findViewById<RecyclerView>(R.id.recycleviewStirrup)
+                                recyclerview.visibility = View.VISIBLE
+                                idSetRecycleview(recyclerview, dataS, 6)
                             }
                             if (int == 7) {
-                                if (have?.isChecked == true) {
-                                    btnD?.check(have.id)
-                                    viewModel.createTheSaddle(Model(name = text?.text.toString()
-                                        .trim(),
-                                        anInt = 0,
-                                        users = Bikes(id = sharedPref.findUDataBody())))
-                                    sharedPref.saveDataBody(name = text?.text.toString().trim(),
-                                        anInt = 0,
-                                        users = sharedPref.findUDataBody())
-                                    dialog.dismiss()
-                                    Toast.makeText(this, "با موفقیت ثبت شد", Toast.LENGTH_SHORT)
-                                        .show()
-                                    dataBinder.backWheel.isChecked = false
-                                }
-                                if (notHave?.isChecked == true) {
-                                    btnD?.check(notHave.id)
-                                    viewModel.createTheSaddle(Model(name = text?.text.toString()
-                                        .trim(),
-                                        anInt = 1,
-                                        users = Bikes(id = sharedPref.findUDataBody())))
-                                    sharedPref.saveDataBody(name = text?.text.toString().trim(),
-                                        anInt = 1,
-                                        users = sharedPref.findUDataBody())
-                                    dialog.dismiss()
-                                    Toast.makeText(this, "با موفقیت ثبت شد", Toast.LENGTH_SHORT)
-                                        .show()
-                                    dataBinder.backWheel.isChecked = false
-                                }
-                                if (broken?.isChecked == true) {
-                                    btnD?.check(broken.id)
-                                    viewModel.createTheSaddle(Model(name = text?.text.toString()
-                                        .trim(),
-                                        anInt = 2,
-                                        users = Bikes(id = sharedPref.findUDataBody())))
-                                    sharedPref.saveDataBody(name = text?.text.toString().trim(),
-                                        anInt = 2,
-                                        users = sharedPref.findUDataBody())
-                                    dialog.dismiss()
-                                    Toast.makeText(this, "با موفقیت ثبت شد", Toast.LENGTH_SHORT)
-                                        .show()
-                                    dataBinder.backWheel.isChecked = false
-                                }
+                                val recyclerview =
+                                    findViewById<RecyclerView>(R.id.recycleview_the_saddle)
+                                recyclerview.visibility = View.VISIBLE
+                                idSetRecycleview(recyclerview, dataS, 7)
                             }
+                        } catch (exception: Exception) {
+                            DynamicToast.makeSuccess(this, "ارتباط شما قطع میباشد").show()
                         }
                     }
-                    .setIcon(android.R.drawable.ic_dialog_alert)
-                    .show()
-            } else {
+                }
+                .setIcon(android.R.drawable.ic_dialog_alert)
+                .show()
+        } else {
+            try {
                 if (int == 1) {
-                    if (have?.isChecked == true) {
-                        btnD?.check(have.id)
-                        viewModel.createCommand(Model(name = text?.text.toString().trim(),
-                            anInt = 0,
-                            users = Bikes(id = sharedPref.findUDataBody())))
-                        sharedPref.saveDataBody(name = text?.text.toString().trim(),
-                            anInt = 0,
-                            users = sharedPref.findUDataBody())
-                        dialog.dismiss()
-                        Toast.makeText(this, "با موفقیت ثبت شد", Toast.LENGTH_SHORT).show()
-                        dataBinder.command.isChecked = false
-                    }
-                    if (notHave?.isChecked == true) {
-                        btnD?.check(notHave.id)
-                        viewModel.createCommand(Model(name = text?.text.toString().trim(),
-                            anInt = 1,
-                            users = Bikes(id = sharedPref.findUDataBody())))
-                        sharedPref.saveDataBody(name = text?.text.toString().trim(),
-                            anInt = 1,
-                            users = sharedPref.findUDataBody())
-                        dialog.dismiss()
-                        Toast.makeText(this, "با موفقیت ثبت شد", Toast.LENGTH_SHORT).show()
-                        dataBinder.command.isChecked = false
-                    }
-                    if (broken?.isChecked == true) {
-                        btnD?.check(broken.id)
-                        viewModel.createCommand(Model(name = text?.text.toString().trim(),
-                            anInt = 2,
-                            users = Bikes(id = sharedPref.findUDataBody())))
-                        sharedPref.saveDataBody(name = text?.text.toString().trim(),
-                            anInt = 2,
-                            users = sharedPref.findUDataBody())
-                        dialog.dismiss()
-                        Toast.makeText(this, "با موفقیت ثبت شد", Toast.LENGTH_SHORT).show()
-                        dataBinder.command.isChecked = false
-                    }
+                    val recyclerview = findViewById<RecyclerView>(R.id.recycleviewBody)
+                    recyclerview.visibility = View.VISIBLE
+                    idSetRecycleview(recyclerview, dataS, 1)
                 }
                 if (int == 2) {
-                    if (have?.isChecked == true) {
-                        btnD?.check(have.id)
-                        viewModel.createBody(Model(name = text?.text.toString().trim(),
-                            anInt = 0,
-                            users = Bikes(id = sharedPref.findUDataBody())))
-                        sharedPref.saveDataBody(name = text?.text.toString().trim(),
-                            anInt = 0,
-                            users = sharedPref.findUDataBody())
-                        dialog.dismiss()
-                        Toast.makeText(this, "با موفقیت ثبت شد", Toast.LENGTH_SHORT).show()
-                        dataBinder.body.isChecked = false
-                    }
-                    if (notHave?.isChecked == true) {
-                        btnD?.check(notHave.id)
-                        viewModel.createBody(Model(name = text?.text.toString().trim(),
-                            anInt = 1,
-                            users = Bikes(id = sharedPref.findUDataBody())))
-                        sharedPref.saveDataBody(name = text?.text.toString().trim(),
-                            anInt = 1,
-                            users = sharedPref.findUDataBody())
-                        dialog.dismiss()
-                        Toast.makeText(this, "با موفقیت ثبت شد", Toast.LENGTH_SHORT).show()
-                        dataBinder.body.isChecked = false
-                    }
-                    if (broken?.isChecked == true) {
-                        btnD?.check(broken.id)
-                        viewModel.createBody(Model(name = text?.text.toString().trim(),
-                            anInt = 2,
-                            users = Bikes(id = sharedPref.findUDataBody())))
-                        sharedPref.saveDataBody(name = text?.text.toString().trim(),
-                            anInt = 2,
-                            users = sharedPref.findUDataBody())
-                        dialog.dismiss()
-                        Toast.makeText(this, "با موفقیت ثبت شد", Toast.LENGTH_SHORT).show()
-                        dataBinder.body.isChecked = false
-                    }
-
+                    val recyclerview =
+                        findViewById<RecyclerView>(R.id.recycleviewCommand)
+                    recyclerview.visibility = View.VISIBLE
+                    idSetRecycleview(recyclerview, dataS, 2)
                 }
                 if (int == 3) {
-                    if (have?.isChecked == true) {
-                        btnD?.check(have.id)
-                        viewModel.createBackWheel(Model(name = text?.text.toString().trim(),
-                            anInt = 0,
-                            users = Bikes(id = sharedPref.findUDataBody())))
-                        sharedPref.saveDataBody(name = text?.text.toString().trim(),
-                            anInt = 0,
-                            users = sharedPref.findUDataBody())
-                        dialog.dismiss()
-                        Toast.makeText(this, "با موفقیت ثبت شد", Toast.LENGTH_SHORT).show()
-                        dataBinder.backWheel.isChecked = false
-                    }
-                    if (notHave?.isChecked == true) {
-                        btnD?.check(notHave.id)
-                        viewModel.createBackWheel(Model(name = text?.text.toString().trim(),
-                            anInt = 1,
-                            users = Bikes(id = sharedPref.findUDataBody())))
-                        sharedPref.saveDataBody(name = text?.text.toString().trim(),
-                            anInt = 1,
-                            users = sharedPref.findUDataBody())
-                        dialog.dismiss()
-                        Toast.makeText(this, "با موفقیت ثبت شد", Toast.LENGTH_SHORT).show()
-                        dataBinder.backWheel.isChecked = false
-                    }
-                    if (broken?.isChecked == true) {
-                        btnD?.check(broken.id)
-                        viewModel.createBackWheel(Model(name = text?.text.toString().trim(),
-                            anInt = 2,
-                            users = Bikes(id = sharedPref.findUDataBody())))
-                        sharedPref.saveDataBody(name = text?.text.toString().trim(),
-                            anInt = 2,
-                            users = sharedPref.findUDataBody())
-                        dialog.dismiss()
-                        Toast.makeText(this, "با موفقیت ثبت شد", Toast.LENGTH_SHORT).show()
-                        dataBinder.backWheel.isChecked = false
-                    }
+                    val recyclerview =
+                        findViewById<RecyclerView>(R.id.recycleviewBackwheel)
+                    recyclerview.visibility = View.VISIBLE
+                    idSetRecycleview(recyclerview, dataS, 3)
                 }
                 if (int == 4) {
-                    if (have?.isChecked == true) {
-                        btnD?.check(have.id)
-                        viewModel.createFrontWheel(Model(name = text?.text.toString().trim(),
-                            anInt = 0,
-                            users = Bikes(id = sharedPref.findUDataBody())))
-                        sharedPref.saveDataBody(name = text?.text.toString().trim(),
-                            anInt = 0,
-                            users = sharedPref.findUDataBody())
-                        dialog.dismiss()
-                        Toast.makeText(this, "با موفقیت ثبت شد", Toast.LENGTH_SHORT).show()
-                        dataBinder.frontWheel.isChecked = false
-                    }
-                    if (notHave?.isChecked == true) {
-                        btnD?.check(notHave.id)
-                        viewModel.createFrontWheel(Model(name = text?.text.toString().trim(),
-                            anInt = 1,
-                            users = Bikes(id = sharedPref.findUDataBody())))
-                        sharedPref.saveDataBody(name = text?.text.toString().trim(),
-                            anInt = 1,
-                            users = sharedPref.findUDataBody())
-                        dialog.dismiss()
-                        Toast.makeText(this, "با موفقیت ثبت شد", Toast.LENGTH_SHORT).show()
-                        dataBinder.frontWheel.isChecked = false
-                    }
-                    if (broken?.isChecked == true) {
-                        btnD?.check(broken.id)
-                        viewModel.createFrontWheel(Model(name = text?.text.toString().trim(),
-                            anInt = 2,
-                            users = Bikes(id = sharedPref.findUDataBody())))
-                        sharedPref.saveDataBody(name = text?.text.toString().trim(),
-                            anInt = 2,
-                            users = sharedPref.findUDataBody())
-                        dialog.dismiss()
-                        Toast.makeText(this, "با موفقیت ثبت شد", Toast.LENGTH_SHORT).show()
-                        dataBinder.frontWheel.isChecked = false
-                    }
+                    val recyclerview =
+                        findViewById<RecyclerView>(R.id.recycleviewFrontWheel)
+                    recyclerview.visibility = View.VISIBLE
+                    idSetRecycleview(recyclerview, dataS, 4)
                 }
                 if (int == 5) {
-                    if (have?.isChecked == true) {
-                        btnD?.check(have.id)
-                        viewModel.createLock(Model(name = text?.text.toString().trim(),
-                            anInt = 0,
-                            users = Bikes(id = sharedPref.findUDataBody())))
-                        sharedPref.saveDataBody(name = text?.text.toString().trim(),
-                            anInt = 0,
-                            users = sharedPref.findUDataBody())
-                        dialog.dismiss()
-                        Toast.makeText(this, "با موفقیت ثبت شد", Toast.LENGTH_SHORT).show()
-                        dataBinder.lock.isChecked = false
-                    }
-                    if (notHave?.isChecked == true) {
-                        btnD?.check(notHave.id)
-                        viewModel.createLock(Model(name = text?.text.toString().trim(),
-                            anInt = 1,
-                            users = Bikes(id = sharedPref.findUDataBody())))
-                        sharedPref.saveDataBody(name = text?.text.toString().trim(),
-                            anInt = 1,
-                            users = sharedPref.findUDataBody())
-                        dialog.dismiss()
-                        Toast.makeText(this, "با موفقیت ثبت شد", Toast.LENGTH_SHORT).show()
-                        dataBinder.lock.isChecked = false
-                    }
-                    if (broken?.isChecked == true) {
-                        btnD?.check(broken.id)
-                        viewModel.createLock(Model(name = text?.text.toString().trim(),
-                            anInt = 2,
-                            users = Bikes(id = sharedPref.findUDataBody())))
-                        sharedPref.saveDataBody(name = text?.text.toString().trim(),
-                            anInt = 2,
-                            users = sharedPref.findUDataBody())
-                        dialog.dismiss()
-                        Toast.makeText(this, "با موفقیت ثبت شد", Toast.LENGTH_SHORT).show()
-                        dataBinder.lock.isChecked = false
-                    }
+                    val recyclerview = findViewById<RecyclerView>(R.id.recycleviewlock)
+                    recyclerview.visibility = View.VISIBLE
+                    idSetRecycleview(recyclerview, dataS, 5)
                 }
                 if (int == 6) {
-                    if (have?.isChecked == true) {
-                        btnD?.check(have.id)
-                        viewModel.createStirrup(Model(name = text?.text.toString().trim(),
-                            anInt = 0,
-                            users = Bikes(id = sharedPref.findUDataBody())))
-                        sharedPref.saveDataBody(name = text?.text.toString().trim(),
-                            anInt = 0,
-                            users = sharedPref.findUDataBody())
-                        dialog.dismiss()
-                        Toast.makeText(this, "با موفقیت ثبت شد", Toast.LENGTH_SHORT).show()
-                        dataBinder.stirrup.isChecked = false
-                    }
-                    if (notHave?.isChecked == true) {
-                        btnD?.check(notHave.id)
-                        viewModel.createStirrup(Model(name = text?.text.toString().trim(),
-                            anInt = 1,
-                            users = Bikes(id = sharedPref.findUDataBody())))
-                        sharedPref.saveDataBody(name = text?.text.toString().trim(),
-                            anInt = 1,
-                            users = sharedPref.findUDataBody())
-                        dialog.dismiss()
-                        Toast.makeText(this, "با موفقیت ثبت شد", Toast.LENGTH_SHORT).show()
-                        dataBinder.stirrup.isChecked = false
-                    }
-                    if (broken?.isChecked == true) {
-                        btnD?.check(broken.id)
-                        viewModel.createStirrup(Model(name = text?.text.toString().trim(),
-                            anInt = 2,
-                            users = Bikes(id = sharedPref.findUDataBody())))
-                        sharedPref.saveDataBody(name = text?.text.toString().trim(),
-                            anInt = 2,
-                            users = sharedPref.findUDataBody())
-                        dialog.dismiss()
-                        Toast.makeText(this, "با موفقیت ثبت شد", Toast.LENGTH_SHORT).show()
-                        dataBinder.stirrup.isChecked = false
-                    }
+                    val recyclerview =
+                        findViewById<RecyclerView>(R.id.recycleviewStirrup)
+                    recyclerview.visibility = View.VISIBLE
+                    idSetRecycleview(recyclerview, dataS, 6)
                 }
                 if (int == 7) {
-                    if (have?.isChecked == true) {
-                        btnD?.check(have.id)
-                        viewModel.createTheSaddle(Model(name = text?.text.toString().trim(),
-                            anInt = 0,
-                            users = Bikes(id = sharedPref.findUDataBody())))
-                        sharedPref.saveDataBody(name = text?.text.toString().trim(),
-                            anInt = 0,
-                            users = sharedPref.findUDataBody())
-                        dialog.dismiss()
-                        Toast.makeText(this, "با موفقیت ثبت شد", Toast.LENGTH_SHORT).show()
-                        dataBinder.theSaddle.isChecked = false
-                    }
-                    if (notHave?.isChecked == true) {
-                        btnD?.check(notHave.id)
-                        viewModel.createTheSaddle(Model(name = text?.text.toString().trim(),
-                            anInt = 1,
-                            users = Bikes(id = sharedPref.findUDataBody())))
-                        sharedPref.saveDataBody(name = text?.text.toString().trim(),
-                            anInt = 1,
-                            users = sharedPref.findUDataBody())
-                        dialog.dismiss()
-                        Toast.makeText(this, "با موفقیت ثبت شد", Toast.LENGTH_SHORT).show()
-                        dataBinder.theSaddle.isChecked = false
-                    }
-                    if (broken?.isChecked == true) {
-                        btnD?.check(broken.id)
-                        viewModel.createTheSaddle(Model(name = text?.text.toString().trim(),
-                            anInt = 2,
-                            users = Bikes(id = sharedPref.findUDataBody())))
-                        sharedPref.saveDataBody(name = text?.text.toString().trim(),
-                            anInt = 2,
-                            users = sharedPref.findUDataBody())
-                        dialog.dismiss()
-                        Toast.makeText(this, "با موفقیت ثبت شد", Toast.LENGTH_SHORT).show()
-                        dataBinder.theSaddle.isChecked = false
-                    }
+                    val recyclerview =
+                        findViewById<RecyclerView>(R.id.recycleview_the_saddle)
+                    recyclerview.visibility = View.VISIBLE
+                    idSetRecycleview(recyclerview, dataS, 7)
                 }
-            }
-        }
-        btncancel?.setOnClickListener {
-            if (int == 2) {
-                dialog.dismiss()
-                dataBinder.body.isChecked = false
-            }
-            if (int == 1) {
-                dialog.dismiss()
-                dataBinder.command.isChecked = false
-            }
-            if (int == 3) {
-                dialog.dismiss()
-                dataBinder.backWheel.isChecked = false
-            }
-            if (int == 4) {
-                dialog.dismiss()
-                dataBinder.frontWheel.isChecked = false
-            }
-            if (int == 5) {
-                dialog.dismiss()
-                dataBinder.lock.isChecked = false
-            }
-            if (int == 6) {
-                dialog.dismiss()
-                dataBinder.stirrup.isChecked = false
-            }
-            if (int == 7) {
-                dialog.dismiss()
-                dataBinder.theSaddle.isChecked = false
-            }
-        }
-        if (text != null) {
-            sPinner(spinner!!, text = text, dataS)
-        }
-        dialog.setCancelable(false)
-        dialog.show()
-    }
-
-    private fun sPinner(
-        spinner: Spinner,
-        text: TextView,
-        data: ArrayList<ModelS> = ArrayList<ModelS>(),
-    ) {
-        val spinnerAdapter = SpinnerAdapter(this, data)
-        spinner.adapter = spinnerAdapter
-        spinner.onItemSelectedListener = object :
-            AdapterView.OnItemSelectedListener {
-            override fun onItemSelected(
-                parent: AdapterView<*>,
-                view: View, position: Int, id: Long,
-            ) {
-                text.text = data.get(position).text
-            }
-
-            override fun onNothingSelected(parent: AdapterView<*>) {
-
+            } catch (exception: Exception) {
+                DynamicToast.makeSuccess(this, "ارتباط شما قطع میباشد").show()
             }
         }
     }
@@ -871,15 +767,189 @@ class MainActivity : AppCompatActivity() {
         val dialog = BottomSheetDialog(this)
         dialog.setContentView(R.layout.dialogshowqustion)
         val succee = dialog.findViewById<MotionButton>(R.id.succeeQ)
+        val cancel = dialog.findViewById<MotionButton>(R.id.cancelQ)
         val text = dialog.findViewById<TextView>(R.id.textQ)
         text?.text = texts
         succee?.setOnClickListener {
-            val intent = Intent(this, ScanActivity::class.java)
+            val intent = Intent(this, ChassisNumberActivity::class.java)
             startActivity(intent)
             dialog.dismiss()
             finish()
         }
+        cancel?.setOnClickListener {
+            dialog.dismiss()
+        }
+        dialog.setCancelable(false)
+        dialog.show()
+    }
 
+    private fun idSetRecycleview(
+        recyclerview: RecyclerView,
+        data: ArrayList<Model>,
+        int: Int,
+    ) {
+
+        recyclerview.layoutManager = LinearLayoutManager(this)
+//        for (i in 1..20) {
+//           data.add(NoteModel(R.drawable.ic_baseline_folder_24, "Item " + i))
+//        }
+        adapter = Adapter(data, this, int)
+
+        recyclerview.adapter = adapter
+    }
+
+    private fun showSendData(texts: String, int: Int) {
+        val dialog = BottomSheetDialog(this)
+        dialog.setContentView(R.layout.dialogshowqustion)
+        val succee = dialog.findViewById<MotionButton>(R.id.succeeQ)
+        val cancel = dialog.findViewById<MotionButton>(R.id.cancelQ)
+        val text = dialog.findViewById<TextView>(R.id.textQ)
+        text?.text = texts
+        succee?.setOnClickListener {
+            if (int == 1){
+                dataBinder.radioBody.setBackgroundResource(R.color.Green)
+                dataBinder.succesB.isChecked = true
+                dataBinder.succesB.isClickable = false
+                dataBinder.recycleviewBody.visibility = View.GONE
+                dataBinder.succesB.outlineAmbientShadowColor = R.color.Green
+                try {
+                    adapter?.onRefresh(true)
+                    DynamicToast.makeSuccess(this, "با موفقیت ارسال شد").show()
+                    dialog.dismiss()
+                } catch (exception: Exception) {
+                    DynamicToast.makeError(this, "متاسفانه مشکلی پیش آمده").show()
+                    dialog.dismiss()
+                }
+            }
+            if (int == 2){
+                dataBinder.radioCommand.setBackgroundResource(R.color.Green)
+                dataBinder.succesC.isChecked = true
+                dataBinder.succesC.isClickable = false
+                dataBinder.recycleviewCommand.visibility = View.GONE
+                dataBinder.succesC.outlineAmbientShadowColor = R.color.Green
+                try {
+                    adapter?.onRefresh(true)
+                    DynamicToast.makeSuccess(this, "با موفقیت ارسال شد").show()
+                    dialog.dismiss()
+                } catch (exception: Exception) {
+                    DynamicToast.makeError(this, "متاسفانه مشکلی پیش آمده").show()
+                    dialog.dismiss()
+                }
+            }
+            if (int == 3){
+                dataBinder.radioBackWheel.setBackgroundResource(R.color.Green)
+                dataBinder.succesBW.isChecked = true
+                dataBinder.succesBW.isClickable = false
+                dataBinder.recycleviewBackwheel.visibility = View.GONE
+                dataBinder.succesBW.outlineAmbientShadowColor = R.color.Green
+                try {
+                    adapter?.onRefresh(true)
+                    DynamicToast.makeSuccess(this, "با موفقیت ارسال شد").show()
+                    dialog.dismiss()
+                } catch (exception: Exception) {
+                    DynamicToast.makeError(this, "متاسفانه مشکلی پیش آمده").show()
+                    dialog.dismiss()
+                }
+            }
+            if (int == 4){
+                dataBinder.radioFrontWheel.setBackgroundResource(R.color.Green)
+                dataBinder.succesFW.isChecked = true
+                dataBinder.succesFW.isClickable = false
+                dataBinder.recycleviewFrontWheel.visibility = View.GONE
+                dataBinder.succesFW.outlineAmbientShadowColor = R.color.Green
+                try {
+                    adapter?.onRefresh(true)
+                    DynamicToast.makeSuccess(this, "با موفقیت ارسال شد").show()
+                    dialog.dismiss()
+                } catch (exception: Exception) {
+                    DynamicToast.makeError(this, "متاسفانه مشکلی پیش آمده").show()
+                    dialog.dismiss()
+                }
+            }
+            if (int == 5){
+                dataBinder.radioLock.setBackgroundResource(R.color.Green)
+                dataBinder.succesL.isChecked = true
+                dataBinder.succesL.isClickable = false
+                dataBinder.recycleviewlock.visibility = View.GONE
+                dataBinder.succesL.outlineAmbientShadowColor = R.color.Green
+                try {
+                    adapter?.onRefresh(true)
+                    DynamicToast.makeSuccess(this, "با موفقیت ارسال شد").show()
+                    dialog.dismiss()
+                } catch (exception: Exception) {
+                    DynamicToast.makeError(this, "متاسفانه مشکلی پیش آمده").show()
+                    dialog.dismiss()
+                }
+            }
+            if (int == 6){
+                dataBinder.radioStirrup.setBackgroundResource(R.color.Green)
+                dataBinder.succesS.isChecked = true
+                dataBinder.succesS.isClickable = false
+                dataBinder.recycleviewStirrup.visibility = View.GONE
+                dataBinder.succesS.outlineAmbientShadowColor = R.color.Green
+                try {
+                    adapter?.onRefresh(true)
+                    DynamicToast.makeSuccess(this, "با موفقیت ارسال شد").show()
+                    dialog.dismiss()
+                } catch (exception: Exception) {
+                    DynamicToast.makeError(this, "متاسفانه مشکلی پیش آمده").show()
+                    dialog.dismiss()
+                }
+            }
+            if (int == 7){
+                dataBinder.radioTheSaddle.setBackgroundResource(R.color.Green)
+                dataBinder.succesTS.isChecked = true
+                dataBinder.succesTS.isClickable = false
+                dataBinder.recycleviewTheSaddle.visibility = View.GONE
+                dataBinder.succesTS.outlineAmbientShadowColor = R.color.Green
+                try {
+                    adapter?.onRefresh(true)
+                    DynamicToast.makeSuccess(this, "با موفقیت ارسال شد").show()
+                    dialog.dismiss()
+                } catch (exception: Exception) {
+                    DynamicToast.makeError(this, "متاسفانه مشکلی پیش آمده").show()
+                    dialog.dismiss()
+                }
+            }
+        }
+        cancel?.setOnClickListener {
+            if (int == 1){
+                dataBinder.succesB.isChecked = false
+                dataBinder.succesB.isClickable = true
+                dialog.dismiss()
+            }
+            if (int == 2){
+                dataBinder.succesC.isChecked = false
+                dataBinder.succesC.isClickable = true
+                dialog.dismiss()
+            }
+            if (int == 3){
+                dataBinder.succesBW.isChecked = false
+                dataBinder.succesBW.isClickable = true
+                dialog.dismiss()
+            }
+            if (int == 4){
+                dataBinder.succesFW.isChecked = false
+                dataBinder.succesFW.isClickable = true
+                dialog.dismiss()
+            }
+            if (int == 5){
+                dataBinder.succesL.isChecked = false
+                dataBinder.succesL.isClickable = true
+                dialog.dismiss()
+            }
+            if (int == 6){
+                dataBinder.succesS.isChecked = false
+                dataBinder.succesS.isClickable = true
+                dialog.dismiss()
+            }
+            if (int == 7){
+                dataBinder.succesTS.isChecked = false
+                dataBinder.succesTS.isClickable = true
+                dialog.dismiss()
+            }
+        }
+        dialog.setCancelable(false)
         dialog.show()
     }
 
@@ -895,4 +965,6 @@ class MainActivity : AppCompatActivity() {
         return networkCapabilities != null &&
                 networkCapabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
     }
+
 }
+

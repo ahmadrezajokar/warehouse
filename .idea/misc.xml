@@ -11,6 +11,7 @@
         <entry key="..\:/Users/a.jokar/AndroidStudioProjects/warehouse/app/src/main/res/drawable/ic_baseline_remove_red_eye_24.xml" value="0.1" />
         <entry key="..\:/Users/a.jokar/AndroidStudioProjects/warehouse/app/src/main/res/drawable/ic_launcher_background.xml" value="0.1" />
         <entry key="..\:/Users/a.jokar/AndroidStudioProjects/warehouse/app/src/main/res/drawable/line.xml" value="0.1845" />
+        <entry key="..\:/Users/a.jokar/AndroidStudioProjects/warehouse/app/src/main/res/layout/activity_chassis_number.xml" value="0.278125" />
         <entry key="..\:/Users/a.jokar/AndroidStudioProjects/warehouse/app/src/main/res/layout/activity_edit.xml" value="0.278125" />
         <entry key="..\:/Users/a.jokar/AndroidStudioProjects/warehouse/app/src/main/res/layout/activity_main.xml" value="0.25" />
         <entry key="..\:/Users/a.jokar/AndroidStudioProjects/warehouse/app/src/main/res/layout/activity_main2.xml" value="0.278125" />
@@ -18,11 +19,14 @@
         <entry key="..\:/Users/a.jokar/AndroidStudioProjects/warehouse/app/src/main/res/layout/activity_scan.xml" value="0.278125" />
         <entry key="..\:/Users/a.jokar/AndroidStudioProjects/warehouse/app/src/main/res/layout/activity_view.xml" value="0.33" />
         <entry key="..\:/Users/a.jokar/AndroidStudioProjects/warehouse/app/src/main/res/layout/dialog_sheet.xml" value="0.27205882352941174" />
-        <entry key="..\:/Users/a.jokar/AndroidStudioProjects/warehouse/app/src/main/res/layout/dialogshowqustion.xml" value="0.27708333333333335" />
+        <entry key="..\:/Users/a.jokar/AndroidStudioProjects/warehouse/app/src/main/res/layout/dialogshowqustion.xml" value="0.1" />
+        <entry key="..\:/Users/a.jokar/AndroidStudioProjects/warehouse/app/src/main/res/layout/dialogshowqustionchassisnumber.xml" value="0.25" />
         <entry key="..\:/Users/a.jokar/AndroidStudioProjects/warehouse/app/src/main/res/layout/item_spinner.xml" value="0.27708333333333335" />
         <entry key="..\:/Users/a.jokar/AndroidStudioProjects/warehouse/app/src/main/res/layout/recycelviewbikes.xml" value="0.20859375" />
+        <entry key="..\:/Users/a.jokar/AndroidStudioProjects/warehouse/app/src/main/res/layout/recycleview.xml" value="0.27708333333333335" />
         <entry key="..\:/Users/a.jokar/AndroidStudioProjects/warehouse/app/src/main/res/layout/recycleview_layout.xml" value="0.278125" />
         <entry key="..\:/Users/a.jokar/AndroidStudioProjects/warehouse/app/src/main/res/layout/recycleviewbody.xml" value="0.278125" />
+        <entry key="..\:/Users/a.jokar/AndroidStudioProjects/warehouse/app/src/main/res/layout/scanlayout.xml" value="0.278125" />
         <entry key="..\:/Users/a.jokar/AndroidStudioProjects/warehouse/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml" value="0.1485" />
         <entry key="..\:/Users/a.jokar/AndroidStudioProjects/warehouse/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml" value="0.1485" />
       </map>

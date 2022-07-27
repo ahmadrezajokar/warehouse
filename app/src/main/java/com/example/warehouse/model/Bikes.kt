@@ -10,6 +10,8 @@ data class Bikes(
     var id: Int? = null,
     @Json(name = "numberBikes")
     val numberBikes: Long? = 0,
+    @Json(name = "chassisNumber")
+    val chassisNumber: String? = "",
     @Json(name = "create")
     val create: String? = null,
     @Json(name = "update")

@@ -10,6 +10,7 @@
             type="com.example.warehouse.view.MainActivity" />
     </data>
 
+
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -92,28 +93,41 @@
                         android:padding="@dimen/_5sdp">
 
                         <TextView
-                            android:layout_width="0dp"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="@dimen/_10sdp"
-                            android:layout_weight="1"
                             android:text="بدنه"
+                            android:layout_weight="1"
+                            android:gravity="center"
                             android:textAllCaps="true"
                             android:textColor="@color/black"
                             android:textSize="@dimen/_20sdp" />
 
-                        <CheckBox
-                            android:id="@+id/body"
+                        <ImageView
+                            android:id="@+id/editB"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            tools:ignore="UseSwitchCompatOrMaterialXml" />
+                            android:visibility="gone"
+                            android:src="@drawable/ic_baseline_edit_24"
+                            />
+
+                        <CheckBox
+                            android:id="@+id/succesB"
+                            android:visibility="gone"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+
+                            />
+
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/recycleviewBody"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="match_parent"
                     android:layout_below="@+id/crd_body"
+                    android:padding="@dimen/_5sdp"
+                    android:layout_centerHorizontal="true"
                     android:layout_marginTop="@dimen/_10sdp"
                     android:visibility="gone" />
 
@@ -136,27 +150,38 @@
                         android:padding="@dimen/_5sdp">
 
                         <TextView
-                            android:layout_width="wrap_content"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="@dimen/_10sdp"
-                            android:layout_weight="1"
+                            android:gravity="center"
                             android:text="فرمان"
                             android:textAllCaps="true"
+                            android:layout_weight="1"
                             android:textColor="@color/black"
                             android:textSize="@dimen/_20sdp" />
 
-                        <CheckBox
-                            android:id="@+id/command"
+                        <ImageView
+                                android:id="@+id/editC"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            tools:ignore="UseSwitchCompatOrMaterialXml" />
+                            android:visibility="gone"
+                            android:src="@drawable/ic_baseline_edit_24"
+                            />
+
+                        <CheckBox
+                            android:id="@+id/succesC"
+                            android:visibility="gone"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            />
+
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/recycleviewCommand"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="match_parent"
                     android:layout_below="@+id/crd_command"
                     android:layout_marginTop="@dimen/_10sdp"
                     android:visibility="gone" />
@@ -180,26 +205,38 @@
                         android:padding="@dimen/_5sdp">
 
                         <TextView
-                            android:layout_width="wrap_content"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="@dimen/_10sdp"
-                            android:layout_weight="1"
+                            android:gravity="center"
                             android:text="چرخ عقب"
+                            android:layout_weight="1"
                             android:textAllCaps="true"
                             android:textColor="@color/black"
                             android:textSize="@dimen/_20sdp" />
 
-                        <CheckBox
-                            android:id="@+id/back_wheel"
+                        <ImageView
+                            android:id="@+id/editBW"
+                            android:visibility="gone"
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content" />
+                            android:layout_height="wrap_content"
+                            android:src="@drawable/ic_baseline_edit_24"
+                            />
+
+                        <CheckBox
+                            android:id="@+id/succesBW"
+                            android:visibility="gone"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            />
+
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/recycleviewBackwheel"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="match_parent"
                     android:layout_below="@+id/crd_back_wheel"
                     android:layout_marginTop="@dimen/_10sdp"
                     android:visibility="gone" />
@@ -223,26 +260,38 @@
                         android:padding="@dimen/_5sdp">
 
                         <TextView
-                            android:layout_width="wrap_content"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="@dimen/_10sdp"
-                            android:layout_weight="1"
+                           android:gravity="center"
                             android:text="چرخ جلو"
+                            android:layout_weight="1"
                             android:textAllCaps="true"
                             android:textColor="@color/black"
                             android:textSize="@dimen/_20sdp" />
 
-                        <CheckBox
-                            android:id="@+id/front_wheel"
+                        <ImageView
+                            android:id="@+id/editFW"
+                            android:visibility="gone"
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content" />
+                            android:layout_height="wrap_content"
+                            android:src="@drawable/ic_baseline_edit_24"
+                            />
+
+                        <CheckBox
+                            android:id="@+id/succesFW"
+                            android:visibility="gone"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            />
+
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/recycleviewFrontWheel"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="match_parent"
                     android:layout_below="@+id/crd_front_wheel"
                     android:layout_marginTop="@dimen/_10sdp"
                     android:visibility="gone" />
@@ -266,26 +315,38 @@
                         android:padding="@dimen/_5sdp">
 
                         <TextView
-                            android:layout_width="wrap_content"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="@dimen/_10sdp"
-                            android:layout_weight="1"
+                            android:gravity="center"
                             android:text="قفل"
+                            android:layout_weight="1"
                             android:textAllCaps="true"
                             android:textColor="@color/black"
                             android:textSize="@dimen/_20sdp" />
 
-                        <CheckBox
-                            android:id="@+id/lock"
+                        <ImageView
+                            android:id="@+id/editL"
+                            android:visibility="gone"
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content" />
+                            android:layout_height="wrap_content"
+                            android:src="@drawable/ic_baseline_edit_24"
+                            />
+
+                        <CheckBox
+                            android:id="@+id/succesL"
+                            android:visibility="gone"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            />
+
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/recycleviewlock"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="match_parent"
                     android:layout_below="@+id/crd_lock"
                     android:layout_marginTop="@dimen/_10sdp"
                     android:visibility="gone" />
@@ -309,26 +370,38 @@
                         android:padding="@dimen/_5sdp">
 
                         <TextView
-                            android:layout_width="wrap_content"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="@dimen/_10sdp"
-                            android:layout_weight="1"
+                            android:gravity="center"
                             android:text="زین"
+                            android:layout_weight="1"
                             android:textAllCaps="true"
                             android:textColor="@color/black"
                             android:textSize="@dimen/_20sdp" />
 
-                        <CheckBox
-                            android:id="@+id/the_saddle"
+                        <ImageView
+                            android:id="@+id/editTS"
+                            android:visibility="gone"
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content" />
+                            android:layout_height="wrap_content"
+                            android:src="@drawable/ic_baseline_edit_24"
+                            />
+
+                        <CheckBox
+                            android:id="@+id/succesTS"
+                            android:visibility="gone"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            />
+
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
                 <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/recycleviewcrd_the_saddle"
+                    android:id="@+id/recycleview_the_saddle"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="match_parent"
                     android:layout_below="@+id/crd_the_saddle"
                     android:layout_marginTop="@dimen/_10sdp"
                     android:visibility="gone" />
@@ -337,7 +410,7 @@
                     android:id="@+id/crd_stirrup"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_below="@+id/recycleviewcrd_the_saddle"
+                    android:layout_below="@+id/recycleview_the_saddle"
                     android:layout_marginTop="@dimen/_10sdp"
                     android:gravity="center"
                     app:cardCornerRadius="@dimen/_30sdp">
@@ -352,29 +425,106 @@
                         android:padding="@dimen/_5sdp">
 
                         <TextView
-                            android:layout_width="wrap_content"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="@dimen/_10sdp"
-                            android:layout_weight="1"
+                            android:gravity="center"
                             android:text="رکاب"
                             android:textAllCaps="true"
+                            android:layout_weight="1"
                             android:textColor="@color/black"
                             android:textSize="@dimen/_20sdp" />
 
-                        <CheckBox
-                            android:id="@+id/stirrup"
+                        <ImageView
+                            android:id="@+id/editS"
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content" />
+                            android:visibility="gone"
+                            android:layout_height="wrap_content"
+                            android:src="@drawable/ic_baseline_edit_24"
+                            />
+
+                        <CheckBox
+                            android:id="@+id/succesS"
+                            android:visibility="gone"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            />
+
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/recycleviewStirrup"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="match_parent"
                     android:layout_below="@+id/crd_stirrup"
                     android:layout_marginTop="@dimen/_10sdp"
                     android:visibility="gone" />
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/crd_document"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/recycleviewStirrup"
+                    android:layout_marginStart="@dimen/_10sdp"
+                    android:layout_marginTop="@dimen/_20sdp"
+                    android:layout_marginEnd="@dimen/_10sdp"
+                    android:layout_marginBottom="@dimen/_5sdp"
+                    android:gravity="center"
+                    app:cardCornerRadius="@dimen/_10sdp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:orientation="horizontal"
+                        android:src="@drawable/cover">
+
+                        <EditText
+                            android:id="@+id/edit_document"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="@android:color/transparent"
+                            android:gravity="top"
+                            android:hint="یاداشت"
+                            android:padding="@dimen/_10sdp"
+                            android:textCursorDrawable="@color/cardview_dark_background"
+                            app:layout_constraintBottom_toBottomOf="parent" />
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/btnsave"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_40sdp"
+                    android:layout_below="@+id/crd_document"
+                    android:layout_marginStart="@dimen/_20sdp"
+                    android:layout_marginTop="@dimen/_20sdp"
+                    android:layout_marginEnd="@dimen/_20sdp"
+                    android:layout_marginBottom="@dimen/_5sdp"
+                    android:gravity="center"
+                    android:layout_centerInParent="true"
+                    app:cardCornerRadius="@dimen/_30sdp">
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_below="@+id/crd_document"
+                        android:background="@color/OrangBdood"
+                        android:paddingTop="@dimen/_5sdp"
+                        android:gravity="center">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:gravity="center"
+                            android:text="ثبت نهایی"
+                            android:textAllCaps="true"
+                            android:textColor="@color/white"
+                            android:textSize="@dimen/_20sdp" />
+                    </RelativeLayout>
+                </androidx.cardview.widget.CardView>
             </RelativeLayout>
         </androidx.core.widget.NestedScrollView>
     </RelativeLayout>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="@dimen/_10sdp"
+    android:gravity="center"
+    android:layoutDirection="rtl"
+    android:orientation="vertical"
+    android:textDirection="rtl">
+
+    <TextView
+        android:id="@+id/textDC"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="@dimen/_15sdp"
+        tools:text="آیا مطمئن هستید؟" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        >
+        <EditText
+            android:id="@+id/edittext"
+            android:layout_width="@dimen/_150sdp"
+            android:layout_height="wrap_content"
+            android:textDirection="ltr"
+            android:inputType="number"
+            android:maxLength="4"
+            android:maxLines="1"
+            android:textSize="@dimen/_15sdp"
+            />
+        <TextView
+            android:id="@+id/textn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="@dimen/_15sdp"
+            tools:text="223911712B" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="horizontal"
+        >
+        <androidx.constraintlayout.utils.widget.MotionButton
+            android:id="@+id/succeChassis"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:backgroundTint="@color/OrangBdood"
+            android:gravity="center"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:text="بعدی"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_15sdp" />
+        <androidx.constraintlayout.utils.widget.MotionButton
+            android:id="@+id/cancelChassis"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_weight="1"
+            android:backgroundTint="@color/OrangBdood"
+            android:gravity="center"
+            android:orientation="horizontal"
+            tools:text="بعدی"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_15sdp" />
+    </LinearLayout>
+
+</LinearLayout>

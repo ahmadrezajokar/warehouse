@@ -12,26 +12,19 @@ class SharedPref @Inject constructor(application: Application) {
         application.getSharedPreferences("pref", Context.MODE_PRIVATE)
 
 
-    fun saveDataBody(name: String, anInt: Int, users: Int) {
+    fun saveData(name: String, anInt: Int) {
         var editor = preferences.edit()
         editor.putString("name", name)
         editor.putInt("anInt", anInt)
-        editor.putInt("users", users)
         editor.apply()
     }
 
+    fun savePosition(users: Int){
+        var editor = preferences.edit()
+        editor.putInt("users", users)
+    }
     fun findSDataBody() = preferences.getString("name", "")
     fun findAIDataBody() = preferences.getInt("anInt", 0)
-    fun findUDataBody() = preferences.getInt("users", 0)
-
-
-    fun save(name: String) {
-        var editor = preferences.edit()
-        editor.putString("url", name)
-        editor.apply()
-    }
-
-    fun get() = preferences.getString("url", "")
-
+    fun findPosition() = preferences.getInt("users", 0)
 }
 

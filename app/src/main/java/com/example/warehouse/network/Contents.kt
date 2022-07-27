@@ -13,7 +13,7 @@ class Contents {
             const val Post_STIRRUP = "wareHouse/stirrup/create"
             const val POST_Command = "wareHouse/command/create"
             const val POST_bikes = "wareHouse/bikes/create"
-            const val API_KEY = "Authorization: 2b12f7d0-0096-4de7-88ce-0b8dcf3e2a9e"
+            const val API_KEY = "Authorization: a04d11c4-f58d-424d-acd0-76c1c8319d13"
         }
 
 }

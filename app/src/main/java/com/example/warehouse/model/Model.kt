@@ -9,10 +9,9 @@ data class Model(
     @Json(name = "id")
     val id: Long? = 0,
     @Json(name = "name")
-    val name: String? = null,
+    var name: String? = null,
     @Json(name = "anInt")
-    val anInt: Int? = null,
+    var anInt: Int? = null,
     @Json(name = "users")
     var users: Bikes? = Bikes(),
 )
-

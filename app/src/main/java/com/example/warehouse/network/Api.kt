@@ -29,6 +29,12 @@ interface Api {
     ): Response<Model?>
 
     @Headers(Contents.API_KEY)
+    @POST(Contents.POST_BatchBody)
+    suspend fun batchCreateBody(
+        @retrofit2.http.Body model: List<Model>?,
+    ): Response<List<Model>?>
+
+    @Headers(Contents.API_KEY)
     @POST(Contents.POST_Command)
     suspend fun createCommand(
         @retrofit2.http.Body model: Model?,

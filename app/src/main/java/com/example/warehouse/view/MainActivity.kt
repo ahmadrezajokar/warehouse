@@ -15,7 +15,6 @@ import androidx.databinding.DataBindingUtil
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.warehouse.Application
-import com.example.warehouse.Event
 import com.example.warehouse.R
 import com.example.warehouse.adapter.Adapter
 import com.example.warehouse.databinding.ActivityMainBinding
@@ -30,7 +29,7 @@ import dagger.hilt.android.AndroidEntryPoint
 
 
 @AndroidEntryPoint
-class MainActivity() : AppCompatActivity(), Event {
+class MainActivity() : AppCompatActivity() {
 
     private var s = 0
     private var ischeckB = 0
@@ -40,7 +39,6 @@ class MainActivity() : AppCompatActivity(), Event {
     private var ischeckL = 0
     private var ischeckS = 0
     private var ischeckTS = 0
-    private val event: Event? = null
     private lateinit var sharedPref: SharedPref
     private var adapter: Adapter? = null
     private val viewModel by viewModels<viewModel>()
@@ -52,18 +50,14 @@ class MainActivity() : AppCompatActivity(), Event {
         dataBinder.textToolbar.text = intent.getStringExtra("numberBikes")
         onClick()
     }
-
-
     override fun onStart() {
         super.onStart()
         fetchDataId()
     }
-
     override fun onDestroy() {
         super.onDestroy()
         finish()
     }
-
     private fun fetchDataId() {
         viewModel.fetchResponse()
         viewModel.response.observe(this) { response ->
@@ -85,112 +79,111 @@ class MainActivity() : AppCompatActivity(), Event {
             }
         }
     }
-
-    override fun sendData(anInt: Int, name: String, id: Int) {
-        if (!isNetworkConnected()) {
-            AlertDialog.Builder(this).setTitle("اتصال اینترنت قطع است")
-                .setMessage("اتصال اینترنت خود را بررسی کنید")
-                .setNegativeButton("متوجه شدم") { _, _ ->
-                    finish()
-                }
-                .setPositiveButton("بررسی اتصال") { _, _ ->
-                    if (!isNetworkConnected()) {
-                        AlertDialog.Builder(this).setTitle("اتصال اینترنت قطع است")
-                            .setMessage("اتصال اینترنت خود را بررسی کنید")
-                            .setNegativeButton("متوجه شدم") { _, _ ->
-                                finish()
-                            }
-                            .setIcon(android.R.drawable.ic_dialog_alert)
-                            .show()
-                    } else {
-                        try {
-                            DynamicToast.makeSuccess(this, "تبریک متصل هستید").show()
-                            if (id == 1) {
-                                viewModel.createBody(Model(name = name,
-                                    anInt = anInt,
-                                    users = Bikes(id = s)))
-                            }
-                            if (id == 2) {
-                                viewModel.createCommand(Model(name = name,
-                                    anInt = anInt,
-                                    users = Bikes(id = s)))
-                            }
-                            if (id == 3) {
-                                viewModel.createBackWheel(Model(name = name,
-                                    anInt = anInt,
-                                    users = Bikes(id = s)))
-                            }
-                            if (id == 4) {
-                                viewModel.createFrontWheel(Model(name = name,
-                                    anInt = anInt,
-                                    users = Bikes(id = s)))
-                            }
-                            if (id == 5) {
-                                viewModel.createLock(Model(name = name,
-                                    anInt = anInt,
-                                    users = Bikes(id = s)))
-                            }
-                            if (id == 6) {
-                                viewModel.createStirrup(Model(name = name,
-                                    anInt = anInt,
-                                    users = Bikes(id = s)))
-                            }
-                            if (id == 7) {
-                                viewModel.createTheSaddle(Model(name = name,
-                                    anInt = anInt,
-                                    users = Bikes(id = s)))
-                            }
-                        } catch (exception: Exception) {
-                            DynamicToast.makeSuccess(this, "ارتباط شما قطع میباشد").show()
-                        }
-                    }
-                }
-                .setIcon(android.R.drawable.ic_dialog_alert)
-                .show()
-        } else {
-            try {
-                if (id == 1) {
-                    viewModel.createBody(Model(name = name,
-                        anInt = anInt,
-                        users = Bikes(id = s)))
-                }
-                if (id == 2) {
-                    viewModel.createCommand(Model(name = name,
-                        anInt = anInt,
-                        users = Bikes(id = s)))
-                }
-                if (id == 3) {
-                    viewModel.createBackWheel(Model(name = name,
-                        anInt = anInt,
-                        users = Bikes(id = s)))
-                }
-                if (id == 4) {
-                    viewModel.createFrontWheel(Model(name = name,
-                        anInt = anInt,
-                        users = Bikes(id = s)))
-                }
-                if (id == 5) {
-                    viewModel.createLock(Model(name = name,
-                        anInt = anInt,
-                        users = Bikes(id = s)))
-                }
-                if (id == 6) {
-                    viewModel.createStirrup(Model(name = name,
-                        anInt = anInt,
-                        users = Bikes(id = s)))
-                }
-                if (id == 7) {
-                    viewModel.createTheSaddle(Model(name = name,
-                        anInt = anInt,
-                        users = Bikes(id = s)))
-                }
-            } catch (exception: Exception) {
-                DynamicToast.makeSuccess(this, "ارتباط شما قطع میباشد").show()
-            }
-        }
-
-    }
-
+//        if (!isNetworkConnected()) {
+//            AlertDialog.Builder(this).setTitle("اتصال اینترنت قطع است")
+//                .setMessage("اتصال اینترنت خود را بررسی کنید")
+//                .setNegativeButton("متوجه شدم") { _, _ ->
+//                    finish()
+//                }
+//                .setPositiveButton("بررسی اتصال") { _, _ ->
+//                    if (!isNetworkConnected()) {
+//                        AlertDialog.Builder(this).setTitle("اتصال اینترنت قطع است")
+//                            .setMessage("اتصال اینترنت خود را بررسی کنید")
+//                            .setNegativeButton("متوجه شدم") { _, _ ->
+//                                finish()
+//                            }
+//                            .setIcon(android.R.drawable.ic_dialog_alert)
+//                            .show()
+//                    } else {
+//                        try {
+//                            DynamicToast.makeSuccess(this, "تبریک متصل هستید").show()
+//                            if (id == 1) {
+//                                val list = ArrayList<Model>()
+//                                list.addAll(Model(name = name,
+//                                    anInt = anInt,
+//                                    users = Bikes(id = s)))
+//                                viewModel.batchCreateBody()
+//                            }
+//                            if (id == 2) {
+//                                viewModel.createCommand(Model(name = name,
+//                                    anInt = anInt,
+//                                    users = Bikes(id = s)))
+//                            }
+//                            if (id == 3) {
+//                                viewModel.createBackWheel(Model(name = name,
+//                                    anInt = anInt,
+//                                    users = Bikes(id = s)))
+//                            }
+//                            if (id == 4) {
+//                                viewModel.createFrontWheel(Model(name = name,
+//                                    anInt = anInt,
+//                                    users = Bikes(id = s)))
+//                            }
+//                            if (id == 5) {
+//                                viewModel.createLock(Model(name = name,
+//                                    anInt = anInt,
+//                                    users = Bikes(id = s)))
+//                            }
+//                            if (id == 6) {
+//                                viewModel.createStirrup(Model(name = name,
+//                                    anInt = anInt,
+//                                    users = Bikes(id = s)))
+//                            }
+//                            if (id == 7) {
+//                                viewModel.createTheSaddle(Model(name = name,
+//                                    anInt = anInt,
+//                                    users = Bikes(id = s)))
+//                            }
+//                        } catch (exception: Exception) {
+//                            DynamicToast.makeSuccess(this, "ارتباط شما قطع میباشد").show()
+//                        }
+//                    }
+//                }
+//                .setIcon(android.R.drawable.ic_dialog_alert)
+//                .show()
+//        } else {
+//            try {
+//                if (id == 1) {
+//                    viewModel.createBody(Model(name = name,
+//                        anInt = anInt,
+//                        users = Bikes(id = s)))
+//                }
+//                if (id == 2) {
+//                    viewModel.createCommand(Model(name = name,
+//                        anInt = anInt,
+//                        users = Bikes(id = s)))
+//                }
+//                if (id == 3) {
+//                    viewModel.createBackWheel(Model(name = name,
+//                        anInt = anInt,
+//                        users = Bikes(id = s)))
+//                }
+//                if (id == 4) {
+//                    viewModel.createFrontWheel(Model(name = name,
+//                        anInt = anInt,
+//                        users = Bikes(id = s)))
+//                }
+//                if (id == 5) {
+//                    viewModel.createLock(Model(name = name,
+//                        anInt = anInt,
+//                        users = Bikes(id = s)))
+//                }
+//                if (id == 6) {
+//                    viewModel.createStirrup(Model(name = name,
+//                        anInt = anInt,
+//                        users = Bikes(id = s)))
+//                }
+//                if (id == 7) {
+//                    viewModel.createTheSaddle(Model(name = name,
+//                        anInt = anInt,
+//                        users = Bikes(id = s)))
+//                }
+//            } catch (exception: Exception) {
+//                DynamicToast.makeSuccess(this, "ارتباط شما قطع میباشد").show()
+//            }
+//        }
+//
+//    }
 
     private fun onClick() {
         dataBinder.succesB.setOnCheckedChangeListener { _, isChecked ->
@@ -487,8 +480,6 @@ class MainActivity() : AppCompatActivity(), Event {
             }
         }
     }
-
-
 //    private fun isCheck() {
 //        dataBinder.body.setOnCheckedChangeListener { _, isChecked ->
 //            if (isChecked) {
@@ -649,7 +640,6 @@ class MainActivity() : AppCompatActivity(), Event {
 
 
     private fun showDialogOne(dataS: ArrayList<Model> = ArrayList<Model>(), int: Int) {
-
         if (!isNetworkConnected()) {
             AlertDialog.Builder(this).setTitle("اتصال اینترنت قطع است")
                 .setMessage("اتصال اینترنت خود را بررسی کنید")
@@ -669,44 +659,44 @@ class MainActivity() : AppCompatActivity(), Event {
                         try {
                             DynamicToast.makeSuccess(this, "تبریک متصل هستید").show()
                             if (int == 1) {
-                                val recyclerview = findViewById<RecyclerView>(R.id.recycleviewBody)
+                                val recyclerview = findViewById<RecyclerView>(R.id.listB)
                                 recyclerview.visibility = View.VISIBLE
-                                idSetRecycleview(recyclerview, dataS, 1)
+                                idSetRecycleview(recyclerview, dataS,int)
                             }
                             if (int == 2) {
                                 val recyclerview =
                                     findViewById<RecyclerView>(R.id.recycleviewCommand)
                                 recyclerview.visibility = View.VISIBLE
-                                idSetRecycleview(recyclerview, dataS, 2)
+                                idSetRecycleview(recyclerview, dataS,int)
                             }
                             if (int == 3) {
                                 val recyclerview =
                                     findViewById<RecyclerView>(R.id.recycleviewBackwheel)
                                 recyclerview.visibility = View.VISIBLE
-                                idSetRecycleview(recyclerview, dataS, 3)
+                                idSetRecycleview(recyclerview, dataS,int)
                             }
                             if (int == 4) {
                                 val recyclerview =
                                     findViewById<RecyclerView>(R.id.recycleviewFrontWheel)
                                 recyclerview.visibility = View.VISIBLE
-                                idSetRecycleview(recyclerview, dataS, 4)
+                                idSetRecycleview(recyclerview, dataS,int)
                             }
                             if (int == 5) {
                                 val recyclerview = findViewById<RecyclerView>(R.id.recycleviewlock)
                                 recyclerview.visibility = View.VISIBLE
-                                idSetRecycleview(recyclerview, dataS, 5)
+                                idSetRecycleview(recyclerview, dataS,int)
                             }
                             if (int == 6) {
                                 val recyclerview =
                                     findViewById<RecyclerView>(R.id.recycleviewStirrup)
                                 recyclerview.visibility = View.VISIBLE
-                                idSetRecycleview(recyclerview, dataS, 6)
+                                idSetRecycleview(recyclerview, dataS,int)
                             }
                             if (int == 7) {
                                 val recyclerview =
                                     findViewById<RecyclerView>(R.id.recycleview_the_saddle)
                                 recyclerview.visibility = View.VISIBLE
-                                idSetRecycleview(recyclerview, dataS, 7)
+                                idSetRecycleview(recyclerview, dataS,int)
                             }
                         } catch (exception: Exception) {
                             DynamicToast.makeSuccess(this, "ارتباط شما قطع میباشد").show()
@@ -716,50 +706,46 @@ class MainActivity() : AppCompatActivity(), Event {
                 .setIcon(android.R.drawable.ic_dialog_alert)
                 .show()
         } else {
-            try {
                 if (int == 1) {
-                    val recyclerview = findViewById<RecyclerView>(R.id.recycleviewBody)
+                    val recyclerview = findViewById<RecyclerView>(R.id.listB)
                     recyclerview.visibility = View.VISIBLE
-                    idSetRecycleview(recyclerview, dataS, 1)
+                    idSetRecycleview(recyclerview, dataS,int)
                 }
                 if (int == 2) {
                     val recyclerview =
                         findViewById<RecyclerView>(R.id.recycleviewCommand)
                     recyclerview.visibility = View.VISIBLE
-                    idSetRecycleview(recyclerview, dataS, 2)
+                    idSetRecycleview(recyclerview, dataS,int)
                 }
                 if (int == 3) {
                     val recyclerview =
                         findViewById<RecyclerView>(R.id.recycleviewBackwheel)
                     recyclerview.visibility = View.VISIBLE
-                    idSetRecycleview(recyclerview, dataS, 3)
+                    idSetRecycleview(recyclerview, dataS,int)
                 }
                 if (int == 4) {
                     val recyclerview =
                         findViewById<RecyclerView>(R.id.recycleviewFrontWheel)
                     recyclerview.visibility = View.VISIBLE
-                    idSetRecycleview(recyclerview, dataS, 4)
+                    idSetRecycleview(recyclerview, dataS,int)
                 }
                 if (int == 5) {
                     val recyclerview = findViewById<RecyclerView>(R.id.recycleviewlock)
                     recyclerview.visibility = View.VISIBLE
-                    idSetRecycleview(recyclerview, dataS, 5)
+                    idSetRecycleview(recyclerview, dataS,int)
                 }
                 if (int == 6) {
                     val recyclerview =
                         findViewById<RecyclerView>(R.id.recycleviewStirrup)
                     recyclerview.visibility = View.VISIBLE
-                    idSetRecycleview(recyclerview, dataS, 6)
+                    idSetRecycleview(recyclerview, dataS,int)
                 }
                 if (int == 7) {
                     val recyclerview =
                         findViewById<RecyclerView>(R.id.recycleview_the_saddle)
                     recyclerview.visibility = View.VISIBLE
-                    idSetRecycleview(recyclerview, dataS, 7)
+                    idSetRecycleview(recyclerview, dataS,int)
                 }
-            } catch (exception: Exception) {
-                DynamicToast.makeSuccess(this, "ارتباط شما قطع میباشد").show()
-            }
         }
     }
 
@@ -786,14 +772,14 @@ class MainActivity() : AppCompatActivity(), Event {
     private fun idSetRecycleview(
         recyclerview: RecyclerView,
         data: ArrayList<Model>,
-        int: Int,
+        int: Int
     ) {
 
         recyclerview.layoutManager = LinearLayoutManager(this)
 //        for (i in 1..20) {
 //           data.add(NoteModel(R.drawable.ic_baseline_folder_24, "Item " + i))
 //        }
-        adapter = Adapter(data, this, int)
+        adapter = Adapter(data,int,s)
 
         recyclerview.adapter = adapter
     }
@@ -813,7 +799,13 @@ class MainActivity() : AppCompatActivity(), Event {
                 dataBinder.recycleviewBody.visibility = View.GONE
                 dataBinder.succesB.outlineAmbientShadowColor = R.color.Green
                 try {
-                    adapter?.onRefresh(true)
+//                    seleckInterface = object : Event {
+//                        override fun sendData(anInt: Int, name: String, id: Int) {
+//                            viewModel.createBody(Model(name = sharedPref.findNameDataBody(),
+//                                anInt = sharedPref.findAnIntDataBody(),
+//                                users = Bikes(id = s)))
+//                    }
+//                    (seleckInterface as Event).sendData()
                     DynamicToast.makeSuccess(this, "با موفقیت ارسال شد").show()
                     dialog.dismiss()
                 } catch (exception: Exception) {
@@ -828,7 +820,13 @@ class MainActivity() : AppCompatActivity(), Event {
                 dataBinder.recycleviewCommand.visibility = View.GONE
                 dataBinder.succesC.outlineAmbientShadowColor = R.color.Green
                 try {
-                    adapter?.onRefresh(true)
+//                     seleckInterface = object : Event {
+//                        override fun sendData(anInt: Int, name: String, id: Int) {
+                            viewModel.createCommand(Model(name = sharedPref.findNameDataBody(),
+                                anInt = sharedPref.findAnIntDataBody(),
+                                users = Bikes(id = s)))
+//                    }
+//                    (seleckInterface as Event).sendData()
                     DynamicToast.makeSuccess(this, "با موفقیت ارسال شد").show()
                     dialog.dismiss()
                 } catch (exception: Exception) {
@@ -843,7 +841,13 @@ class MainActivity() : AppCompatActivity(), Event {
                 dataBinder.recycleviewBackwheel.visibility = View.GONE
                 dataBinder.succesBW.outlineAmbientShadowColor = R.color.Green
                 try {
-                    adapter?.onRefresh(true)
+//                    seleckInterface = object : Event {
+//                        override fun sendData(anInt: Int, name: String, id: Int) {
+                            viewModel.createBackWheel(Model(name = sharedPref.findNameDataBody(),
+                                anInt = sharedPref.findAnIntDataBody(),
+                                users = Bikes(id = s)))
+//                    }
+//                    (seleckInterface as Event).sendData()
                     DynamicToast.makeSuccess(this, "با موفقیت ارسال شد").show()
                     dialog.dismiss()
                 } catch (exception: Exception) {
@@ -858,7 +862,13 @@ class MainActivity() : AppCompatActivity(), Event {
                 dataBinder.recycleviewFrontWheel.visibility = View.GONE
                 dataBinder.succesFW.outlineAmbientShadowColor = R.color.Green
                 try {
-                    adapter?.onRefresh(true)
+//                     seleckInterface = object : Event {
+//                        override fun sendData(anInt: Int, name: String, id: Int) {
+                            viewModel.createFrontWheel(Model(name = sharedPref.findNameDataBody(),
+                                anInt = sharedPref.findAnIntDataBody(),
+                                users = Bikes(id = s)))
+//                    }
+//                    (seleckInterface as Event).sendData()
                     DynamicToast.makeSuccess(this, "با موفقیت ارسال شد").show()
                     dialog.dismiss()
                 } catch (exception: Exception) {
@@ -873,7 +883,13 @@ class MainActivity() : AppCompatActivity(), Event {
                 dataBinder.recycleviewlock.visibility = View.GONE
                 dataBinder.succesL.outlineAmbientShadowColor = R.color.Green
                 try {
-                    adapter?.onRefresh(true)
+//                     seleckInterface = object : Event {
+//                        override fun sendData(anInt: Int, name: String, id: Int) {
+                            viewModel.createLock(Model(name = sharedPref.findNameDataBody(),
+                                anInt = sharedPref.findAnIntDataBody(),
+                                users = Bikes(id = s)))
+//                    }
+//                    (seleckInterface as Event).sendData()
                     DynamicToast.makeSuccess(this, "با موفقیت ارسال شد").show()
                     dialog.dismiss()
                 } catch (exception: Exception) {
@@ -888,7 +904,13 @@ class MainActivity() : AppCompatActivity(), Event {
                 dataBinder.recycleviewStirrup.visibility = View.GONE
                 dataBinder.succesS.outlineAmbientShadowColor = R.color.Green
                 try {
-                    adapter?.onRefresh(true)
+//                     seleckInterface = object : Event {
+//                        override fun sendData(anInt: Int, name: String, id: Int) {
+                            viewModel.createStirrup(Model(name = sharedPref.findNameDataBody(),
+                                anInt = sharedPref.findAnIntDataBody(),
+                                users = Bikes(id = s)))
+//                    }
+//                    (seleckInterface as Event).sendData()
                     DynamicToast.makeSuccess(this, "با موفقیت ارسال شد").show()
                     dialog.dismiss()
                 } catch (exception: Exception) {
@@ -903,7 +925,13 @@ class MainActivity() : AppCompatActivity(), Event {
                 dataBinder.recycleviewTheSaddle.visibility = View.GONE
                 dataBinder.succesTS.outlineAmbientShadowColor = R.color.Green
                 try {
-                    adapter?.onRefresh(true)
+//                     seleckInterface = object : Event {
+//                        override fun sendData(anInt: Int, name: String, id: Int) {
+                            viewModel.createTheSaddle(Model(name = sharedPref.findNameDataBody(),
+                                anInt = sharedPref.findAnIntDataBody(),
+                                users = Bikes(id = s)))
+//                    }
+//                    (seleckInterface as Event).sendData()
                     DynamicToast.makeSuccess(this, "با موفقیت ارسال شد").show()
                     dialog.dismiss()
                 } catch (exception: Exception) {

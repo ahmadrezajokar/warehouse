@@ -1,9 +1,8 @@
 package com.example.warehouse
 
+import com.example.warehouse.model.Model
+
 
 interface Event {
-    fun sendData(anInt: Int = 0, name: String = "", id: Int = 0)
-}
-interface EventD {
-    fun send() : Boolean
+    fun sendData(model: List<Model>, int:Int)
 }

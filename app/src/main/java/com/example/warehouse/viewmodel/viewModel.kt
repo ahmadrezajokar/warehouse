@@ -44,6 +44,10 @@ class viewModel @Inject constructor
         repository.createBody(model)
     }
 
+    fun batchCreateBody(model: List<Model>) = viewModelScope.launch {
+        repository.batchCreateBody(model)
+    }
+
     fun createCommand(model: Model) = viewModelScope.launch {
         repository.createCommand(model)
     }

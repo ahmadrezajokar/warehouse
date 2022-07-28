@@ -23,8 +23,8 @@ class SharedPref @Inject constructor(application: Application) {
         var editor = preferences.edit()
         editor.putInt("users", users)
     }
-    fun findSDataBody() = preferences.getString("name", "")
-    fun findAIDataBody() = preferences.getInt("anInt", 0)
+    fun findNameDataBody() = preferences.getString("name", "")
+    fun findAnIntDataBody() = preferences.getInt("anInt", 0)
     fun findPosition() = preferences.getInt("users", 0)
 }
 

@@ -6,6 +6,7 @@ class Contents {
             const val GET_Bikes = "wareHouse/bikes/get"
             const val GET_Body = "wareHouse/body/get"
             const val POST_Body = "wareHouse/body/create"
+            const val POST_BatchBody = "wareHouse/body/batchCreate"
             const val POST_Back_Wheel = "wareHouse/backWheel/create"
             const val POST_FrontWheel = "wareHouse/frontWheel/create"
             const val POST_Lock = "wareHouse/lock/create"

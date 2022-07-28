@@ -1,5 +1,6 @@
 package com.example.warehouse.repository
 
+import androidx.lifecycle.viewModelScope
 import com.example.warehouse.network.RemoteData
 import com.example.warehouse.model.Bikes
 import com.example.warehouse.model.Model
@@ -10,6 +11,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 
@@ -32,6 +34,7 @@ class Repository @Inject constructor(
     }
 
     suspend fun createBody(model: Model) = remoteData.createBody(model)
+    suspend fun batchCreateBody(model: List<Model>) = remoteData.batchCreateBody(model)
     suspend fun createCommand(model: Model) = remoteData.createCommand(model)
     suspend fun createBackWheel(model: Model) = remoteData.createBackWheel(model)
     suspend fun createFrontWheel(model: Model) = remoteData.createFrontWheel(model)

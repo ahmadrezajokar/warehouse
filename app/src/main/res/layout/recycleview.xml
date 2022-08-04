@@ -6,67 +6,76 @@
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_margin="@dimen/_5sdp"
-        android:layoutDirection="rtl"
         android:gravity="center"
-        android:textDirection="rtl">
-
-        <LinearLayout
+        >
+        <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center"
+            android:layout_margin="@dimen/_10sdp"
             android:layoutDirection="rtl"
-            android:orientation="vertical"
-            android:textDirection="rtl"
-            tools:ignore="MissingConstraints">
+            app:cardCornerRadius="@dimen/_32sdp"
+            android:textDirection="rtl">
 
-            <TextView
-                android:id="@+id/text"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_10sdp"
-                android:gravity="center"
-                android:textAllCaps="true"
-                android:textColor="@color/black"
-                android:textSize="@dimen/_15sdp"
-                tools:text="نگهدارنده سیم ترمز عقب" />
+                android:layoutDirection="rtl"
+                android:orientation="vertical"
+                android:padding="@dimen/_5sdp"
+                android:textDirection="rtl"
+                android:background="@drawable/cover"
+                tools:ignore="MissingConstraints">
 
-            <RadioGroup
-                android:id="@+id/btn"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:orientation="horizontal">
-
-                <RadioButton
-                    android:id="@+id/have"
-                    android:layout_width="wrap_content"
+                <TextView
+                    android:id="@+id/text"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginEnd="@dimen/_10sdp"
-                    android:buttonTint="@color/Green"
-                    android:text="دارد"
-                    android:textColor="@color/Green"
-                    android:textSize="@dimen/_10sdp" />
+                    android:gravity="center"
+                    android:textAllCaps="true"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_18sdp"
+                    tools:text="نگهدارنده سیم ترمز عقب" />
 
-                <RadioButton
-                    android:id="@+id/notHave"
-                    android:layout_width="wrap_content"
+                <RadioGroup
+                    android:id="@+id/btn"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginEnd="@dimen/_10sdp"
-                    android:buttonTint="@color/Red"
-                    android:text="ندارد"
-                    android:textColor="@color/Red"
-                    android:textSize="@dimen/_10sdp" />
+                    android:gravity="center"
+                    android:orientation="horizontal">
 
-                <RadioButton
-                    android:id="@+id/broken"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:buttonTint="@color/blue"
-                    android:text="خراب"
-                    android:textColor="@color/blue"
-                    android:textSize="@dimen/_10sdp" />
-            </RadioGroup>
-        </LinearLayout>
+                    <RadioButton
+                        android:id="@+id/have"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/_10sdp"
+                        android:buttonTint="@color/Green"
+                        android:text="@string/have"
+                        android:textColor="@color/Green"
+                        android:paddingEnd="@dimen/_5sdp"
+                        android:textSize="@dimen/_10sdp" />
+
+                    <RadioButton
+                        android:id="@+id/notHave"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/_10sdp"
+                        android:buttonTint="@color/Red"
+                        android:text="@string/notHave"
+                        android:textColor="@color/Red"
+                        android:paddingEnd="@dimen/_5sdp"
+                        android:textSize="@dimen/_10sdp" />
+
+                    <RadioButton
+                        android:id="@+id/broken"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:buttonTint="@color/blue"
+                        android:text="@string/broken"
+                        android:textColor="@color/blue"
+                        android:paddingEnd="@dimen/_5sdp"
+                        android:textSize="@dimen/_10sdp" />
+                </RadioGroup>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
     </RelativeLayout>
 </layout>

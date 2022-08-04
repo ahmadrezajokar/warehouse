@@ -2,6 +2,7 @@ package com.example.warehouse.dl
 
 import com.example.warehouse.network.Api
 import com.example.warehouse.network.Contents
+import com.example.warehouse.utils.Base
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 import dagger.Module
@@ -42,4 +43,8 @@ object Module {
 
         return apiService
     }
+
+    @Singleton
+    @Provides
+    fun base ():Base = Base()
 }

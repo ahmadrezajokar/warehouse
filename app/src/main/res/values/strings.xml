@@ -1,3 +1,25 @@
 <resources>
     <string name="app_name">انبارداری بیدود</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="Register">ثبت نام</string>
+    <string name="RegisterDescription">با دقت موارد خواسته شده را وارد کنید</string>
+    <string name="Name">نام</string>
+    <string name="LastName">نام خانوادگی</string>
+    <string name="NationalCode">کد ملی</string>
+    <string name="NumberPhone">شماره همراه</string>
+    <string name="Password">رمز ورود</string>
+    <string name="CurrentPassword">تایید رمز ورود</string>
+    <string name="NumberChassis">شماره شاسی</string>
+    <string name="EditProfile">ویرایش پروفایل</string>
+    <string name="logout">خروج از حساب</string>
+    <string name="edit">ویرایش</string>
+    <string name="login">ورود به حساب</string>
+    <string name="btnLogin">ورود</string>
+    <string name="password">رمز ورود</string>
+    <string name="save_bikes">ثبت دوچرخه</string>
+    <string name="save_broken">ثبت خرابی</string>
+    <string name="broken">خراب</string>
+    <string name="notHave">ندارد</string>
+    <string name="have">دارد</string>
 </resources>

@@ -15,7 +15,7 @@
          android:orientation="horizontal">
 
          <androidx.cardview.widget.CardView
-             android:id="@+id/Crd_Qr"
+             android:id="@+id/crd_qr_scan"
              android:layout_width="@dimen/_100sdp"
              android:layout_height="@dimen/_100sdp"
              android:backgroundTint="@color/OrangBdood"
@@ -30,7 +30,7 @@
                  />
          </androidx.cardview.widget.CardView>
          <androidx.cardview.widget.CardView
-             android:id="@+id/Crd_codeQr"
+             android:id="@+id/crd_input_code_qr"
              android:layout_width="@dimen/_100sdp"
              android:layout_height="@dimen/_100sdp"
              android:backgroundTint="@color/OrangBdood"

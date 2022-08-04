@@ -13,5 +13,5 @@ data class Model(
     @Json(name = "anInt")
     var anInt: Int? = null,
     @Json(name = "users")
-    var users: Bikes? = Bikes(),
+    var bikes: Bikes? = Bikes(),
 )

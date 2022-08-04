@@ -89,7 +89,7 @@ class ScanActivity : AppCompatActivity() {
                                 .show()
                         } else {
                             try {
-                                val intent = Intent(this@ScanActivity, MainActivity::class.java)
+                             //   val intent = Intent(this@ScanActivity, MainActivity::class.java)
                                 val strs = result.contents.split("bid=").last().toString().trim()
                                 viewModel.create(Bikes(chassisNumber = chassisNumber, numberBikes = strs.toLong()))
                                 intent.putExtra("numberBikes", strs)
@@ -104,7 +104,7 @@ class ScanActivity : AppCompatActivity() {
                     .show()
             } else {
                 try {
-                    val intent = Intent(this@ScanActivity, MainActivity::class.java)
+                  //  val intent = Intent(this@ScanActivity, MainActivity::class.java)
                     val strs = result.contents.split("bid=").last().toString().trim()
                     viewModel.create(Bikes(chassisNumber = chassisNumber, numberBikes = strs.toLong()))
                     intent.putExtra("numberBikes", strs)
@@ -131,8 +131,8 @@ class ScanActivity : AppCompatActivity() {
     private fun  changeND() {
         val dialog = BottomSheetDialog(this)
         dialog.setContentView(R.layout.scanlayout)
-        val Crd_Qr = dialog.findViewById<CardView>(R.id.Crd_Qr)
-        val Crd_codeQr = dialog.findViewById<CardView>(R.id.Crd_codeQr)
+        val Crd_Qr = dialog.findViewById<CardView>(R.id.crd_qr_scan)
+        val Crd_codeQr = dialog.findViewById<CardView>(R.id.crd_input_code_qr)
         val text = dialog.findViewById<TextView>(R.id.textSS)
         Crd_Qr?.setOnClickListener {
             onButtonClick()
@@ -157,7 +157,7 @@ class ScanActivity : AppCompatActivity() {
         dialog.setContentView(R.layout.dialogshowqustionchassisnumber)
         val succee = dialog.findViewById<MotionButton>(R.id.succeChassis)
         val cancelChassis = dialog.findViewById<MotionButton>(R.id.cancelChassis)
-        val text = dialog.findViewById<TextView>(R.id.textDC)
+        val text = dialog.findViewById<TextView>(R.id.text_chassis_number)
         val textn = dialog.findViewById<TextView>(R.id.textn)
         val edittext = dialog.findViewById<EditText>(R.id.edittext)
         cancelChassis?.text = "برگشت"
@@ -184,7 +184,7 @@ class ScanActivity : AppCompatActivity() {
                                     .show()
                             } else {
                                 try {
-                                    val intent = Intent(this@ScanActivity, MainActivity::class.java)
+                              //      val intent = Intent(this@ScanActivity, MainActivity::class.java)
                                     val textf = "97010${edittext?.text.toString().trim()}"
                                     viewModel.create(Bikes(chassisNumber = chassisNumber , numberBikes = textf.toLong()))
                                     intent.putExtra("numberBikes", textf)
@@ -199,7 +199,7 @@ class ScanActivity : AppCompatActivity() {
                         .show()
                 } else {
                     try {
-                        val intent = Intent(this@ScanActivity, MainActivity::class.java)
+                  //      val intent = Intent(this@ScanActivity, MainActivity::class.java)
                         val textf = "97010${edittext?.text.toString().trim()}"
                         viewModel.create(Bikes(chassisNumber = chassisNumber , numberBikes = textf.toLong()))
                         intent.putExtra("numberBikes", textf)

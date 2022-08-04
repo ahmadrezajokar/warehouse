@@ -4,5 +4,5 @@ import com.example.warehouse.model.Model
 
 
 interface Event {
-    fun sendData(model: List<Model>, int:Int)
+    fun sendData(data: ArrayList<Model> = ArrayList<Model>(), posi: Int)
 }

@@ -3,14 +3,12 @@ package com.example.warehouse.adapter
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
-import com.example.warehouse.Event
-import com.example.warehouse.databinding.RecycleviewBinding
 import com.example.warehouse.databinding.RecycleviewuserBinding
-import com.example.warehouse.model.Model
+import com.example.warehouse.model.Bikes
 import com.example.warehouse.model.User
 
 class AdapterBikes(
-    val list: ArrayList<User>? = null
+    val list: ArrayList<Bikes>? = null
 ) : RecyclerView.Adapter<AdapterBikes.viewHolder>() {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): viewHolder {
@@ -28,10 +26,9 @@ class AdapterBikes(
 
     inner class viewHolder(val binding: RecycleviewuserBinding) :
         RecyclerView.ViewHolder(binding.root) {
-        fun bind(model: User) {
-            binding.text.text = model.bikes.id.toString()
-            binding.textNumberBikes.text = model.bikes.numberBikes.toString()
-            binding.textChassisNumber.text = model.bikes.chassisNumber.toString()
+        fun bind(bikes: Bikes) {
+            binding.textNumberBikes.text = bikes.numberBikes.toString()
+            binding.textChassisNumber.text = bikes.chassisNumber.toString()
             }
     }
 }

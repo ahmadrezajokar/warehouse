@@ -7,8 +7,9 @@ import javax.inject.Singleton
 @Singleton
 open class Base {
 
-     fun intentData(context: Context,classtwo:Class<*>){
+     fun intentData(context: Context,classtwo:Class<*>):Intent{
         val intent = Intent(context,classtwo)
         context.startActivity(intent)
+         return intent
     }
 }

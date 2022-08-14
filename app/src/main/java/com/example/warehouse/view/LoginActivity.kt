@@ -52,7 +52,11 @@ class LoginActivity : AppCompatActivity() {
         ) {
             try {
                 sharedPref?.saveKeyAccount(1)
-                sharedPref?.saveKeyAccount(1)
+                sharedPref?.saveRegister(codeMli = binding.editCodeNational.text.toString().trim())
+                response.data.get(
+                    response.data.lastIndex).numberSaveBikes?.let {
+                    sharedPref?.saveNumberSaveBikes(it)
+                }
                 finish()
                 DynamicToast.makeSuccess(this, "با موفقیت وارد شدید").show()
             } catch (exception: Exception) {
@@ -68,11 +72,14 @@ class LoginActivity : AppCompatActivity() {
         viewmodel.responseUser.observe(this) { response ->
             when (response) {
                 is NetworkResult.Success -> {
+                    if (response.data?.isEmpty() == true){
+                        DynamicToast.make(this,"لطفا اول ثبت نام کنید").show()
+                    }else
                     checkPassword(response)
                 }
                 is NetworkResult.Error -> {
                     DynamicToast.makeError(this,
-                        " لطفا اینترنت خود را چک کنید و از دوباره اسکن کنید").show()
+                        " لطفا اینترنت خود را چک کنید").show()
                     finish()
                 }
                 is NetworkResult.Loading -> {

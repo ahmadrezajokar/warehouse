@@ -38,25 +38,24 @@ class SharedPref @Inject constructor(context: Context) {
     fun findKeyAccount() = preferences.getInt("key", 0)
 
 
-    fun saveNumberBikes(number:String){
+    fun saveNumberBikes(number:Long? = null){
         var editor = preferences.edit()
-        editor.putString("number", number)
+        number?.let { editor.putLong("number", it) }
         editor.apply()
     }
 
-    fun findNumberBikes() = preferences.getString("number", null)
-    fun saveIdUser(plus: Int?) {
+    fun findNumberBikes() = preferences.getLong("number", 0)
+
+    fun saveIdUser(plus: String) {
         var editor = preferences.edit()
-        if (plus != null) {
-            editor.putInt("idUser", plus)
-        }
+        editor.putString("idUser", plus)
         editor.apply()
     }
 
-    fun findIdUser() = preferences.getInt("idUser", 0)
+    fun findIdUser() = preferences.getString("idUser", "0")
 
 
-    fun saveRegister(name: String?, lastName: String?, codeMli: String?, Iemi: String?,phone: String?,password: String?) {
+    fun saveRegister(name: String? = null, lastName: String? = null, codeMli: String? = null, Iemi: String? = null,phone: String? = null,password: String? = null) {
         var editor = preferences.edit()
         editor.putString("name", name)
         editor.putString("lastName", lastName)
@@ -80,6 +79,14 @@ class SharedPref @Inject constructor(context: Context) {
     fun findPhoneRegister() = preferences.getString("phone", "")
     fun findPasswordRegister() = preferences.getString("password", "")
     fun findNumberSaveBikes() = preferences.getInt("NumberSaveBikes",0)
+    fun saveidBikes(bikes: Long? = null) {
+        var editor = preferences.edit()
+        bikes?.let { editor.putLong("idBiles", it) }
+        editor.apply()
+    }
+    fun findidBikes() = preferences.getLong("idBiles", 0)
+
+
 
 }
 

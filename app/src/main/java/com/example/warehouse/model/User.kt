@@ -25,9 +25,7 @@ data class User(
     @Json(name = "create")
     val create: String? = "",
     @Json(name = "update")
-    val update: String? = "",
-    @Json(name = "bikes")
-    val bikes:Bikes = Bikes()
+    val update: String? = ""
 )
 
 

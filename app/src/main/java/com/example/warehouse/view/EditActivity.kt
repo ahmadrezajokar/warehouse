@@ -9,6 +9,7 @@ import com.example.warehouse.R
 import com.example.warehouse.databinding.ActivityEditBinding
 import com.example.warehouse.model.User
 import com.example.warehouse.network.NetworkResult
+import com.example.warehouse.utils.Base
 import com.example.warehouse.utils.SharedPref
 import com.example.warehouse.viewmodel.viewModel
 import com.pranavpandey.android.dynamic.toasts.DynamicToast
@@ -18,6 +19,7 @@ import dagger.hilt.android.AndroidEntryPoint
 class EditActivity : AppCompatActivity() {
 
 
+    private var base: Base = Base()
     private val viewmodel by viewModels<viewModel>()
     private lateinit var binding:ActivityEditBinding
     private var sharedPref:SharedPref? = null
@@ -36,7 +38,7 @@ class EditActivity : AppCompatActivity() {
     fun onClick(){
         binding.btnLogout.setOnClickListener {
             sharedPref?.saveKeyAccount(0)
-            sharedPref?.saveKeyAccount(0)
+            sharedPref?.saveNumberSaveBikes(0)
             DynamicToast.makeWarning(this,"شما از حساب خارج شدید").show()
             finish()
         }
@@ -81,21 +83,30 @@ class EditActivity : AppCompatActivity() {
         viewmodel.responseUser.observe(this) { response ->
             when (response) {
                 is NetworkResult.Success -> {
-                    val list = ArrayList<User>()
-                    response.data?.let { list.addAll(it) }
-                    binding.editName.setText(response.data?.get(response.data.lastIndex)?.name )
-                    binding.editLastName.setText(response.data?.get(response.data.lastIndex)?.lastName )
-                    binding.editCodeNational.setText(response.data?.get(response.data.lastIndex)?.codeMili )
-                    binding.editNumberPhone.setText(response.data?.get(response.data.lastIndex)?.phone )
-                    binding.editPassword.setText(response.data?.get(response.data.lastIndex)?.password )
-                    binding.editPasswordCurrent.setText(response.data?.get(response.data.lastIndex)?.password )
-                    response.data?.get(response.data.lastIndex)?.numberSaveBikes?.let {sharedPref?.saveNumberSaveBikes(it)}
+                    if (response.data?.isEmpty() == true){
+                        base.intentData(this,LoginActivity::class.java)
+                        finish()
+                    }
+                    try {
+                        val list = ArrayList<User>()
+                        response.data?.let { list.addAll(it) }
+                        binding.editName.setText(response.data?.get(response.data.lastIndex)?.name )
+                        binding.editLastName.setText(response.data?.get(response.data.lastIndex)?.lastName )
+                        binding.editCodeNational.setText(response.data?.get(response.data.lastIndex)?.codeMili )
+                        binding.editNumberPhone.setText(response.data?.get(response.data.lastIndex)?.phone )
+                        binding.editPassword.setText(response.data?.get(response.data.lastIndex)?.password )
+                        binding.editPasswordCurrent.setText(response.data?.get(response.data.lastIndex)?.password )
+//                        response.data?.get(response.data.lastIndex)?.numberSaveBikes?.let {sharedPref?.saveNumberSaveBikes(it)}
+                    }catch (e:Exception){
+
+                    }
+                    if (response.data?.isEmpty() == true){
+                        sharedPref?.saveKeyAccount(0)
+                    }
                 }
                 is NetworkResult.Error -> {
                     DynamicToast.makeError(this,
                         " لطفا اینترنت خود را چک کنید").show()
-                    val intent = Intent(this, ChassisNumberActivity::class.java)
-                    startActivity(intent)
                     finish()
                 }
                 is NetworkResult.Loading -> {

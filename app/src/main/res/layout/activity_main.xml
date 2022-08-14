@@ -446,22 +446,37 @@
                     />
             </LinearLayout>
         </androidx.cardview.widget.CardView>
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btn_susses_register"
+        <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/save_broken"
-            android:textSize="@dimen/_15sdp"
-            android:backgroundTint="@color/OrangBdood"
-            app:cornerRadius="@dimen/_30sdp"
-            style="@style/Widget.MaterialComponents.ExtendedFloatingActionButton"
             app:layout_constraintTop_toBottomOf="@+id/crd_document"
             app:layout_constraintEnd_toEndOf="@id/guideline_register_end_main"
             app:layout_constraintStart_toStartOf="@id/guideline_register_start_main"
             app:layout_constraintBottom_toBottomOf="@+id/guideline_register_button_main"
-            android:layout_marginRight="@dimen/_25sdp"
-            android:layout_marginLeft="@dimen/_25sdp"
-            />
+            android:paddingBottom="@dimen/_10sdp"
+            android:paddingTop="@dimen/_10sdp"
+            tools:ignore="MissingConstraints">
+            <ProgressBar
+                android:id="@+id/progress"
+                android:visibility="gone"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_susses_register"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/save_broken"
+                android:textSize="@dimen/_15sdp"
+                android:backgroundTint="@color/OrangBdood"
+                app:cornerRadius="@dimen/_30sdp"
+                style="@style/Widget.MaterialComponents.ExtendedFloatingActionButton"
+
+                android:layout_marginRight="@dimen/_25sdp"
+                android:layout_marginLeft="@dimen/_25sdp"
+                />
+
+        </FrameLayout>
 
 
     </androidx.constraintlayout.widget.ConstraintLayout>

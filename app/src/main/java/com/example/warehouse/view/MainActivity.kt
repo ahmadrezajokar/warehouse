@@ -1,29 +1,32 @@
 package com.example.warehouse.view
 
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.databinding.DataBindingUtil
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.example.warehouse.Event
 import com.example.warehouse.R.*
 import com.example.warehouse.adapter.Adapter
 import com.example.warehouse.databinding.ActivityMainBinding
 import com.example.warehouse.model.Bikes
+import com.example.warehouse.model.Documents
 import com.example.warehouse.model.Model
+import com.example.warehouse.model.User
+import com.example.warehouse.network.NetworkResult
 import com.example.warehouse.utils.SharedPref
 import com.example.warehouse.viewmodel.viewModel
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.floatingactionbutton.FloatingActionButton
+import com.pranavpandey.android.dynamic.toasts.DynamicToast
 import dagger.hilt.android.AndroidEntryPoint
 
 
 @AndroidEntryPoint
-class MainActivity() : AppCompatActivity(), Event {
+class MainActivity() : AppCompatActivity() {
 
-    private var btnSaveBroken: FloatingActionButton? = null
-    private var s = 2
+    private var s = 0
     private var ischeckBody = 0
     private var ischeckCommand = 0
     private var ischeckBackWheel = 0
@@ -31,176 +34,179 @@ class MainActivity() : AppCompatActivity(), Event {
     private var ischeckLock = 0
     private var ischeckStirrup = 0
     private var ischeckTSaddle = 0
+    val data = ArrayList<Model>()
     private lateinit var sharedPref: SharedPref
     private var adapter: Adapter? = null
+    val viewmodel by viewModels<viewModel>()
     private val viewModel by viewModels<viewModel>()
     lateinit var binding: ActivityMainBinding
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = DataBindingUtil.setContentView(this, layout.activity_main)
         sharedPref = SharedPref(this)
-        binding.textToolbar.text = sharedPref.findNumberBikes()
+        binding.textToolbar.text = sharedPref.findNumberBikes().toString()
         onclick()
 
     }
 
-    private fun onclick() {
-        binding.textBody.setOnClickListener {
-            val data = ArrayList<Model>()
-            data.add(Model(name = "پایه نگهدارنده قاب زنجیر"))
-            data.add(Model(name = "تنه"))
-            data.add(Model(name = "زنجیر"))
-            data.add(Model(name = "قاب زنجیر"))
-            data.add(Model(name = "قاب روی تنه راست"))
-            data.add(Model(name = "قاب روی تنه چپ"))
-            data.add(Model(name = "پیچ قاب تنه کوتاه"))
-            data.add(Model(name = "پیچ قاب تنه بلند"))
-            data.add(Model(name = "پیچ خودکار قاب تنه"))
-            data.add(Model(name = "پیچ  سبد"))
-            data.add(Model(name = "واشر تخت سبد"))
-            data.add(Model(name = "واشر فنری سبد"))
-            data.add(Model(name = "کنس دوشاخه جلو"))
-            data.add(Model(name = "مهره واشردار نصب دوشاخه"))
-            data.add(Model(name = "مهره نصب دوشاخه"))
-            data.add(Model(name = "واشر دوشاخه"))
-            data.add(Model(name = "ساچمه ریلی دوشاخه"))
-            showBottomSheetDialog(data)
-        }
-        binding.textCommand.setOnClickListener {
-            val data = ArrayList<Model>()
-            data.add(Model(name = "لاستیک دستگیره سمت چپ"))
-            data.add(Model(name = "زنگ هشدار"))
-            data.add(Model(name = "مکانیزم فرمان"))
-            data.add(Model(name = "بارکد فرمان"))
-            data.add(Model(name = "شیلد بارکد فرمان"))
-            data.add(Model(name = "پرچ بارکد فرمان"))
-            data.add(Model(name = "پین کتی"))
-            data.add(Model(name = "پیچ رگلاژ سیم ترمز"))
-            data.add(Model(name = "پیچ نصب کتی"))
-            data.add(Model(name = "نگهدارنده فرمان"))
-            data.add(Model(name = "پیچ نگهدارنده فرمان"))
-            data.add(Model(name = "اسپیسر فرمان"))
-            showBottomSheetDialog(data)
-        }
-        binding.textBackWheel.setOnClickListener {
-            val data = ArrayList<Model>()
-            data.add(Model(name = "پین نصب لنت ترمز عقب"))
-            data.add(Model(name = "فنر لنت ترمز عقب"))
-            data.add(Model(name = "پین اهرم ترمز عقب"))
-            data.add(Model(name = "مهره نگهدارنده اهرم ترمز عقب"))
-            data.add(Model(name = "رینگ چرخ عقب"))
-            data.add(Model(name = "کاسه ترمز چرخ عقب"))
-            data.add(Model(name = "میل توپی چرخ عقب "))
-            data.add(Model(name = "مهره نفس گیر عقب"))
-            data.add(Model(name = "مهره پشت مهره نفس گیر چپ"))
-            data.add(Model(name = "مهره پشت مهره نفس گیر راست"))
-            data.add(Model(name = "خورشیدی عقب"))
-            data.add(Model(name = "سفت کننده زنجیر"))
-            data.add(Model(name = "سیم گیر عقب"))
-            data.add(Model(name = "پیچ رگلاژ زنجیر"))
-            data.add(Model(name = "مهره رگلاژ زنجیر"))
-            data.add(Model(name = "پیچ مهره و واشر ترمز عقب"))
-            data.add(Model(name = "پیچ و مهره اهرم بندی سیم ترمز عقب"))
-            data.add(Model(name = "فنر برگشت ترمز عقب"))
-            data.add(Model(name = "مهره چرخ عقب"))
-            data.add(Model(name = "روکش سیم ترمز عقب فله "))
-            showBottomSheetDialog(data)
-        }
-        binding.textFrontWheel.setOnClickListener {
-            val data = ArrayList<Model>()
-            data.add(Model(name = "درب رینگ جلو"))
-            data.add(Model(name = "لنت ترمز جلو"))
-            data.add(Model(name = "فنر  لنت ترمز جلو"))
-            data.add(Model(name = "اهرم بندی ترمز جلو"))
-            data.add(Model(name = "پیچ و مهره رگلاژ اهرم بندی ترمز جلو"))
-            data.add(Model(name = "هزار خاری ترمز جلو"))
-            data.add(Model(name = "میل توپی چرخ جلو"))
-            data.add(Model(name = "بلبرینگ چرخ جلو و عقب"))
-            data.add(Model(name = "مهره نفس گیر 1"))
-            data.add(Model(name = "مهره نفس گیر 2"))
-            data.add(Model(name = "مهره چرخ جلو"))
-            data.add(Model(name = "واشر خاردار"))
-            data.add(Model(name = "واشر تخت چرخ جلو"))
-            data.add(Model(name = "پیچ نصب گلگیر جلو"))
-            data.add(Model(name = "سیم گیرچاک دار ترمز جلو"))
-            showBottomSheetDialog(data)
-        }
-        binding.textLock.setOnClickListener {
-            val data = ArrayList<Model>()
-            data.add(Model(name = "درپوش آهنی قفل (کفی)"))
-            data.add(Model(name = "نگهدارنده زبانه قفل راست سه سوراخ"))
-            data.add(Model(name = "نگهدارنده زبانه قفل چپ دو سوراخ"))
-            showBottomSheetDialog(data)
-        }
-        binding.textStirrup.setOnClickListener {
-            val data = ArrayList<Model>()
-            data.add(Model(name = "مهره کاسه ساچمه دوچاک"))
-            data.add(Model(name = "واشر خاردار میل رکاب"))
-            data.add(Model(name = "ساچمه ریلی"))
-            data.add(Model(name = "مهره اورینگ دار"))
-            data.add(Model(name = "کاسه ساچمه بزرگ"))
-            data.add(Model(name = "پنجه رکاب راست"))
-            data.add(Model(name = "پنجه رکاب چپ"))
-            showBottomSheetDialog(data)
-        }
-        binding.textSaddle.setOnClickListener {
-            val data = ArrayList<Model>()
-            data.add(Model(name = "نگهدارنده دستگیره زین"))
-            data.add(Model(name = "شاسی زین"))
-            data.add(Model(name = "مهره شاسی زین"))
-            data.add(Model(name = "مهره بست زین"))
-            data.add(Model(name = "پیچ بست زین"))
-            data.add(Model(name = "نگهدارنده بست زین داخلی"))
-            data.add(Model(name = "نگهدارنده بست زین خارجی"))
-            data.add(Model(name = "نگهدارنده میله زین"))
-            data.add(Model(name = "کشویی میله زین"))
-            data.add(Model(name = "بدنه قفل زین"))
-            data.add(Model(name = "دستگیره قفل زین"))
-            data.add(Model(name = "پیچ بدنه قفل زین"))
-            data.add(Model(name = "مهره بدنه قفل زین"))
-            data.add(Model(name = "اسپیسر دستگیره قفل زین"))
-            data.add(Model(name = "پیچ آلن"))
-            data.add(Model(name = "پین دستگیره قفل زین"))
-            data.add(Model(name = "بست سفت کننده زین "))
-            showBottomSheetDialog(data)
-        }
-
-
+    override fun onStart() {
+        super.onStart()
+        fetchDataUser()
     }
 
-    private fun showBottomSheetDialog(data: ArrayList<Model>) {
+    private fun onclick() {
+        binding.textBody.setOnClickListener {
+            data.clear()
+            data.add(Model(name = "پایه نگهدارنده قاب زنجیر", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "تنه", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "زنجیر", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "قاب زنجیر", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "قاب روی تنه راست", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "قاب روی تنه چپ", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "پیچ قاب تنه کوتاه", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "پیچ قاب تنه بلند", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "پیچ خودکار قاب تنه", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "پیچ  سبد", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "واشر تخت سبد", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "واشر فنری سبد", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "کنس دوشاخه جلو", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "مهره واشردار نصب دوشاخه", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "مهره نصب دوشاخه", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "واشر دوشاخه", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "ساچمه ریلی دوشاخه", bikes = Bikes(id = sharedPref.findidBikes())))
+            showBottomSheetDialog(1)
+        }
+        binding.textCommand.setOnClickListener {
+            data.clear()
+            data.add(Model(name = "لاستیک دستگیره سمت چپ", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "زنگ هشدار", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "مکانیزم فرمان", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "بارکد فرمان", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "شیلد بارکد فرمان", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "پرچ بارکد فرمان", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "پین کتی", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "پیچ رگلاژ سیم ترمز", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "پیچ نصب کتی", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "نگهدارنده فرمان", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "پیچ نگهدارنده فرمان", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "اسپیسر فرمان", bikes = Bikes(id = sharedPref.findidBikes())))
+            showBottomSheetDialog(2)
+        }
+        binding.textBackWheel.setOnClickListener {
+            data.clear()
+            data.add(Model(name = "پین نصب لنت ترمز عقب", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "فنر لنت ترمز عقب", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "پین اهرم ترمز عقب", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "مهره نگهدارنده اهرم ترمز عقب", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "رینگ چرخ عقب", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "کاسه ترمز چرخ عقب", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "میل توپی چرخ عقب ", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "مهره نفس گیر عقب", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "مهره پشت مهره نفس گیر چپ", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "مهره پشت مهره نفس گیر راست", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "خورشیدی عقب", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "سفت کننده زنجیر", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "سیم گیر عقب", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "پیچ رگلاژ زنجیر", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "مهره رگلاژ زنجیر", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "پیچ مهره و واشر ترمز عقب", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "پیچ و مهره اهرم بندی سیم ترمز عقب", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "فنر برگشت ترمز عقب", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "مهره چرخ عقب", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "روکش سیم ترمز عقب فله ", bikes = Bikes(id = sharedPref.findidBikes())))
+            showBottomSheetDialog(3)
+        }
+        binding.textFrontWheel.setOnClickListener {
+            data.clear()
+            data.add(Model(name = "درب رینگ جلو", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "لنت ترمز جلو", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "فنر  لنت ترمز جلو", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "اهرم بندی ترمز جلو", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "پیچ و مهره رگلاژ اهرم بندی ترمز جلو", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "هزار خاری ترمز جلو", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "میل توپی چرخ جلو", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "بلبرینگ چرخ جلو و عقب", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "مهره نفس گیر 1", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "مهره نفس گیر 2", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "مهره چرخ جلو", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "واشر خاردار", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "واشر تخت چرخ جلو", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "پیچ نصب گلگیر جلو", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "سیم گیرچاک دار ترمز جلو", bikes = Bikes(id = sharedPref.findidBikes())))
+            showBottomSheetDialog(4)
+        }
+        binding.textLock.setOnClickListener {
+            data.clear()
+            data.add(Model(name = "درپوش آهنی قفل (کفی)", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "نگهدارنده زبانه قفل راست سه سوراخ", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "نگهدارنده زبانه قفل چپ دو سوراخ", bikes = Bikes(id = sharedPref.findidBikes())))
+            showBottomSheetDialog(5)
+        }
+        binding.textStirrup.setOnClickListener {
+            data.clear()
+            data.add(Model(name = "مهره کاسه ساچمه دوچاک", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "واشر خاردار میل رکاب", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "ساچمه ریلی", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "مهره اورینگ دار", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "کاسه ساچمه بزرگ", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "پنجه رکاب راست", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "پنجه رکاب چپ", bikes = Bikes(id = sharedPref.findidBikes())))
+            showBottomSheetDialog(6)
+        }
+        binding.textSaddle.setOnClickListener {
+            data.clear()
+            data.add(Model(name = "نگهدارنده دستگیره زین", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "شاسی زین", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "مهره شاسی زین", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "مهره بست زین", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "پیچ بست زین", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "نگهدارنده بست زین داخلی", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "نگهدارنده بست زین خارجی", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "نگهدارنده میله زین", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "کشویی میله زین", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "بدنه قفل زین", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "دستگیره قفل زین", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "پیچ بدنه قفل زین", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "مهره بدنه قفل زین", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "اسپیسر دستگیره قفل زین", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "پیچ آلن", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "پین دستگیره قفل زین", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "بست سفت کننده زین ", bikes = Bikes(id = sharedPref.findidBikes())))
+            showBottomSheetDialog(7)
+        }
+
+
+        binding.btnSussesRegister.setOnClickListener {
+            viewModel.createDocuments(Documents(text = binding.editTxtDocument.text.toString()
+                .trim(), bikes = Bikes(id = sharedPref.findidBikes())))
+            sharedPref.saveNumberSaveBikes(sharedPref.findNumberSaveBikes().plus(1))
+            viewmodel.updateUser(User(numberSaveBikes = sharedPref.findNumberSaveBikes()),sharedPref.findCodeMliRegister().toString())
+            DynamicToast.makeSuccess(this, "با موفقیت ثبت شد").show()
+            finish()
+        }
+    }
+
+    private fun showBottomSheetDialog(a: Int) {
         val bottomSheetDialog = BottomSheetDialog(this)
         bottomSheetDialog.setContentView(layout.bottom_sheet_behavior)
         val recyclerView = bottomSheetDialog.findViewById<RecyclerView>(id.recyclerView)
         recyclerView?.let { idSetRecycleview(it, data) }
         val btnSaveBroken = bottomSheetDialog.findViewById<FloatingActionButton>(id.btn_save_broken)
+        val list: ArrayList<Model> = ArrayList()
         btnSaveBroken?.setOnClickListener {
-            adapter?.event
-            adapter?.notifyDataSetChanged()
+
+            data.forEach { lis ->
+
+                list.add(lis)
+
+            }
+
+            sendDataToServer(list, a, bottomSheetDialog)
+
         }
-//        val textLockIronCap = bottomSheetDialog.findViewById<TextView>(id.text_Lock_iron_cap)
-//        val havelockironcap = bottomSheetDialog.findViewById<RadioButton>(id.have_Lock_iron_cap)
-//        val btnlockironcap = bottomSheetDialog.findViewById<RadioGroup>(id.btn_Lock_iron_cap)
-//        val nothavelockironcap = bottomSheetDialog.findViewById<RadioButton>(id.notHave_Lock_iron_cap)
-//        val brokenlockironcap = bottomSheetDialog.findViewById<RadioButton>(id.broken_Lock_iron_cap)
-//        val btnThreeHoleLeftLockTabRetainer = bottomSheetDialog.findViewById<RadioGroup>(id.btn_three_hole_left_lock_tab_retainer)
-//        val textThreeHoleLeftLockTabRetainer = bottomSheetDialog.findViewById<TextView>(id.text_three_hole_left_lock_tab_retainer)
-//        val havethreeholeleftlocktabretainer = bottomSheetDialog.findViewById<RadioButton>(id.have_three_hole_left_lock_tab_retainer)
-//        val nothavethreeholeleftlocktabretainer = bottomSheetDialog.findViewById<RadioButton>(id.notHave_three_hole_left_lock_tab_retainer)
-//        val brokenthreeholeleftlocktabretainer = bottomSheetDialog.findViewById<RadioButton>(id.broken_three_hole_left_lock_tab_retainer)
-//        val btnTwoHoleLeftLockTabRetainer = bottomSheetDialog.findViewById<RadioGroup>(id.btn_two_hole_left_lock_tab_retainer)
-//        val texTwoHoleLeftLockTabRetainer = bottomSheetDialog.findViewById<TextView>(id.tex_two_hole_left_lock_tab_retainer)
-//        val haveTwoHoleLeftLockTabRetainer = bottomSheetDialog.findViewById<RadioButton>(id.have_two_hole_left_lock_tab_retainer)
-//        val nothaveTwoHoleLeftLockTabRetainer = bottomSheetDialog.findViewById<RadioButton>(id.notHave_two_hole_left_lock_tab_retainer)
-//        val brokenTwoHoleLeftLockTabRetainer = bottomSheetDialog.findViewById<RadioButton>(id.broken_two_hole_left_lock_tab_retainer)
 
-
-//        val copy = bottomSheetDialog.findViewById<LinearLayout>(R.id.copyLinearLayout)
-//        val share = bottomSheetDialog.findViewById<LinearLayout>(R.id.shareLinearLayout)
-//        val upload = bottomSheetDialog.findViewById<LinearLayout>(R.id.uploadLinearLayout)
-//        val download = bottomSheetDialog.findViewById<LinearLayout>(R.id.download)
-//        val delete = bottomSheetDialog.findViewById<LinearLayout>(R.id.delete)
         bottomSheetDialog.show()
+
     }
 
 
@@ -208,20 +214,105 @@ class MainActivity() : AppCompatActivity(), Event {
         recyclerview: RecyclerView,
         data: ArrayList<Model>,
     ) {
+
         recyclerview.layoutManager = LinearLayoutManager(this)
 //        for (i in 1..20) {
 //           data.add(NoteModel(R.drawable.ic_baseline_folder_24, "Item " + i))
 //        }
-        adapter = Adapter(data, s, this)
+        adapter = Adapter(data)
         recyclerview.adapter = adapter
     }
 
-    override fun sendData(data: ArrayList<Model>, posi: Int) {
-        data.add(Model(name = data[posi].name,
-            anInt = data[posi].anInt, bikes = Bikes(id = s)))
-            viewModel.createBatchBody(data)
+
+    fun sendDataToServer(data: List<Model>, a: Int, bottomSheetDialog: BottomSheetDialog) {
+        if (a == 1) {
+            data.forEach {
+                viewModel.createBody(it)
+               // DynamicToast.makeSuccess(this,"با موفقیت قطعه ${it.name} ارسال شد").show()
+            }
+            DynamicToast.makeSuccess(this, "با موفقبت ثبت شد").show()
+            bottomSheetDialog.dismiss()
+        }
+        if (a == 2) {
+            data.forEach {
+                viewModel.createCommand(it)
+               // DynamicToast.makeSuccess(this,"با موفقیت قطعه ${it.name} ارسال شد").show()
+            }
+            DynamicToast.makeSuccess(this, "با موفقبت ثبت شد").show()
+            bottomSheetDialog.dismiss()
+        }
+        if (a == 3) {
+            data.forEach {
+                viewModel.createBackWheel(it)
+             //   DynamicToast.makeSuccess(this,"با موفقیت قطعه ${it.name} ارسال شد").show()
+            }
+            DynamicToast.makeSuccess(this, "با موفقبت ثبت شد").show()
+            bottomSheetDialog.dismiss()
+        }
+        if (a == 4) {
+            data.forEach {
+                viewModel.createFrontWheel(it)
+              //  DynamicToast.makeSuccess(this,"با موفقیت قطعه ${it.name} ارسال شد").show()
+            }
+//            viewModel.batchCreateFrontWheel(data)
+            DynamicToast.makeSuccess(this, "با موفقبت ثبت شد").show()
+            bottomSheetDialog.dismiss()
+        }
+        if (a == 5) {
+            data.forEach {
+                viewModel.createLock(it)
+               // DynamicToast.makeSuccess(this,"با موفقیت قطعه ${it.name} ارسال شد").show()
+            }
+            DynamicToast.makeSuccess(this, "با موفقبت ثبت شد").show()
+            bottomSheetDialog.dismiss()
+        }
+        if (a == 6) {
+            data.forEach {
+                viewModel.createStirrup(it)
+              //  DynamicToast.makeSuccess(this,"با موفقیت قطعه ${it.name} ارسال شد").show()
+            }
+            DynamicToast.makeSuccess(this, "با موفقبت ثبت شد").show()
+            bottomSheetDialog.dismiss()
+        }
+        if (a == 7) {
+            data.forEach {
+                viewModel.createTheSaddle(it)
+              //  DynamicToast.makeSuccess(this,"با موفقیت قطعه ${it.name} ارسال شد").show()
+            }
+            DynamicToast.makeSuccess(this, "با موفقبت ثبت شد").show()
+            bottomSheetDialog.dismiss()
+        }
     }
 
+    override fun onBackPressed() {
+        super.onBackPressed()
+    }
+
+    private fun fetchDataUser() {
+        sharedPref.findNumberBikes().let { viewmodel.fetchResponseNumberBikes(it) }
+        viewmodel.responseNumberBikes.observe(this) { response ->
+            when (response) {
+                is NetworkResult.Success -> {
+                    sharedPref.saveidBikes(response.data?.lastIndex?.let {
+                        response.data.get(it).id
+                    })
+                    Log.e("ahmad", "fetchIdBikes: " +
+                            response.data?.lastIndex?.let {
+                                response.data.get(it).id
+                            })
+                }
+                is NetworkResult.Error -> {
+                    DynamicToast.makeError(this,
+                        "بارکد تکراری میباشد قبلا ثبت شده است").show()
+                    finish()
+
+                }
+                is NetworkResult.Loading -> {
+                    DynamicToast.make(this, "Please Wait").show()
+                }
+            }
+        }
+    }
 
 }
 //    override fun onStart() {

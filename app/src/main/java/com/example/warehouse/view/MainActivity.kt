@@ -114,6 +114,10 @@ class MainActivity() : AppCompatActivity() {
             data.add(Model(name = "فنر برگشت ترمز عقب", bikes = Bikes(id = sharedPref.findidBikes())))
             data.add(Model(name = "مهره چرخ عقب", bikes = Bikes(id = sharedPref.findidBikes())))
             data.add(Model(name = "روکش سیم ترمز عقب فله ", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "لاستیک عقب", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "جک", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "محافظ میل لنگ عقب", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "گلگیر عقب", bikes = Bikes(id = sharedPref.findidBikes())))
             showBottomSheetDialog(3)
         }
         binding.textFrontWheel.setOnClickListener {
@@ -133,6 +137,8 @@ class MainActivity() : AppCompatActivity() {
             data.add(Model(name = "واشر تخت چرخ جلو", bikes = Bikes(id = sharedPref.findidBikes())))
             data.add(Model(name = "پیچ نصب گلگیر جلو", bikes = Bikes(id = sharedPref.findidBikes())))
             data.add(Model(name = "سیم گیرچاک دار ترمز جلو", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "لاستیک جلو", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "گلگیر جلو", bikes = Bikes(id = sharedPref.findidBikes())))
             showBottomSheetDialog(4)
         }
         binding.textLock.setOnClickListener {
@@ -140,6 +146,8 @@ class MainActivity() : AppCompatActivity() {
             data.add(Model(name = "درپوش آهنی قفل (کفی)", bikes = Bikes(id = sharedPref.findidBikes())))
             data.add(Model(name = "نگهدارنده زبانه قفل راست سه سوراخ", bikes = Bikes(id = sharedPref.findidBikes())))
             data.add(Model(name = "نگهدارنده زبانه قفل چپ دو سوراخ", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "بارکد قفل", bikes = Bikes(id = sharedPref.findidBikes())))
+            data.add(Model(name = "شیشه قفل", bikes = Bikes(id = sharedPref.findidBikes())))
             showBottomSheetDialog(5)
         }
         binding.textStirrup.setOnClickListener {
@@ -180,8 +188,9 @@ class MainActivity() : AppCompatActivity() {
             viewModel.createDocuments(Documents(text = binding.editTxtDocument.text.toString()
                 .trim(), bikes = Bikes(id = sharedPref.findidBikes())))
             sharedPref.saveNumberSaveBikes(sharedPref.findNumberSaveBikes().plus(1))
-            viewmodel.updateUser(User(numberSaveBikes = sharedPref.findNumberSaveBikes()),sharedPref.findCodeMliRegister().toString())
             DynamicToast.makeSuccess(this, "با موفقیت ثبت شد").show()
+            sharedPref.clearNumberBikes()
+            Log.e("ahmadreza", "onclick: " + sharedPref.findNumberBikes() )
             finish()
         }
     }
@@ -285,7 +294,7 @@ class MainActivity() : AppCompatActivity() {
     }
 
     override fun onBackPressed() {
-        super.onBackPressed()
+        DynamicToast.makeWarning(this,"لطفا گزینه ثبت خرابی را بزنید").show()
     }
 
     private fun fetchDataUser() {
@@ -296,10 +305,6 @@ class MainActivity() : AppCompatActivity() {
                     sharedPref.saveidBikes(response.data?.lastIndex?.let {
                         response.data.get(it).id
                     })
-                    Log.e("ahmad", "fetchIdBikes: " +
-                            response.data?.lastIndex?.let {
-                                response.data.get(it).id
-                            })
                 }
                 is NetworkResult.Error -> {
                     DynamicToast.makeError(this,

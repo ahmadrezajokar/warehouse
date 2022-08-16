@@ -28,7 +28,7 @@
             android:layout_height="wrap_content"
             android:textDirection="ltr"
             android:inputType="number"
-            android:maxLength="4"
+            android:maxLength="5"
             android:maxLines="1"
             android:textSize="@dimen/_15sdp"
             />

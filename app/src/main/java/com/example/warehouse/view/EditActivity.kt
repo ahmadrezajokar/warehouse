@@ -83,10 +83,6 @@ class EditActivity : AppCompatActivity() {
         viewmodel.responseUser.observe(this) { response ->
             when (response) {
                 is NetworkResult.Success -> {
-                    if (response.data?.isEmpty() == true){
-                        base.intentData(this,LoginActivity::class.java)
-                        finish()
-                    }
                     try {
                         val list = ArrayList<User>()
                         response.data?.let { list.addAll(it) }
@@ -96,7 +92,7 @@ class EditActivity : AppCompatActivity() {
                         binding.editNumberPhone.setText(response.data?.get(response.data.lastIndex)?.phone )
                         binding.editPassword.setText(response.data?.get(response.data.lastIndex)?.password )
                         binding.editPasswordCurrent.setText(response.data?.get(response.data.lastIndex)?.password )
-//                        response.data?.get(response.data.lastIndex)?.numberSaveBikes?.let {sharedPref?.saveNumberSaveBikes(it)}
+                        response.data?.get(response.data.lastIndex)?.numberSaveBikes?.let {sharedPref?.saveNumberSaveBikes(it)}
                     }catch (e:Exception){
 
                     }

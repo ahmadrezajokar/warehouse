@@ -12,6 +12,8 @@ class SharedPref @Inject constructor(context: Context) {
     private val preferences: SharedPreferences =
         context.getSharedPreferences("pref", Context.MODE_PRIVATE)
 
+    private var editorNumberBikes = preferences.edit()
+
 
     fun saveData(name: String, anInt: Int) {
         var editor = preferences.edit()
@@ -39,9 +41,8 @@ class SharedPref @Inject constructor(context: Context) {
 
 
     fun saveNumberBikes(number:Long? = null){
-        var editor = preferences.edit()
-        number?.let { editor.putLong("number", it) }
-        editor.apply()
+        number?.let { editorNumberBikes.putLong("number", it) }
+        editorNumberBikes.apply()
     }
 
     fun findNumberBikes() = preferences.getLong("number", 0)
@@ -87,6 +88,11 @@ class SharedPref @Inject constructor(context: Context) {
     fun findidBikes() = preferences.getLong("idBiles", 0)
 
 
+
+    fun clearNumberBikes(){
+        editorNumberBikes = preferences.edit()
+        editorNumberBikes.clear()
+    }
 
 }
 

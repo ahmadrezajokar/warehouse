@@ -33,13 +33,8 @@ class BaseActivity : AppCompatActivity() {
     override fun onStart() {
         super.onStart()
  //       fetchDataUser()
+        binding.btnSaveRecord.text = sharedPref?.findNumberSaveBikes().toString()
 
-        if (sharedPref?.findKeyAccount() == 1){
-            fetchIdUser()
-            binding.btnSaveRecord.text = sharedPref?.findNumberSaveBikes().toString()
-        }else{
-            return
-        }
 
     }
 
@@ -96,24 +91,7 @@ class BaseActivity : AppCompatActivity() {
     }
 
 
-    private fun fetchIdUser() {
-        viewmodel.fetchResponseUserCodMli(sharedPref?.findCodeMliRegister().toString())
-        viewmodel.responseUser.observe(this) { response ->
-            when (response) {
-                is NetworkResult.Success -> {
-                    sharedPref?.saveIdUser(response.data?.lastIndex?.plus(1).toString())
-                }
-                is NetworkResult.Error -> {
-                    DynamicToast.makeError(this,
-                        " لطفا اینترنت خود را چک کنید").show()
-                    finish()
-                }
-                is NetworkResult.Loading -> {
-                    DynamicToast.make(this, "لطفا صبر کنید").show()
-                }
-            }
-        }
-    }
+
 
 
 }

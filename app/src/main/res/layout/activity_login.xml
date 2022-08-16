@@ -154,7 +154,7 @@
                 android:lines="1"
                 android:textColor="@color/black"
                 android:ems="1"
-                android:inputType="number"
+                android:inputType="textPassword"
                 android:layout_marginRight="@dimen/_10sdp"
                 android:layout_marginLeft="@dimen/_10sdp"
                 android:layout_below="@+id/text"

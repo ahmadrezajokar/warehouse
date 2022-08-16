@@ -9,6 +9,7 @@ import android.os.Bundle
 import android.util.Log
 import android.widget.EditText
 import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AlertDialog
@@ -20,6 +21,7 @@ import com.example.warehouse.R.*
 import com.example.warehouse.databinding.ActivityDataRecordingBinding
 import com.example.warehouse.model.Bikes
 import com.example.warehouse.model.User
+import com.example.warehouse.network.NetworkResult
 import com.example.warehouse.utils.Base
 import com.example.warehouse.utils.SharedPref
 import com.example.warehouse.viewmodel.viewModel
@@ -36,16 +38,17 @@ import kotlin.math.log
 @AndroidEntryPoint
 class DataRecordingActivity : AppCompatActivity() {
 
-    private var usaerId = 0
+    val viewmodel by viewModels<viewModel>()
     private var base: Base = Base()
     private var sharedPref: SharedPref? = null
+    private var stringboot: String? = null
     private val viewModel by viewModels<viewModel>()
     private lateinit var binding: ActivityDataRecordingBinding
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = DataBindingUtil.setContentView(this,layout.activity_data_recording)
         sharedPref = SharedPref(this)
-        Log.e("ahmad", "fetchIdUser: " + sharedPref?.findIdUser() )
+        Log.e("ahmadreza", "onCreate: " + sharedPref!!.findNumberBikes() )
     }
 
     @RequiresApi(Build.VERSION_CODES.M)
@@ -66,71 +69,72 @@ class DataRecordingActivity : AppCompatActivity() {
                 .setIcon(android.R.drawable.ic_dialog_alert)
                 .show()
         } else {
+            fetchIdUser()
             onclick()
         }
     }
     @RequiresApi(Build.VERSION_CODES.M)
     fun onclick() {
+        binding.btnMakhdoshQr.setOnClickListener {
+            codeQrDialog("لطفا کد بارکد را وارد کنید؟")
+        }
         binding.btnQrScan.setOnClickListener {
             onButtonClick()
         }
         binding.succeChassis.setOnClickListener {
+            stringboot = binding.textn.text.toString() + binding.edittext.text.toString()
+            if(binding.edittext.text.toString().isEmpty() && binding.edittext.text.toString().isEmpty()){
+                DynamicToast.makeError(this,"یکی از فیلد ها خالی میباشد").show()
+            }else{
+                try {
+                    if (!isNetworkConnected()) {
+                        AlertDialog.Builder(this).setTitle("اتصال اینترنت قطع است")
+                            .setMessage("اتصال اینترنت خود را بررسی کنید")
+                            .setNegativeButton("متوجه شدم") { _, _ ->
 
-                if (sharedPref?.findNumberBikes()?.toString()?.isNotEmpty() == true && !binding.editChassisNumber.text.isNullOrEmpty()) {
-                    try {
-                        if (!isNetworkConnected()) {
-                            AlertDialog.Builder(this).setTitle("اتصال اینترنت قطع است")
-                                .setMessage("اتصال اینترنت خود را بررسی کنید")
-                                .setNegativeButton("متوجه شدم") { _, _ ->
-
+                            }
+                            .setPositiveButton("بررسی اتصال") { _, _ ->
+                                if (!isNetworkConnected()) {
+                                    AlertDialog.Builder(this)
+                                        .setTitle("اتصال اینترنت قطع است")
+                                        .setMessage("اتصال اینترنت خود را بررسی کنید")
+                                        .setNegativeButton("متوجه شدم") { _, _ ->
+                                            finish()
+                                        }
+                                        .setIcon(android.R.drawable.ic_dialog_alert)
+                                        .show()
+                                } else {
+                                    viewModel.create(Bikes(chassisNumber = stringboot.toString()
+                                        .trim(),
+                                        numberBikes = sharedPref?.findNumberBikes().toString().toLong(), users = User(id= sharedPref?.findIdUser()!!
+                                            .toLong())))
+                                    base.intentData(this,MainActivity::class.java)
+                                    DynamicToast.makeSuccess(this,"با موفقیت وارد شدید").show()
+                                    finish()
+                                    DynamicToast.makeSuccess(this,
+                                        "با موفیقت ثبت شد").show()
                                 }
-                                .setPositiveButton("بررسی اتصال") { _, _ ->
-                                    if (!isNetworkConnected()) {
-                                        AlertDialog.Builder(this)
-                                            .setTitle("اتصال اینترنت قطع است")
-                                            .setMessage("اتصال اینترنت خود را بررسی کنید")
-                                            .setNegativeButton("متوجه شدم") { _, _ ->
-                                                finish()
-                                            }
-                                            .setIcon(android.R.drawable.ic_dialog_alert)
-                                            .show()
-                                    } else {
-                                        viewModel.create(Bikes(chassisNumber = binding.editChassisNumber.text.toString()
-                                            .trim(),
-                                            numberBikes = sharedPref?.findNumberBikes().toString().toLong(), users = User(id= sharedPref?.findIdUser()!!
-                                                .toLong())))
-                                        base.intentData(this,MainActivity::class.java)
-                                        DynamicToast.makeSuccess(this,"با موفقیت وارد شدید").show()
-                                        finish()
-                                        DynamicToast.makeSuccess(this,
-                                            "با موفیقت ثبت شد").show()
-                                    }
-                                }
-                                .setIcon(android.R.drawable.ic_dialog_alert)
-                                .show()
-                        } else {
-                            viewModel.create(Bikes(chassisNumber = binding.editChassisNumber.text.toString()
-                                .trim(), numberBikes = sharedPref?.findNumberBikes().toString().toLong(),
-                                users = User(id = sharedPref?.findIdUser()!!
+                            }
+                            .setIcon(android.R.drawable.ic_dialog_alert)
+                            .show()
+                    } else {
+                        viewModel.create(Bikes(chassisNumber = stringboot.toString()
+                            .trim(), numberBikes = sharedPref?.findNumberBikes().toString().toLong(),
+                            users = User(id = sharedPref?.findIdUser()!!
                                 .toLong())))
-                            base.intentData(this,MainActivity::class.java)
-                            DynamicToast.makeSuccess(this,"با موفقیت وارد شدید").show()
-                            finish()
-                            DynamicToast.makeSuccess(this, "با موفیقت ثبت شد")
-                                .show()
-                        }
-                    } catch (exception: Exception) {
-                        DynamicToast.makeSuccess(this,
-                            "مشکلی از سمت سرور پیش آمده").show()
+                        base.intentData(this,MainActivity::class.java)
+                        DynamicToast.makeSuccess(this,"با موفقیت وارد شدید").show()
+                        finish()
+                        DynamicToast.makeSuccess(this, "با موفیقت ثبت شد")
+                            .show()
                     }
-
-                } else {
-                    if (binding.editChassisNumber.text.isNullOrEmpty()) {
-                        binding.lineInputChassisNumber.error = "لطفا شماره شاسی را وارد کنید"
-                    } else if (sharedPref?.findNumberBikes()?.toString()?.isNotEmpty() == true){
-                        DynamicToast.makeError(this,"لطفا اول بارکد دوچرخه را اسکن کنید").show()
-                    }else return@setOnClickListener
+                } catch (exception: Exception) {
+                    DynamicToast.makeSuccess(this,
+                        "مشکلی از سمت سرور پیش آمده").show()
+                }
             }
+
+
 
         }
 
@@ -143,6 +147,8 @@ class DataRecordingActivity : AppCompatActivity() {
             codeQrDialog("لطفا کد بارکد را وارد کنید؟")
         } else {
             val strs = result.contents.split("bid=").last().toString().trim()
+//            val ss = strs.split("97010").last().toString().trim()
+            stringboot = strs
             sharedPref?.saveNumberBikes(strs.toLong())
         }
     }
@@ -165,12 +171,8 @@ class DataRecordingActivity : AppCompatActivity() {
         text?.text = texts
         textn?.text = "97010"
         succee?.setOnClickListener {
-            if (edittext?.text.toString().trim().isEmpty()){
-                DynamicToast.makeWarning(this, "لطفا کد بارکد را وارد کنید").show()
-            }else{
                sharedPref?.saveNumberBikes(("97010"+edittext?.text.toString().trim()).toLong())
                 dialog.dismiss()
-            }
         }
         cancelChassis?.setOnClickListener {
             dialog.dismiss()
@@ -194,5 +196,24 @@ class DataRecordingActivity : AppCompatActivity() {
                 networkCapabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
     }
 
-
+    private fun fetchIdUser() {
+        viewmodel.fetchResponseUserCodMli(sharedPref?.findCodeMliRegister().toString())
+        viewmodel.responseUser.observe(this) { response ->
+            when (response) {
+                is NetworkResult.Success -> {
+                    sharedPref?.saveIdUser(response.data?.lastIndex?.let {
+                        response.data[it].id
+                    }.toString())
+                }
+                is NetworkResult.Error -> {
+                    DynamicToast.makeError(this,
+                        " لطفا اینترنت خود را چک کنید").show()
+                    finish()
+                }
+                is NetworkResult.Loading -> {
+                    DynamicToast.make(this, "لطفا صبر کنید").show()
+                }
+            }
+        }
+    }
 }

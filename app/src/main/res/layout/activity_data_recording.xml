@@ -52,59 +52,51 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textSize="@dimen/_15sdp"
-            app:layout_constraintBottom_toTopOf="@+id/line_input_chassis_number"
+            app:layout_constraintBottom_toTopOf="@+id/crd_input_chassis_number"
             app:layout_constraintEnd_toEndOf="@id/guideline_register_start"
             app:layout_constraintStart_toStartOf="@id/guideline_register_end"
             app:layout_constraintTop_toTopOf="@id/guideline_register_top" />
 
 
-
-        <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/line_input_chassis_number"
+        <androidx.cardview.widget.CardView
+            android:id="@+id/crd_input_chassis_number"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layoutDirection="rtl"
-            android:textDirection="rtl"
-            android:hint="@string/NumberChassis"
-            android:layout_marginTop="@dimen/_20sdp"
-            android:textColorHint="@color/black"
-            android:autofillHints="@string/appbar_scrolling_view_behavior"
-            android:layout_marginRight="@dimen/_10sdp"
-            android:layout_marginLeft="@dimen/_10sdp"
-            app:endIconMode="clear_text"
-            app:hintTextColor="@color/black"
-            app:boxStrokeColor="@color/OrangBdood"
-            app:boxCornerRadiusBottomStart="@dimen/_10sdp"
-            app:boxCornerRadiusBottomEnd="@dimen/_10sdp"
-            app:boxCornerRadiusTopEnd="@dimen/_10sdp"
-            app:boxCornerRadiusTopStart="@dimen/_10sdp"
-            app:boxBackgroundColor="@color/OrangBdood"
-            app:suffixText="الزامی "
-            app:suffixTextColor="@color/Red"
-            style="@style/Widget.MaterialComponents.TextInputLayout.FilledBox"
             app:layout_constraintBottom_toTopOf="@+id/line_qr"
             app:layout_constraintEnd_toEndOf="@id/guideline_register_end"
             app:layout_constraintStart_toStartOf="@id/guideline_register_end"
             app:layout_constraintTop_toBottomOf="@id/text_chassis_number"
-            tools:ignore="MissingConstraints">
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/edit_chassis_number"
+            app:cardCornerRadius="@dimen/_20sdp"
+            android:layout_margin="@dimen/_15sdp"
+            android:backgroundTint="@color/OrangBdood"
+            >
+            <LinearLayout
+                android:id="@+id/line_input_chassis_number"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layoutDirection="rtl"
-                android:textDirection="rtl"
-                android:lines="1"
-                android:ems="1"
-                android:maxLength="15"
-                android:maxLines="1"
-                android:textColor="@color/black"
-                android:inputType="text"
-                android:layout_marginRight="@dimen/_10sdp"
-                android:layout_marginLeft="@dimen/_10sdp"
-                android:layout_below="@+id/text"
-                />
+                android:gravity="center"
+                android:layout_margin="@dimen/_5sdp"
 
-        </com.google.android.material.textfield.TextInputLayout>
+                >
+                <EditText
+                    android:id="@+id/edittext"
+                    android:layout_width="@dimen/_150sdp"
+                    android:layout_height="wrap_content"
+                    android:textDirection="ltr"
+                    android:inputType="number"
+                    android:maxLength="4"
+                    android:maxLines="1"
+                    android:textSize="@dimen/_15sdp"
+                    />
+                <TextView
+                    android:id="@+id/textn"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="@dimen/_15sdp"
+                    android:text="223911712B0" />
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
 
         <LinearLayout
             android:id="@+id/line_qr"
@@ -116,7 +108,7 @@
             app:layout_constraintBottom_toTopOf="@+id/succeChassis"
             app:layout_constraintEnd_toEndOf="@id/guideline_register_end"
             app:layout_constraintStart_toStartOf="@id/guideline_register_start"
-            app:layout_constraintTop_toBottomOf="@+id/line_input_chassis_number"
+            app:layout_constraintTop_toBottomOf="@+id/crd_input_chassis_number"
             >
                     <androidx.cardview.widget.CardView
                         android:id="@+id/btnQrScan"
@@ -155,5 +147,33 @@
             app:layout_constraintTop_toBottomOf="@id/line_qr"
             app:layout_constraintEnd_toEndOf="@id/guideline_register_end"
             app:layout_constraintStart_toStartOf="@id/guideline_register_start" />
+
+        <LinearLayout
+            app:layout_constraintTop_toBottomOf="@id/succeChassis"
+            app:layout_constraintRight_toRightOf="@id/guideline_register_start"
+            app:layout_constraintEnd_toEndOf="@id/guideline_register_end"
+            android:layout_width="match_parent"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:layout_marginTop="@dimen/_15sdp"
+            android:layout_height="wrap_content"
+            tools:ignore="MissingConstraints">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:text="در صورت مخدوش بودن بارکد"
+                android:gravity="center"
+                android:textSize="@dimen/_12sdp"
+                tools:ignore="MissingConstraints" />
+            <TextView
+                android:id="@+id/btn_makhdosh_qr"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:textColor="@color/blue"
+                android:textSize="@dimen/_12sdp"
+                android:text=" اینجا کلیک کنید"
+                tools:ignore="MissingConstraints" />
+        </LinearLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

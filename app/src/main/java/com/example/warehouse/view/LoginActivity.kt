@@ -19,7 +19,6 @@ import dagger.hilt.android.AndroidEntryPoint
 @AndroidEntryPoint
 class LoginActivity : AppCompatActivity() {
 
-    private var res = null
     private var base: Base = Base()
     private val viewmodel by viewModels<viewModel>()
     private var sharedPref: SharedPref? = null
@@ -57,8 +56,8 @@ class LoginActivity : AppCompatActivity() {
                     response.data.lastIndex).numberSaveBikes?.let {
                     sharedPref?.saveNumberSaveBikes(it)
                 }
-                finish()
                 DynamicToast.makeSuccess(this, "با موفقیت وارد شدید").show()
+                finish()
             } catch (exception: Exception) {
                 DynamicToast.makeError(this, "متاسفانه مشکلی پیش آمده").show()
             }
@@ -72,9 +71,6 @@ class LoginActivity : AppCompatActivity() {
         viewmodel.responseUser.observe(this) { response ->
             when (response) {
                 is NetworkResult.Success -> {
-                    if (response.data?.isEmpty() == true){
-                        DynamicToast.make(this,"لطفا اول ثبت نام کنید").show()
-                    }else
                     checkPassword(response)
                 }
                 is NetworkResult.Error -> {

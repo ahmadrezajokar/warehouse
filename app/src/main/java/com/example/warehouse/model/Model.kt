@@ -16,7 +16,7 @@ data class Model(
     @Json(name = "anInt")
     var anInt: Int? = 0,
     @field:Json(name = "bikes")
-    var bikes: Bikes? = null,
+    var numberBikes: Bikes? = null,
     @Json(name = "click")
     var click:Boolean = false
 )

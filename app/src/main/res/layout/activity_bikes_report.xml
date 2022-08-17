@@ -6,8 +6,8 @@
     <data>
 
         <variable
-            name="register"
-            type="com.example.warehouse.view.ReportActivity" />
+            name="reportBikes"
+            type="com.example.warehouse.view.ReportBikes" />
     </data>
 
     <RelativeLayout
@@ -15,10 +15,10 @@
         android:layout_height="match_parent"
         android:layoutDirection="rtl"
         android:textDirection="rtl"
-        tools:context=".view.RegisterActivity">
+        tools:context=".view.RegisterAccount">
 
         <androidx.cardview.widget.CardView
-            android:id="@+id/crd_toolber"
+            android:id="@+id/crd_toolbar_bikes_report"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_50sdp"
             android:layout_margin="@dimen/_12sdp"
@@ -55,7 +55,7 @@
                     android:textStyle="bold" />
 
                 <ImageView
-                    android:id="@+id/btn_scanner"
+                    android:id="@+id/btn_qr_scanner_bikes_report"
                     android:layout_width="@dimen/_40sdp"
                     android:layout_height="40dp"
                     android:layout_gravity="center"
@@ -64,15 +64,15 @@
                     tools:ignore="ContentDescription" />
             </LinearLayout>
         </androidx.cardview.widget.CardView>
+
         <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/recyclerView"
-            android:orientation="vertical"
-            android:padding="@dimen/_10sdp"
-            android:layout_marginTop="@dimen/_5sdp"
+            android:id="@+id/recycler_view_bikes_report"
             android:layout_width="match_parent"
-            android:layout_below="@+id/crd_toolber"
             android:layout_height="match_parent"
-            />
+            android:layout_below="@+id/crd_toolbar_bikes_report"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:orientation="vertical"
+            android:padding="@dimen/_10sdp" />
     </RelativeLayout>
 
 </layout>

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_margin="@dimen/_10sdp"
     android:gravity="center"
     android:layoutDirection="rtl"
@@ -11,7 +11,7 @@
     android:textDirection="rtl">
 
     <TextView
-        android:id="@+id/text_chassis_number"
+        android:id="@+id/txt_dialog_manual_qr_input"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:textSize="@dimen/_15sdp"
@@ -20,61 +20,61 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center"
-        >
+        android:gravity="center">
+
         <EditText
-            android:id="@+id/edittext"
+            android:id="@+id/edit_number_Bikes_dialog_manual_qr_input"
             android:layout_width="@dimen/_150sdp"
             android:layout_height="wrap_content"
-            android:textDirection="ltr"
             android:inputType="number"
             android:maxLength="5"
             android:maxLines="1"
-            android:textSize="@dimen/_15sdp"
-            />
+            android:textDirection="ltr"
+            android:textSize="@dimen/_15sdp" />
+
         <TextView
-            android:id="@+id/textn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textSize="@dimen/_15sdp"
-            tools:text="223911712B" />
+            android:text="97010" />
     </LinearLayout>
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center"
-        android:orientation="horizontal"
-        >
+        android:orientation="horizontal">
+
         <com.google.android.material.button.MaterialButton
-            android:id="@+id/succeChassis"
+            android:id="@+id/btn_save_bikes_dialog_manual_qr_input"
+            style="@style/Widget.MaterialComponents.ExtendedFloatingActionButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_10sdp"
+            android:layout_marginBottom="@dimen/_10sdp"
+            android:layout_weight="1"
             android:backgroundTint="@color/OrangBdood"
             android:gravity="center"
-            android:layout_weight="1"
             android:orientation="horizontal"
-            android:layout_marginBottom="@dimen/_10sdp"
-            android:text="بعدی"
-            app:cornerRadius="@dimen/_30sdp"
-            style="@style/Widget.MaterialComponents.ExtendedFloatingActionButton"
-            android:textSize="@dimen/_15sdp" />
+            android:text="ثبت"
+            android:textSize="@dimen/_15sdp"
+            app:cornerRadius="@dimen/_30sdp" />
+
         <com.google.android.material.button.MaterialButton
-            android:id="@+id/cancelChassis"
+            android:id="@+id/cancel_number_bikes_dialog_manual_qr_input"
+            style="@style/Widget.MaterialComponents.ExtendedFloatingActionButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/_10sdp"
-            android:layout_weight="1"
             android:layout_marginStart="@dimen/_10sdp"
-            app:cornerRadius="@dimen/_30sdp"
+            android:layout_marginTop="@dimen/_10sdp"
             android:layout_marginBottom="@dimen/_10sdp"
-            style="@style/Widget.MaterialComponents.ExtendedFloatingActionButton"
+            android:layout_weight="1"
             android:backgroundTint="@color/OrangBdood"
             android:gravity="center"
             android:orientation="horizontal"
-            tools:text="بعدی"
-            android:textSize="@dimen/_15sdp" />
+            android:text="بازگشت"
+            android:textSize="@dimen/_15sdp"
+            app:cornerRadius="@dimen/_30sdp" />
     </LinearLayout>
 
 </LinearLayout>

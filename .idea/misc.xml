@@ -3,6 +3,26 @@
   <component name="DesignSurface">
     <option name="filePathToZoomLevelMap">
       <map>
+        <entry key="..\:/Users/Administrator/StudioProjects/warehouse/app/src/main/res/layout/activity_base.xml" value="0.3625" />
+        <entry key="..\:/Users/Administrator/StudioProjects/warehouse/app/src/main/res/layout/activity_bikes_report.xml" value="0.3625" />
+        <entry key="..\:/Users/Administrator/StudioProjects/warehouse/app/src/main/res/layout/activity_bikes_save.xml" value="0.3625" />
+        <entry key="..\:/Users/Administrator/StudioProjects/warehouse/app/src/main/res/layout/activity_chassis_number.xml" value="0.3625" />
+        <entry key="..\:/Users/Administrator/StudioProjects/warehouse/app/src/main/res/layout/activity_data_recording.xml" value="0.29907407407407405" />
+        <entry key="..\:/Users/Administrator/StudioProjects/warehouse/app/src/main/res/layout/activity_edit.xml" value="0.3625" />
+        <entry key="..\:/Users/Administrator/StudioProjects/warehouse/app/src/main/res/layout/activity_failure_record.xml" value="0.33" />
+        <entry key="..\:/Users/Administrator/StudioProjects/warehouse/app/src/main/res/layout/activity_login.xml" value="0.33" />
+        <entry key="..\:/Users/Administrator/StudioProjects/warehouse/app/src/main/res/layout/activity_page_office.xml" value="0.3625" />
+        <entry key="..\:/Users/Administrator/StudioProjects/warehouse/app/src/main/res/layout/activity_register.xml" value="0.3625" />
+        <entry key="..\:/Users/Administrator/StudioProjects/warehouse/app/src/main/res/layout/activity_scan.xml" value="0.3625" />
+        <entry key="..\:/Users/Administrator/StudioProjects/warehouse/app/src/main/res/layout/bottom_sheet.xml" value="0.3625" />
+        <entry key="..\:/Users/Administrator/StudioProjects/warehouse/app/src/main/res/layout/dialog_manual_qr_input.xml" value="0.3625" />
+        <entry key="..\:/Users/Administrator/StudioProjects/warehouse/app/src/main/res/layout/dialog_sheet.xml" value="0.3625" />
+        <entry key="..\:/Users/Administrator/StudioProjects/warehouse/app/src/main/res/layout/dialogshowqustion.xml" value="0.3625" />
+        <entry key="..\:/Users/Administrator/StudioProjects/warehouse/app/src/main/res/layout/item_spinner.xml" value="0.3625" />
+        <entry key="..\:/Users/Administrator/StudioProjects/warehouse/app/src/main/res/layout/recycleview.xml" value="0.3625" />
+        <entry key="..\:/Users/Administrator/StudioProjects/warehouse/app/src/main/res/layout/recycleviewbikes.xml" value="0.3625" />
+        <entry key="..\:/Users/Administrator/StudioProjects/warehouse/app/src/main/res/layout/recycleviewuser.xml" value="0.3625" />
+        <entry key="..\:/Users/Administrator/StudioProjects/warehouse/app/src/main/res/layout/scanlayout.xml" value="0.29907407407407405" />
         <entry key="..\:/Users/a.jokar/AndroidStudioProjects/warehouse/app/src/main/res/drawable-v24/ic_launcher_foreground.xml" value="0.1" />
         <entry key="..\:/Users/a.jokar/AndroidStudioProjects/warehouse/app/src/main/res/drawable/circle.xml" value="0.264" />
         <entry key="..\:/Users/a.jokar/AndroidStudioProjects/warehouse/app/src/main/res/drawable/cover.xml" value="0.1785" />

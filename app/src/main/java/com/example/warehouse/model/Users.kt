@@ -5,7 +5,7 @@ import androidx.annotation.Keep
 import com.squareup.moshi.Json
 
 @Keep
-data class User(
+data class Users(
     @Json(name = "id")
     val id: Long? = 0,
     @Json(name = "name")
@@ -13,7 +13,7 @@ data class User(
     @Json(name = "lastName")
     val lastName: String? = "",
     @Json(name = "codeMili")
-    val codeMili: String? = "",
+    val nationalCode: String? = "",
     @Json(name = "iemi")
     val IEMI: String? = "",
     @Json(name = "phone")

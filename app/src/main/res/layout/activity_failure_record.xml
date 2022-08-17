@@ -2,75 +2,78 @@
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="recordFailure"
+            type="com.example.warehouse.view.RecordFailure" />
+    </data>
+
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:layoutDirection="rtl"
-        android:textDirection="rtl"
-        android:layout_gravity="center"
-        tools:ignore="MissingClass"
-        android:orientation="vertical"
-        android:layout_height="match_parent"
         android:layout_width="match_parent"
-        >
+        android:layout_height="match_parent"
+        android:layout_gravity="center"
+        android:layoutDirection="rtl"
+        android:orientation="vertical"
+        android:textDirection="rtl"
+        tools:ignore="MissingClass">
+
         <androidx.constraintlayout.widget.Guideline
-            android:id="@+id/guideline_register_top_main"
+            android:id="@+id/guideline_record_failure_top"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            app:layout_constraintGuide_percent="0.02"
             android:orientation="horizontal"
-            />
+            app:layout_constraintGuide_percent="0.02" />
 
         <androidx.constraintlayout.widget.Guideline
-            android:id="@+id/guideline_register_end_main"
+            android:id="@+id/guideline_record_failure_end"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            app:layout_constraintGuide_percent="0.02"
             android:orientation="vertical"
-            />
+            app:layout_constraintGuide_percent="0.02" />
 
         <androidx.constraintlayout.widget.Guideline
-            android:id="@+id/guideline_register_start_main"
+            android:id="@+id/guideline_record_failure_start"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            app:layout_constraintGuide_percent="0.98"
             android:orientation="vertical"
-            />
+            app:layout_constraintGuide_percent="0.98" />
 
         <androidx.constraintlayout.widget.Guideline
-            android:id="@+id/guideline_register_button_main"
+            android:id="@+id/guideline_record_failure_button"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            app:layout_constraintGuide_percent="0.98"
             android:orientation="horizontal"
-            />
+            app:layout_constraintGuide_percent="0.98" />
 
         <androidx.constraintlayout.widget.Guideline
-            android:id="@+id/guideline_register_be_main"
+            android:id="@+id/guideline_record_failure_center"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            app:layout_constraintGuide_percent="0.50"
             android:orientation="vertical"
-            />
+            app:layout_constraintGuide_percent="0.50" />
+
         <androidx.cardview.widget.CardView
-            android:id="@+id/crd_toolbar"
+            android:id="@+id/crd_toolbar_record_failure"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:cardElevation="@dimen/_15sdp"
-            app:cardCornerRadius="@dimen/_30sdp"
             android:layout_margin="@dimen/_10sdp"
-            app:layout_constraintTop_toTopOf="@id/guideline_register_top_main"
-            app:layout_constraintStart_toStartOf="@id/guideline_register_start_main"
-            app:layout_constraintEnd_toEndOf="@id/guideline_register_end_main"
+            app:cardCornerRadius="@dimen/_30sdp"
+            app:cardElevation="@dimen/_15sdp"
+            app:layout_constraintEnd_toEndOf="@id/guideline_record_failure_end"
+            app:layout_constraintStart_toStartOf="@id/guideline_record_failure_start"
+            app:layout_constraintTop_toTopOf="@id/guideline_record_failure_top"
             tools:ignore="MissingConstraints">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:orientation="horizontal"
                 android:background="@drawable/cover"
-                >
+                android:orientation="horizontal">
 
                 <TextView
-                    android:id="@+id/text_toolbar"
+                    android:id="@+id/txt_toolbar_record_failure"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_margin="@dimen/_10sdp"
@@ -81,47 +84,51 @@
                     tools:text="970100323" />
             </LinearLayout>
         </androidx.cardview.widget.CardView>
+
         <androidx.cardview.widget.CardView
-            android:id="@+id/crd_body"
+            android:id="@+id/crd_body_record_failure"
             android:layout_width="0dp"
-            android:layout_marginTop="@dimen/_20sdp"
-            app:layout_constraintWidth_percent="0.45"
             android:layout_height="@dimen/_60sdp"
+            android:layout_marginTop="@dimen/_20sdp"
             app:cardCornerRadius="@dimen/_30sdp"
-            app:layout_constraintEnd_toEndOf="@id/guideline_register_end_main"
-            app:layout_constraintStart_toStartOf="@id/guideline_register_be_main"
-            app:layout_constraintTop_toBottomOf="@+id/crd_toolbar"
+            app:layout_constraintEnd_toEndOf="@id/guideline_record_failure_center"
+            app:layout_constraintStart_toStartOf="@id/guideline_record_failure_start"
+            app:layout_constraintTop_toBottomOf="@+id/crd_toolbar_record_failure"
+            app:layout_constraintWidth_percent="0.45"
             tools:ignore="MissingConstraints">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:orientation="horizontal"
-                android:gravity="center"
                 android:background="@drawable/cover"
+                android:gravity="center"
+                android:orientation="horizontal"
                 tools:ignore="UseCompoundDrawables">
+
                 <TextView
-                    android:id="@+id/text_body"
+                    android:id="@+id/txt_command_record_failure"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/_15sdp"
                     android:layout_marginEnd="@dimen/_2sdp"
-                    android:gravity="center"
                     android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="بدنه"
                     android:textAllCaps="false"
                     android:textSize="@dimen/_25sdp"
-                    android:textStyle="bold"
-                    android:text="بدنه" />
+                    android:textStyle="bold" />
+
                 <ImageView
-                    android:id="@+id/edit_body"
+                    android:id="@+id/edit_body_record_failure"
                     android:layout_width="@dimen/_20sdp"
                     android:layout_height="@dimen/_20sdp"
                     android:layout_marginStart="@dimen/_10sdp"
                     android:layout_marginEnd="@dimen/_10sdp"
                     android:src="@drawable/edit"
                     tools:ignore="ContentDescription" />
+
                 <ImageView
-                    android:id="@+id/delete_body"
+                    android:id="@+id/delete_body_record_failure"
                     android:layout_width="@dimen/_20sdp"
                     android:layout_height="@dimen/_20sdp"
                     android:layout_marginEnd="@dimen/_15sdp"
@@ -129,46 +136,51 @@
                     tools:ignore="ContentDescription" />
             </LinearLayout>
         </androidx.cardview.widget.CardView>
+
         <androidx.cardview.widget.CardView
-            android:id="@+id/crd_command"
+            android:id="@+id/crd_command_record_failure"
             android:layout_width="0dp"
-            app:cardCornerRadius="@dimen/_30sdp"
-            android:layout_marginTop="@dimen/_20sdp"
-            app:layout_constraintWidth_percent="0.45"
             android:layout_height="@dimen/_60sdp"
-            app:layout_constraintEnd_toEndOf="@id/guideline_register_be_main"
-            app:layout_constraintStart_toStartOf="@id/guideline_register_start_main"
-            app:layout_constraintTop_toBottomOf="@+id/crd_toolbar"
+            android:layout_marginTop="@dimen/_20sdp"
+            app:cardCornerRadius="@dimen/_30sdp"
+            app:layout_constraintEnd_toEndOf="@id/guideline_record_failure_end"
+            app:layout_constraintStart_toStartOf="@id/guideline_record_failure_center"
+            app:layout_constraintTop_toBottomOf="@+id/crd_toolbar_record_failure"
+            app:layout_constraintWidth_percent="0.45"
             tools:ignore="MissingConstraints">
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:orientation="horizontal"
-                android:gravity="center"
                 android:background="@drawable/cover"
+                android:gravity="center"
+                android:orientation="horizontal"
                 tools:ignore="UseCompoundDrawables">
+
                 <TextView
-                    android:id="@+id/text_command"
+                    android:id="@+id/txt_body_record_failure"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/_15sdp"
                     android:layout_marginEnd="@dimen/_2sdp"
-                    android:gravity="center"
                     android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="فرمان"
                     android:textAllCaps="false"
                     android:textSize="@dimen/_25sdp"
-                    android:textStyle="bold"
-                    android:text="فرمان" />
+                    android:textStyle="bold" />
+
                 <ImageView
-                    android:id="@+id/edit_command"
+                    android:id="@+id/edit_command_record_failure"
                     android:layout_width="@dimen/_20sdp"
                     android:layout_height="@dimen/_20sdp"
                     android:layout_marginStart="@dimen/_10sdp"
                     android:layout_marginEnd="@dimen/_10sdp"
                     android:src="@drawable/edit"
                     tools:ignore="ContentDescription" />
+
                 <ImageView
-                    android:id="@+id/delete_command"
+                    android:id="@+id/delete_command_record_failure"
                     android:layout_width="@dimen/_20sdp"
                     android:layout_height="@dimen/_20sdp"
                     android:layout_marginEnd="@dimen/_15sdp"
@@ -176,46 +188,51 @@
                     tools:ignore="ContentDescription" />
             </LinearLayout>
         </androidx.cardview.widget.CardView>
+
         <androidx.cardview.widget.CardView
-            android:id="@+id/crd_back_wheel"
+            android:id="@+id/crd_back_wheel_record_failure"
             android:layout_width="0dp"
-            app:cardCornerRadius="@dimen/_30sdp"
-            android:layout_marginTop="@dimen/_20sdp"
-            app:layout_constraintWidth_percent="0.45"
             android:layout_height="@dimen/_60sdp"
-            app:layout_constraintEnd_toEndOf="@id/guideline_register_be_main"
-            app:layout_constraintStart_toStartOf="@id/guideline_register_start_main"
-            app:layout_constraintTop_toBottomOf="@+id/crd_command"
+            android:layout_marginTop="@dimen/_20sdp"
+            app:cardCornerRadius="@dimen/_30sdp"
+            app:layout_constraintEnd_toEndOf="@id/guideline_record_failure_center"
+            app:layout_constraintStart_toStartOf="@id/guideline_record_failure_start"
+            app:layout_constraintTop_toBottomOf="@+id/crd_command_record_failure"
+            app:layout_constraintWidth_percent="0.45"
             tools:ignore="MissingConstraints">
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:orientation="horizontal"
-                android:gravity="center"
                 android:background="@drawable/cover"
+                android:gravity="center"
+                android:orientation="horizontal"
                 tools:ignore="UseCompoundDrawables">
+
                 <TextView
-                    android:id="@+id/text_back_wheel"
+                    android:id="@+id/txt_back_wheel_record_failure"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/_15sdp"
                     android:layout_marginEnd="@dimen/_2sdp"
-                    android:gravity="center"
                     android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="چرخ عقب"
                     android:textAllCaps="false"
                     android:textSize="@dimen/_20sdp"
-                    android:textStyle="bold"
-                    android:text="چرخ عقب" />
+                    android:textStyle="bold" />
+
                 <ImageView
-                    android:id="@+id/edit_front_wheel"
+                    android:id="@+id/edit_front_wheel_record_failure"
                     android:layout_width="@dimen/_20sdp"
                     android:layout_height="@dimen/_20sdp"
                     android:layout_marginStart="@dimen/_10sdp"
                     android:layout_marginEnd="@dimen/_10sdp"
                     android:src="@drawable/edit"
                     tools:ignore="ContentDescription" />
+
                 <ImageView
-                    android:id="@+id/delete_front_wheel"
+                    android:id="@+id/delete_front_wheel_record_failure"
                     android:layout_width="@dimen/_20sdp"
                     android:layout_height="@dimen/_20sdp"
                     android:layout_marginEnd="@dimen/_15sdp"
@@ -223,46 +240,51 @@
                     tools:ignore="ContentDescription" />
             </LinearLayout>
         </androidx.cardview.widget.CardView>
+
         <androidx.cardview.widget.CardView
-            android:id="@+id/crd_front_wheel"
+            android:id="@+id/crd_front_wheel_record_failure"
             android:layout_width="0dp"
-            app:cardCornerRadius="@dimen/_30sdp"
-            android:layout_marginTop="@dimen/_20sdp"
-            app:layout_constraintWidth_percent="0.45"
             android:layout_height="@dimen/_60sdp"
-            app:layout_constraintEnd_toEndOf="@id/guideline_register_end_main"
-            app:layout_constraintStart_toStartOf="@id/guideline_register_be_main"
-            app:layout_constraintTop_toBottomOf="@+id/crd_body"
+            android:layout_marginTop="@dimen/_20sdp"
+            app:cardCornerRadius="@dimen/_30sdp"
+            app:layout_constraintEnd_toEndOf="@id/guideline_record_failure_end"
+            app:layout_constraintStart_toStartOf="@id/guideline_record_failure_center"
+            app:layout_constraintTop_toBottomOf="@+id/crd_body_record_failure"
+            app:layout_constraintWidth_percent="0.45"
             tools:ignore="MissingConstraints">
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:orientation="horizontal"
-                android:gravity="center"
                 android:background="@drawable/cover"
+                android:gravity="center"
+                android:orientation="horizontal"
                 tools:ignore="UseCompoundDrawables">
+
                 <TextView
-                    android:id="@+id/text_front_wheel"
+                    android:id="@+id/txt_front_wheel_record_failure"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/_15sdp"
                     android:layout_marginEnd="@dimen/_2sdp"
-                    android:gravity="center"
                     android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="چرخ جلو"
                     android:textAllCaps="false"
                     android:textSize="@dimen/_20sdp"
-                    android:textStyle="bold"
-                    android:text="چرخ جلو" />
+                    android:textStyle="bold" />
+
                 <ImageView
-                    android:id="@+id/edit_back_wheel"
+                    android:id="@+id/edit_back_wheel_record_failure"
                     android:layout_width="@dimen/_20sdp"
                     android:layout_height="@dimen/_20sdp"
                     android:layout_marginStart="@dimen/_10sdp"
                     android:layout_marginEnd="@dimen/_10sdp"
                     android:src="@drawable/edit"
                     tools:ignore="ContentDescription" />
+
                 <ImageView
-                    android:id="@+id/delete_back_wheel"
+                    android:id="@+id/delete_back_wheel_record_failure"
                     android:layout_width="@dimen/_20sdp"
                     android:layout_height="@dimen/_20sdp"
                     android:layout_marginEnd="@dimen/_15sdp"
@@ -270,46 +292,51 @@
                     tools:ignore="ContentDescription" />
             </LinearLayout>
         </androidx.cardview.widget.CardView>
+
         <androidx.cardview.widget.CardView
             android:id="@+id/crd_lock"
             android:layout_width="0dp"
-            app:cardCornerRadius="@dimen/_30sdp"
-            android:layout_marginTop="@dimen/_20sdp"
-            app:layout_constraintWidth_percent="0.45"
             android:layout_height="@dimen/_60sdp"
-            app:layout_constraintEnd_toEndOf="@id/guideline_register_end_main"
-            app:layout_constraintStart_toStartOf="@id/guideline_register_be_main"
-            app:layout_constraintTop_toBottomOf="@+id/crd_front_wheel"
+            android:layout_marginTop="@dimen/_20sdp"
+            app:cardCornerRadius="@dimen/_30sdp"
+            app:layout_constraintEnd_toEndOf="@id/guideline_record_failure_end"
+            app:layout_constraintStart_toStartOf="@id/guideline_record_failure_center"
+            app:layout_constraintTop_toBottomOf="@+id/crd_front_wheel_record_failure"
+            app:layout_constraintWidth_percent="0.45"
             tools:ignore="MissingConstraints">
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:orientation="horizontal"
-                android:gravity="center"
                 android:background="@drawable/cover"
+                android:gravity="center"
+                android:orientation="horizontal"
                 tools:ignore="UseCompoundDrawables">
+
                 <TextView
-                    android:id="@+id/text_lock"
+                    android:id="@+id/txt_lock_record_failure"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/_15sdp"
                     android:layout_marginEnd="@dimen/_2sdp"
-                    android:gravity="center"
                     android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="قفل"
                     android:textAllCaps="false"
                     android:textSize="@dimen/_25sdp"
-                    android:textStyle="bold"
-                    android:text="قفل" />
+                    android:textStyle="bold" />
+
                 <ImageView
-                    android:id="@+id/edit_lock"
+                    android:id="@+id/edit_lock_record_failure"
                     android:layout_width="@dimen/_20sdp"
                     android:layout_height="@dimen/_20sdp"
                     android:layout_marginStart="@dimen/_10sdp"
                     android:layout_marginEnd="@dimen/_10sdp"
                     android:src="@drawable/edit"
                     tools:ignore="ContentDescription" />
+
                 <ImageView
-                    android:id="@+id/delete_lock"
+                    android:id="@+id/delete_lock_record_failure"
                     android:layout_width="@dimen/_20sdp"
                     android:layout_height="@dimen/_20sdp"
                     android:layout_marginEnd="@dimen/_15sdp"
@@ -317,46 +344,51 @@
                     tools:ignore="ContentDescription" />
             </LinearLayout>
         </androidx.cardview.widget.CardView>
+
         <androidx.cardview.widget.CardView
-            android:id="@+id/crd_stirrup"
+            android:id="@+id/crd_stirrup_record_failure"
             android:layout_width="0dp"
-            app:cardCornerRadius="@dimen/_30sdp"
-            android:layout_marginTop="@dimen/_20sdp"
-            app:layout_constraintWidth_percent="0.45"
             android:layout_height="@dimen/_60sdp"
-            app:layout_constraintEnd_toEndOf="@id/guideline_register_be_main"
-            app:layout_constraintStart_toStartOf="@id/guideline_register_start_main"
-            app:layout_constraintTop_toBottomOf="@+id/crd_back_wheel"
+            android:layout_marginTop="@dimen/_20sdp"
+            app:cardCornerRadius="@dimen/_30sdp"
+            app:layout_constraintEnd_toEndOf="@id/guideline_record_failure_center"
+            app:layout_constraintStart_toStartOf="@id/guideline_record_failure_start"
+            app:layout_constraintTop_toBottomOf="@+id/crd_back_wheel_record_failure"
+            app:layout_constraintWidth_percent="0.45"
             tools:ignore="MissingConstraints">
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:orientation="horizontal"
-                android:gravity="center"
                 android:background="@drawable/cover"
+                android:gravity="center"
+                android:orientation="horizontal"
                 tools:ignore="UseCompoundDrawables">
+
                 <TextView
-                    android:id="@+id/text_stirrup"
+                    android:id="@+id/txt_stirrup_record_failure"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/_15sdp"
                     android:layout_marginEnd="@dimen/_2sdp"
-                    android:gravity="center"
                     android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="رکاب"
                     android:textAllCaps="false"
                     android:textSize="@dimen/_25sdp"
-                    android:textStyle="bold"
-                    android:text="رکاب" />
+                    android:textStyle="bold" />
+
                 <ImageView
-                    android:id="@+id/edit_stirrup"
+                    android:id="@+id/edit_stirrup_record_failure"
                     android:layout_width="@dimen/_20sdp"
                     android:layout_height="@dimen/_20sdp"
                     android:layout_marginStart="@dimen/_10sdp"
                     android:layout_marginEnd="@dimen/_10sdp"
                     android:src="@drawable/edit"
                     tools:ignore="ContentDescription" />
+
                 <ImageView
-                    android:id="@+id/delete_stirrup"
+                    android:id="@+id/delete_stirrup_record_failure"
                     android:layout_width="@dimen/_20sdp"
                     android:layout_height="@dimen/_20sdp"
                     android:layout_marginEnd="@dimen/_15sdp"
@@ -364,46 +396,51 @@
                     tools:ignore="ContentDescription" />
             </LinearLayout>
         </androidx.cardview.widget.CardView>
+
         <androidx.cardview.widget.CardView
-            android:id="@+id/crd_saddle"
+            android:id="@+id/crd_saddle_record_failure"
             android:layout_width="0dp"
-            app:cardCornerRadius="@dimen/_30sdp"
-            android:layout_marginTop="@dimen/_20sdp"
-            app:layout_constraintWidth_percent="0.45"
             android:layout_height="@dimen/_60sdp"
-            app:layout_constraintEnd_toEndOf="@id/guideline_register_end_main"
-            app:layout_constraintStart_toStartOf="@id/guideline_register_be_main"
-            app:layout_constraintTop_toBottomOf="@+id/crd_stirrup"
+            android:layout_marginTop="@dimen/_20sdp"
+            app:cardCornerRadius="@dimen/_30sdp"
+            app:layout_constraintEnd_toEndOf="@id/guideline_record_failure_end"
+            app:layout_constraintStart_toStartOf="@id/guideline_record_failure_center"
+            app:layout_constraintTop_toBottomOf="@+id/crd_stirrup_record_failure"
+            app:layout_constraintWidth_percent="0.45"
             tools:ignore="MissingConstraints">
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:orientation="horizontal"
-                android:gravity="center"
                 android:background="@drawable/cover"
+                android:gravity="center"
+                android:orientation="horizontal"
                 tools:ignore="UseCompoundDrawables">
+
                 <TextView
-                    android:id="@+id/text_saddle"
+                    android:id="@+id/txt_saddle_record_failure"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/_15sdp"
                     android:layout_marginEnd="@dimen/_2sdp"
-                    android:gravity="center"
                     android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="زین"
                     android:textAllCaps="false"
                     android:textSize="@dimen/_25sdp"
-                    android:textStyle="bold"
-                    android:text="زین" />
+                    android:textStyle="bold" />
+
                 <ImageView
-                    android:id="@+id/edit_saddle"
+                    android:id="@+id/edit_saddle_record_failure"
                     android:layout_width="@dimen/_20sdp"
                     android:layout_height="@dimen/_20sdp"
                     android:layout_marginStart="@dimen/_10sdp"
                     android:layout_marginEnd="@dimen/_10sdp"
                     android:src="@drawable/edit"
                     tools:ignore="ContentDescription" />
+
                 <ImageView
-                    android:id="@+id/delete_saddle"
+                    android:id="@+id/delete_saddle_record_failure"
                     android:layout_width="@dimen/_20sdp"
                     android:layout_height="@dimen/_20sdp"
                     android:layout_marginEnd="@dimen/_15sdp"
@@ -411,70 +448,72 @@
                     tools:ignore="ContentDescription" />
             </LinearLayout>
         </androidx.cardview.widget.CardView>
+
         <androidx.cardview.widget.CardView
-            android:id="@+id/crd_document"
+            android:id="@+id/crd_document_record_failure"
             android:layout_width="0dp"
+            android:layout_height="@dimen/_60sdp"
             android:layout_marginTop="@dimen/_20sdp"
+            app:cardCornerRadius="@dimen/_30sdp"
+            app:layout_constraintEnd_toEndOf="@id/guideline_record_failure_end"
+            app:layout_constraintStart_toStartOf="@id/guideline_record_failure_start"
+            app:layout_constraintTop_toBottomOf="@+id/crd_saddle_record_failure"
             app:layout_constraintWidth_percent="0.9"
-            android:layout_height="@dimen/_60sdp"
-            app:cardCornerRadius="@dimen/_30sdp"
-            app:layout_constraintEnd_toEndOf="@id/guideline_register_end_main"
-            app:layout_constraintStart_toStartOf="@id/guideline_register_start_main"
-            app:layout_constraintTop_toBottomOf="@+id/crd_saddle"
             tools:ignore="MissingConstraints">
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:orientation="horizontal"
-                android:gravity="center"
                 android:background="@drawable/cover"
+                android:gravity="center"
+                android:orientation="horizontal"
                 tools:ignore="UseCompoundDrawables">
+
                 <EditText
-                    android:id="@+id/edit_txt_document"
+                    android:id="@+id/edit_document_record_failure"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/_15sdp"
                     android:layout_marginEnd="@dimen/_2sdp"
                     android:layout_weight="1"
-                    android:textAllCaps="false"
-                    android:hint="یادداشت..."
-                    android:textSize="@dimen/_25sdp"
-                    android:textStyle="bold"
                     android:background="@android:color/transparent"
+                    android:hint="یادداشت..."
                     android:padding="@dimen/_10sdp"
+                    android:textAllCaps="false"
                     android:textCursorDrawable="@color/cardview_dark_background"
-                    />
+                    android:textSize="@dimen/_25sdp"
+                    android:textStyle="bold" />
             </LinearLayout>
         </androidx.cardview.widget.CardView>
+
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:layout_constraintTop_toBottomOf="@+id/crd_document"
-            app:layout_constraintEnd_toEndOf="@id/guideline_register_end_main"
-            app:layout_constraintStart_toStartOf="@id/guideline_register_start_main"
-            app:layout_constraintBottom_toBottomOf="@+id/guideline_register_button_main"
-            android:paddingBottom="@dimen/_10sdp"
             android:paddingTop="@dimen/_10sdp"
+            android:paddingBottom="@dimen/_10sdp"
+            app:layout_constraintBottom_toBottomOf="@+id/guideline_record_failure_button"
+            app:layout_constraintEnd_toEndOf="@id/guideline_record_failure_end"
+            app:layout_constraintStart_toStartOf="@id/guideline_record_failure_start"
+            app:layout_constraintTop_toBottomOf="@+id/crd_document_record_failure"
             tools:ignore="MissingConstraints">
+
             <ProgressBar
-                android:id="@+id/progress"
-                android:visibility="gone"
+                android:id="@+id/progress_record_failure"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                />
+                android:visibility="gone" />
+
             <com.google.android.material.button.MaterialButton
-                android:id="@+id/btn_susses_register"
+                android:id="@+id/btn_create_account_record_failure"
+                style="@style/Widget.MaterialComponents.ExtendedFloatingActionButton"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginLeft="@dimen/_25sdp"
+                android:layout_marginRight="@dimen/_25sdp"
+                android:backgroundTint="@color/OrangBdood"
                 android:text="@string/save_broken"
                 android:textSize="@dimen/_15sdp"
-                android:backgroundTint="@color/OrangBdood"
-                app:cornerRadius="@dimen/_30sdp"
-                style="@style/Widget.MaterialComponents.ExtendedFloatingActionButton"
-
-                android:layout_marginRight="@dimen/_25sdp"
-                android:layout_marginLeft="@dimen/_25sdp"
-                />
+                app:cornerRadius="@dimen/_30sdp" />
 
         </FrameLayout>
 

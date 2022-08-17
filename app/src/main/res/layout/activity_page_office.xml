@@ -1,20 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layout xmlns:tools="http://schemas.android.com/tools"
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto">
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
     <data>
+
         <variable
-            name="register"
-            type="com.example.warehouse.view.BaseActivity" />
+            name="pageOffice"
+            type="com.example.warehouse.view.PageOffice" />
     </data>
+
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layoutDirection="rtl"
         android:textDirection="rtl"
-        tools:context=".view.RegisterActivity">
+        tools:context=".view.RegisterAccount">
+
         <androidx.cardview.widget.CardView
-            android:id="@+id/crd_toolber"
+            android:id="@+id/crd_toolbar_office_page"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_50sdp"
             android:layout_margin="@dimen/_12sdp"
@@ -25,17 +29,17 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:background="@drawable/cover"
-                android:paddingEnd="@dimen/_10sdp"
+                android:orientation="horizontal"
                 android:paddingStart="@dimen/_2sdp"
-                android:orientation="horizontal">
+                android:paddingEnd="@dimen/_10sdp">
 
                 <ImageView
-                    android:id="@+id/btn_account"
+                    android:id="@+id/btn_account_office_page"
                     android:layout_width="@dimen/_35sdp"
                     android:layout_height="@dimen/_35sdp"
                     android:layout_gravity="center_vertical"
-                    android:padding="@dimen/_5sdp"
                     android:layout_marginStart="@dimen/_10sdp"
+                    android:padding="@dimen/_5sdp"
                     android:src="@drawable/person"
                     tools:ignore="ContentDescription" />
 
@@ -46,13 +50,13 @@
                     android:layout_weight="1"
                     android:gravity="center"
                     android:text="@string/app_name"
-                    android:textStyle="bold"
                     android:textAllCaps="true"
                     android:textColor="@color/black"
-                    android:textSize="@dimen/_20sdp" />
+                    android:textSize="@dimen/_20sdp"
+                    android:textStyle="bold" />
 
                 <ImageView
-                    android:id="@+id/btn_find_report"
+                    android:id="@+id/btn_find_report_office_page"
                     android:layout_width="@dimen/_40sdp"
                     android:layout_height="40dp"
                     android:layout_gravity="center"
@@ -63,26 +67,26 @@
         </androidx.cardview.widget.CardView>
 
         <LinearLayout
-            android:background="@drawable/circle"
-            android:gravity="center"
-            android:orientation="horizontal"
             android:id="@+id/crd_number_save_bikes"
             android:layout_width="@dimen/_80sdp"
-            android:layout_below="@+id/crd_toolber"
+            android:layout_height="@dimen/_80sdp"
+            android:layout_below="@+id/crd_toolbar_office_page"
             android:layout_centerHorizontal="true"
-            android:layout_marginTop="@dimen/_50sdp"
-            android:layout_height="@dimen/_80sdp">
+            android:layout_marginTop="@dimen/_10sdp"
+            android:background="@drawable/circle"
+            android:gravity="center"
+            android:orientation="horizontal">
 
             <TextView
-                android:id="@+id/btn_save_record"
+                android:id="@+id/txt_save_record_office_page"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:gravity="center"
-                tools:text="0"
                 android:textAllCaps="true"
                 android:textColor="@color/black"
                 android:textSize="@dimen/_25sdp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                tools:text="0" />
 
         </LinearLayout>
 
@@ -92,24 +96,24 @@
             android:layout_below="@+id/crd_number_save_bikes">
 
             <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/recyclerView"
-                android:orientation="vertical"
-                android:padding="@dimen/_10sdp"
-                android:layout_marginTop="@dimen/_5sdp"
+                android:id="@+id/recyclerView_office_page"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                />
+                android:layout_marginTop="@dimen/_5sdp"
+                android:orientation="vertical"
+                android:padding="@dimen/_10sdp" />
+
             <com.google.android.material.floatingactionbutton.FloatingActionButton
-                android:id="@+id/btn_save_bikes"
+                android:id="@+id/btn_save_bikes_office_page"
                 style="@style/Widget.MaterialComponents.ExtendedFloatingActionButton"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:src="@drawable/plus"
                 android:layout_gravity="bottom|start"
                 android:layout_marginLeft="@dimen/_25sdp"
                 android:layout_marginRight="@dimen/_25sdp"
                 android:layout_marginBottom="@dimen/_30sdp"
                 android:backgroundTint="@color/OrangBdood"
+                android:src="@drawable/plus"
                 android:textSize="@dimen/_15sdp"
                 app:cornerRadius="@dimen/_30sdp" />
         </FrameLayout>

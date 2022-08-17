@@ -7,7 +7,7 @@
 
         <variable
             name="data_recording"
-            type="com.example.warehouse.view.DataRecordingActivity" />
+            type="com.example.warehouse.view.SaveBikes" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -20,58 +20,48 @@
         tools:ignore="MissingClass">
 
         <androidx.constraintlayout.widget.Guideline
-            android:id="@+id/guideline_register_top"
+            android:id="@+id/guideline_save_bikes_top"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:orientation="horizontal"
             app:layout_constraintGuide_percent="0.05" />
 
         <androidx.constraintlayout.widget.Guideline
-            android:id="@+id/guideline_register_end"
+            android:id="@+id/guideline_save_bikes_end"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:orientation="vertical"
             app:layout_constraintGuide_percent="0.02" />
 
         <androidx.constraintlayout.widget.Guideline
-            android:id="@+id/guideline_register_start"
+            android:id="@+id/guideline_save_bikes_start"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:orientation="vertical"
             app:layout_constraintGuide_percent="0.98" />
 
         <androidx.constraintlayout.widget.Guideline
-            android:id="@+id/guideline_register_button"
+            android:id="@+id/guideline_save_bikes_button"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:orientation="horizontal"
             app:layout_constraintGuide_percent="0.98" />
 
-        <TextView
-            android:id="@+id/text_chassis_number"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:textSize="@dimen/_15sdp"
-            app:layout_constraintBottom_toTopOf="@+id/crd_input_chassis_number"
-            app:layout_constraintEnd_toEndOf="@id/guideline_register_start"
-            app:layout_constraintStart_toStartOf="@id/guideline_register_end"
-            app:layout_constraintTop_toTopOf="@id/guideline_register_top" />
-
 
         <androidx.cardview.widget.CardView
-            android:id="@+id/crd_input_chassis_number"
+            android:id="@+id/crd_input_chassis_number_save_bikes"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:layout_constraintBottom_toTopOf="@+id/line_qr"
-            app:layout_constraintEnd_toEndOf="@id/guideline_register_end"
-            app:layout_constraintStart_toStartOf="@id/guideline_register_end"
-            app:layout_constraintTop_toBottomOf="@id/text_chassis_number"
+            app:layout_constraintBottom_toTopOf="@+id/line_qr_save_bikes"
+            app:layout_constraintEnd_toEndOf="@id/guideline_save_bikes_end"
+            app:layout_constraintStart_toStartOf="@id/guideline_save_bikes_start"
+            app:layout_constraintTop_toBottomOf="@+id/guideline_save_bikes_top"
             app:cardCornerRadius="@dimen/_20sdp"
             android:layout_margin="@dimen/_15sdp"
             android:backgroundTint="@color/OrangBdood"
             >
             <LinearLayout
-                android:id="@+id/line_input_chassis_number"
+                android:id="@+id/liner_input_chassis_number_save_bikes"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"
@@ -79,7 +69,7 @@
 
                 >
                 <EditText
-                    android:id="@+id/edittext"
+                    android:id="@+id/edit_chassis_number_save_bikes"
                     android:layout_width="@dimen/_150sdp"
                     android:layout_height="wrap_content"
                     android:textDirection="ltr"
@@ -89,7 +79,7 @@
                     android:textSize="@dimen/_15sdp"
                     />
                 <TextView
-                    android:id="@+id/textn"
+                    android:id="@+id/txt_static_chassis_number_save_bikes"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textSize="@dimen/_15sdp"
@@ -99,19 +89,19 @@
 
 
         <LinearLayout
-            android:id="@+id/line_qr"
+            android:id="@+id/line_qr_save_bikes"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
             android:layout_marginTop="@dimen/_10sdp"
             android:orientation="horizontal"
-            app:layout_constraintBottom_toTopOf="@+id/succeChassis"
-            app:layout_constraintEnd_toEndOf="@id/guideline_register_end"
-            app:layout_constraintStart_toStartOf="@id/guideline_register_start"
-            app:layout_constraintTop_toBottomOf="@+id/crd_input_chassis_number"
+            app:layout_constraintBottom_toTopOf="@+id/btn_save_bikes_number"
+            app:layout_constraintEnd_toEndOf="@id/guideline_save_bikes_end"
+            app:layout_constraintStart_toStartOf="@id/guideline_save_bikes_start"
+            app:layout_constraintTop_toBottomOf="@+id/crd_input_chassis_number_save_bikes"
             >
                     <androidx.cardview.widget.CardView
-                        android:id="@+id/btnQrScan"
+                        android:id="@+id/btn_qr_scan_save_bikes"
                         android:layout_width="@dimen/_80sdp"
                         android:layout_height="@dimen/_80sdp"
                         android:layout_marginEnd="@dimen/_5sdp"
@@ -124,13 +114,13 @@
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:padding="@dimen/_20sdp"
-                            android:src="@drawable/barcodescanner" />
+                            android:src="@drawable/qr_scanner" />
                     </androidx.cardview.widget.CardView>
 
         </LinearLayout>
 
         <com.google.android.material.button.MaterialButton
-            android:id="@+id/succeChassis"
+            android:id="@+id/btn_save_bikes_number"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/_30sdp"
@@ -144,14 +134,16 @@
             android:orientation="horizontal"
             android:text="@string/save_bikes"
             android:textSize="@dimen/_15sdp"
-            app:layout_constraintTop_toBottomOf="@id/line_qr"
-            app:layout_constraintEnd_toEndOf="@id/guideline_register_end"
-            app:layout_constraintStart_toStartOf="@id/guideline_register_start" />
+            app:layout_constraintTop_toBottomOf="@id/line_qr_save_bikes"
+            app:layout_constraintEnd_toEndOf="@id/guideline_save_bikes_end"
+            app:layout_constraintStart_toStartOf="@id/guideline_save_bikes_start" />
 
         <LinearLayout
-            app:layout_constraintTop_toBottomOf="@id/succeChassis"
-            app:layout_constraintRight_toRightOf="@id/guideline_register_start"
-            app:layout_constraintEnd_toEndOf="@id/guideline_register_end"
+            app:layout_constraintTop_toBottomOf="@id/btn_save_bikes_number"
+            app:layout_constraintRight_toRightOf="@id/guideline_save_bikes_start"
+            app:layout_constraintEnd_toEndOf="@id/guideline_save_bikes_end"
+            app:layout_constraintBottom_toBottomOf="@id/guideline_save_bikes_button"
+            app:layout_constraintVertical_bias="0.0"
             android:layout_width="match_parent"
             android:gravity="center"
             android:orientation="horizontal"
@@ -166,7 +158,7 @@
                 android:textSize="@dimen/_12sdp"
                 tools:ignore="MissingConstraints" />
             <TextView
-                android:id="@+id/btn_makhdosh_qr"
+                android:id="@+id/btn_illegible_save_bikes"
                 android:layout_width="wrap_content"
                 android:layout_height="match_parent"
                 android:gravity="center"

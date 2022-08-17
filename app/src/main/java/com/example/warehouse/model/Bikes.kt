@@ -3,8 +3,6 @@ package com.example.warehouse.model
 
 import androidx.annotation.Keep
 import com.squareup.moshi.Json
-import com.squareup.moshi.JsonClass
-import kotlinx.serialization.json.JsonNames
 
 @Keep
 
@@ -16,7 +14,7 @@ data class Bikes(
     @Json(name = "chassisNumber")
     val chassisNumber: String? = "",
     @field:Json(name = "users")
-    var users: User? = null,
+    var users: Users? = null,
     @Json(name = "create")
     val create: String? = null,
     @Json(name = "update")

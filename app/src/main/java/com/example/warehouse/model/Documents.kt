@@ -8,5 +8,5 @@ data class Documents(
     @Json(name = "text")
     var text: String? = "",
     @field:Json(name = "bikes")
-    var bikes: Bikes? = Bikes()
+    var numberBikes: Bikes? = Bikes()
 )

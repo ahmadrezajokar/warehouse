@@ -676,7 +676,7 @@ class RecordFailure() : AppCompatActivity() {
                 sharedPref.saveNumberSaveBikes(sharedPref.findNumberSaveBikes().plus(1))
                 DynamicToast.makeSuccess(this, "با موفقیت ثبت شد").show()
                 Log.e("ahmadreza", "onclick: " + sharedPref.findNumberBikes())
-                sharedPref.clearNumberBikes()
+                sharedPref.saveNumberBikes("00")
                 finish()
             } catch (exception: Exception) {
                 DynamicToast.makeSuccess(this, "متسفانه مشکلی از سمت سرور پیش آمده").show()

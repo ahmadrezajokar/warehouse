@@ -79,11 +79,13 @@ class SaveBikes : AppCompatActivity() {
         binding.btnSaveBikesNumber.setOnClickListener {
             chassisNumber = binding.txtStaticChassisNumberSaveBikes.text.toString()
                 .trim() + binding.editChassisNumberSaveBikes.text.toString().trim()
-            if (chassisNumber.toString()
-                    .isNullOrEmpty() && sharedPref.findNumberBikes().isNullOrEmpty()
-            ) {
+            var str = sharedPref.findNumberBikes().toString().trim()
+            if (binding.editChassisNumberSaveBikes.text.toString().isEmpty()) {
                 DynamicToast.makeError(this, "یکی از فیلد ها خالی میباشد").show()
-            } else {
+            }else if(str == "00"){
+                DynamicToast.makeError(this, "باکد را ثبت نکردید").show()
+            }else {
+
                 try {
                     if (if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                             !isNetworkConnected()
@@ -122,7 +124,6 @@ class SaveBikes : AppCompatActivity() {
                                             )
                                         )
                                     )
-                                    sharedPref.saveNumberBikes(sharedPref.findNumberBikes())
                                     baseData.intent(this, RecordFailure::class.java)
                                     DynamicToast.makeSuccess(this, "با موفقیت وارد شدید").show()
                                     finish()
@@ -145,7 +146,6 @@ class SaveBikes : AppCompatActivity() {
                                 )
                             )
                         )
-                        sharedPref.saveNumberBikes(sharedPref.findNumberBikes())
                         baseData.intent(this, RecordFailure::class.java)
                         DynamicToast.makeSuccess(this, "با موفقیت وارد شدید").show()
                         finish()

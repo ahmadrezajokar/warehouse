@@ -44,7 +44,7 @@ class SharedPref @Inject constructor(context: Context) {
         editor.apply()
     }
 
-    fun findNumberBikes() = preferences.getString("number", "0")
+    fun findNumberBikes() = preferences.getString("number", null)
 
     fun saveIdUser(plus: String) {
         var editor = preferences.edit()
@@ -86,9 +86,9 @@ class SharedPref @Inject constructor(context: Context) {
     fun findidBikes() = preferences.getLong("idBiles", 0)
 
 
-    fun clearNumberBikes(){
-        editor.clear()
-        editor.apply()
-    }
+//    fun clearNumberBikes(){
+//        editor.clear()
+//        editor.apply()
+//    }
 }
 
